@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pencerem.az</title>
-  <meta name="description" content="pencerem.az — PVC və Alüminium pəncərə, qapı, 3D künc duş kabina və kitab/siyirmə cambalkon sistemləri. Canlı interaktiv qiymət kalkulyatoru." />
+  <meta name="description" content="pencerem.az — PVC və Alüminium pəncərə, qapı, 3D künc duş kabina və kitab/siyirmə cambalkon sistemləri. Canlı interaktiv qiymət kalkulyatoru. Əlaqə: +994 50 482 72 20." />
 
   <!-- Custom 3D Architectural Opening-Window SVG Favicon (No letter "P") -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%230F172A'/%3E%3Cstop offset='1' stop-color='%231E293B'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl' x1='14' y1='11' x2='36' y2='37' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2338BDF8' stop-opacity='0.95'/%3E%3Cstop offset='1' stop-color='%230EA5E9' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='10' y1='38' x2='38' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23F97316'/%3E%3Cstop offset='1' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23bg)'/%3E%3Crect x='10' y='9' width='28' height='28' rx='3.5' fill='none' stroke='%23FFFFFF' stroke-width='2.6'/%3E%3Cpath d='M13.5 12.5 L29.5 10.5 L29.5 34.5 L13.5 33.5 Z' fill='url(%23gl)' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cline x1='17' y1='16' x2='24' y2='23' stroke='%23FFFFFF' stroke-width='1.8' stroke-opacity='0.78' stroke-linecap='round'/%3E%3Cline x1='17' y1='22' x2='21.5' y2='26.5' stroke='%23FFFFFF' stroke-width='1.5' stroke-opacity='0.58' stroke-linecap='round'/%3E%3Crect x='10' y='39' width='28' height='3.2' rx='1.6' fill='url(%23sun)'/%3E%3C/svg%3E" />
@@ -74,7 +74,7 @@
     /* ==========================================================================
        2. FAST 0.6s ARCHITECTURAL SPLASH SCREEN
        ========================================================================== */
-    #splash-screen {
+    #splashScreen {
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -87,7 +87,7 @@
       justify-content: center;
       transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
     }
-    #splash-screen.hide {
+    #splashScreen.hide {
       opacity: 0;
       transform: scale(1.03);
       pointer-events: none;
@@ -156,15 +156,32 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.91rem;
       font-weight: 600;
       color: var(--text-body);
     }
     .nav-links a { transition: color 0.18s; }
     .nav-links a:hover { color: var(--accent); }
 
-    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-phone-pill {
+      display: none;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 1.5px solid rgba(22, 163, 74, 0.25);
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 0.83rem;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .header-phone-pill:hover { background: var(--emerald); color: #fff; }
+    @media (min-width: 1080px) { .header-phone-pill { display: inline-flex; } }
+
     .cart-header-btn {
       height: 40px;
       padding: 0 13px;
@@ -858,8 +875,8 @@
     /* ==========================================================================
        10. MASTER ORDER SHEET VIEW (?sifaris=...)
        ========================================================================== */
-    #usta-view { display: none; min-height: 100vh; background: var(--bg-soft); padding: 24px 0 60px; }
-    #usta-view.active { display: block; }
+    #ustaView { display: none; min-height: 100vh; background: var(--bg-soft); padding: 24px 0 60px; }
+    #ustaView.active { display: block; }
     .usta-sheet { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
     .usta-banner { background: var(--text-main); color: #fff; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .usta-banner h1 { font-size: 1.35rem; font-weight: 800; }
@@ -902,8 +919,8 @@
       .mobile-sticky-preview { display: none; }
     }
     @media print {
-      #splash-screen, #main-site, .usta-actions, .no-print { display: none !important; }
-      #usta-view { display: block !important; background: #fff !important; padding: 0 !important; }
+      #splashScreen, #mainSite, .usta-actions, .no-print { display: none !important; }
+      #ustaView { display: block !important; background: #fff !important; padding: 0 !important; }
       .usta-sheet { box-shadow: none !important; border: none !important; }
     }
   </style>
@@ -912,7 +929,7 @@
   <!-- ======================================================================
        FAST 0.6s ARCHITECTURAL SPLASH SCREEN
        ====================================================================== -->
-  <div id="splash-screen" aria-hidden="true">
+  <div id="splashScreen" aria-hidden="true">
     <div class="splash-inner">
       <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
         <defs>
@@ -932,7 +949,7 @@
   </div>
 
   <!-- ======================================================================
-       BULLETPROOF SLIDE-OUT RIGHT NAVIGATION DRAWER ("YARDIMÇI PANEL")
+       BULLETPROOF SLIDE-OUT RIGHT DRAWER ("YARDIMÇI PANEL")
        ====================================================================== -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Yardımçı Panel">
@@ -964,7 +981,7 @@
   <!-- ======================================================================
        DEDICATED MASTER ORDER SHEET VIEW (?sifaris=...)
        ====================================================================== -->
-  <section id="usta-view">
+  <section id="ustaView">
     <div class="container">
       <div class="usta-sheet" id="ustaSheetContent"></div>
     </div>
@@ -973,7 +990,7 @@
   <!-- ======================================================================
        MAIN CUSTOMER WEBSITE
        ====================================================================== -->
-  <div id="main-site">
+  <div id="mainSite">
     <!-- STICKY 64px HEADER -->
     <header class="site-header">
       <div class="container header-inner">
@@ -1003,6 +1020,10 @@
         </nav>
 
         <div class="header-actions">
+          <a href="tel:+994504827220" id="headerPhonePill" class="header-phone-pill" aria-label="Zəng et">
+            📞 050 482 72 20
+          </a>
+
           <button type="button" class="cart-header-btn" id="openCartBtn" aria-label="Səbəti aç">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             <span>Səbət</span>
@@ -1023,7 +1044,7 @@
         <div>
           <div class="hero-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Sumqayıt və Bakı üzrə Peşəkar İstehsal
+            Sumqayıt və Bakı üzrə Peşəkar İstehsal • 050 482 72 20
           </div>
           <h1>PVC, 3D Duş Kabina və Cambalkonda <span>Anında Dəqiq Qiymət</span></h1>
           <p class="hero-sub">
@@ -1031,12 +1052,12 @@
           </p>
           <div class="hero-ctas">
             <a href="#kalkulyator" class="btn btn-primary">Qiymət Hesabla</a>
-            <a href="#" class="btn btn-emerald" id="heroWhatsappBtn" target="_blank" rel="noopener">WhatsApp Məsləhət</a>
+            <a href="https://wa.me/994504827220" class="btn btn-emerald" id="heroWhatsappBtn" target="_blank" rel="noopener">WhatsApp (050 482 72 20)</a>
           </div>
           <div class="trust-row">
             <div class="trust-item">
-              <strong>Pulsuz Quraşdırma</strong>
-              <span>Ölçü, çatdırılma və montaj — PULSUZ</span>
+              <strong>✓ Quraşdırma PULSUZ</strong>
+              <span>Ölçü, çatdırılma və montaj</span>
             </div>
             <div class="trust-item">
               <strong>5 İl Zəmanət</strong>
@@ -1273,7 +1294,7 @@
           <div class="feature-card">
             <div class="feature-num">2</div>
             <h3>WhatsApp ilə Göndərin</h3>
-            <p>Səbətdəki sifarişi bir kliklə WhatsApp-a göndərin — ustanıza hazır texniki vərəq linki çatır.</p>
+            <p>Səbətdəki sifarişi bir kliklə <strong>+994 50 482 72 20</strong> nömrəsinə göndərin — ustanıza hazır texniki vərəq linki çatır.</p>
           </div>
           <div class="feature-card">
             <div class="feature-num">3</div>
@@ -1302,7 +1323,7 @@
               Ölçü götürülməsi və quraşdırma ödənişlidirmi?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR.</div>
+            <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR. Birbaşa usta çağırışı üçün <strong>+994 50 482 72 20</strong> nömrəsi ilə əlaqə saxlaya bilərsiniz.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
@@ -1367,14 +1388,14 @@
             <ul class="footer-links">
               <li>Sumqayıt və Bakı üzrə pulsuz ölçü</li>
               <li><a href="tel:+994504827220" id="footerPhoneLink">+994 50 482 72 20</a></li>
-              <li><a href="https://wa.me/994504827220" id="footerWhatsappLink" target="_blank" rel="noopener">WhatsApp ilə yaz</a></li>
+              <li><a href="https://wa.me/994504827220" id="footerWhatsappLink" target="_blank" rel="noopener">WhatsApp: +994 50 482 72 20</a></li>
               <li>Hər gün: 09:00 – 20:00</li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <span>© 2026 pencerem.az — Bütün hüquqlar qorunur.</span>
-          <span>Keyfiyyətli qapı-pəncərə, duş kabina və cambalkon sistemləri</span>
+          <span>Usta əlaqə: +994 50 482 72 20</span>
         </div>
       </div>
     </footer>
@@ -1398,11 +1419,11 @@
           <div class="form-grid">
             <div class="form-field">
               <label for="custName">Ad və Soyad *</label>
-              <input type="text" id="custName" placeholder="Məs: Elvin Məmmədov" />
+              <input type="text" id="custName" placeholder="Ad və soyadınızı daxil edin" />
             </div>
             <div class="form-field">
               <label for="custPhone">Telefon nömrəsi *</label>
-              <input type="tel" id="custPhone" placeholder="050 000 00 00" />
+              <input type="tel" id="custPhone" placeholder="Mobil nömrəniz (məs: 050 482 72 20)" />
             </div>
             <div class="form-field full">
               <label for="custAddress">Ünvan / Qeyd</label>
@@ -1421,7 +1442,7 @@
           <span style="color:var(--accent);" id="cartTotalPrice">0 AZN</span>
         </div>
         <button type="button" class="btn btn-emerald" id="sendWhatsappOrderBtn" style="width:100%;padding:13px;">
-          WhatsApp ilə Sifariş Ver
+          WhatsApp ilə Sifariş Ver (+994 50 482 72 20)
         </button>
         <div class="usta-tools-row">
           <button type="button" class="btn btn-outline" id="previewUstaLinkBtn">Usta Linkini Yoxla (Önizləmə)</button>
@@ -1436,16 +1457,17 @@
 
   <script>
     /* ==========================================================================
-       1. CENTRALIZED MASTER PHONE CONFIG
+       1. CENTRALIZED MASTER PHONE CONFIG (STRICTLY 050 482 72 20)
        ========================================================================== */
     const MASTER_CONFIG = {
+      brandName: 'pencerem.az',
       phoneDisplay: '+994 50 482 72 20',
+      phoneShort: '050 482 72 20',
       phoneTel: '+994504827220',
-      whatsappNumber: '994504827220',
-      brand: 'pencerem.az'
+      whatsappNum: '994504827220'
     };
 
-    const CART_STORAGE_KEY = 'pencerem_az_cart_v7';
+    const CART_STORAGE_KEY = 'pencerem_az_cart_v8';
 
     /* ==========================================================================
        2. HIDDEN BACKEND PRICING ENGINE (NEVER SHOWN TO CUSTOMER)
@@ -1479,14 +1501,14 @@
       // SHOWER CABIN (DUŞ KABİNA) HIDDEN RATES
       shower: {
         glassPerSqm: {
-          sh_clear8: 95,
-          sh_frosted8: 110,
-          sh_bronze8: 120
+          sh_clear8: 52,
+          sh_frosted8: 58,
+          sh_bronze8: 62
         },
         hardwareKit: {
-          sh_corner_l: 125,     // 90° künc profili, maqnit rezin, künc dəsti
-          sh_corner_oval: 155,  // Radius/oval künc relsi, əyri şüşə fərqi, künc dəsti
-          sh_straight: 80       // Düz divararası dəst
+          sh_corner_l: 135,     // 90° künc profili, maqnit rezin, künc dəsti
+          sh_corner_oval: 165,  // Radius/oval künc relsi, əyri şüşə fərqi, künc dəsti
+          sh_straight: 85       // Düz divararası dəst
         },
         colorMult: {
           chrome: 1.00,
@@ -1497,20 +1519,17 @@
 
       // CAMBALKON (SİYİRMƏ + KİTAB + TƏKQAT vs CÜTQAT PROFİL FƏRQİ) HIDDEN RATES
       cambalkon: {
-        // Glass per m²
         glassPerSqm: {
           cb_single_clear: 65,    // Təkqat 8mm temperli (Ağ)
           cb_single_tinted: 78,   // Təkqat 8mm temperli (Rəngli/Bürünc/Tünd)
           cb_double_clear: 115,   // Cütqat Isıcamlı 4+12+4 (Ağ)
           cb_double_tinted: 132   // Cütqat Isıcamlı 4+12+4 (Rəngli/Bürünc/Tünd)
         },
-        // Aluminum rail & frame profile per meter (rounded to 6m boys)
         railPerMeter: {
           single: 16,             // Standart üst/alt rels
           double: 26              // Qalın termo-alüminium daşıyıcı rels
         },
         sashFramePerMeter: 14,    // Cütqatda HƏR qanadın ətrafında əlavə alüminium çərçivə profili
-        // Hardware / Rollers / Thermal Brushes per panel
         hardwarePerPanel: {
           kitab_single: 18,
           kitab_double: 34,       // Ağır yükə davamlı qoşa çarx + termo fırça
@@ -1518,10 +1537,10 @@
           siyirme_double: 38
         },
         colorMult: {
-          cb_white: 1.00,
-          cb_eloksal: 1.06,
-          cb_anthracite: 1.14,
-          cb_brown: 1.14
+          cb_eloksal: 1.00,
+          cb_anthracite: 1.12,
+          cb_black: 1.12,
+          cb_golden_oak: 1.18
         }
       },
 
@@ -1536,12 +1555,13 @@
 
     const CATEGORIES = {
       pvc_win: {
-        id: 'pvc_win', name: 'PVC Pəncərə', sub: '1, 2, 3 gözlü',
+        id: 'pvc_win', name: 'PVC Pəncərə', sub: '1, 2, 3, 4 gözlü',
         step1: 'Pəncərə Modeli', step3: 'Profil Səviyyəsi', step4: 'Şüşə Növü', step5: 'Profil Rəngi',
         models: [
           { id: 'w1', name: '1 Gözlü Pəncərə', panes: 1, defaultSashes: ['right'], w: 80, h: 130 },
           { id: 'w2', name: '2 Gözlü Pəncərə', panes: 2, defaultSashes: ['fixed', 'right'], w: 140, h: 140 },
-          { id: 'w3', name: '3 Gözlü Pəncərə', panes: 3, defaultSashes: ['fixed', 'tilt_right', 'fixed'], w: 210, h: 140 }
+          { id: 'w3', name: '3 Gözlü Pəncərə', panes: 3, defaultSashes: ['fixed', 'tilt_right', 'fixed'], w: 210, h: 140 },
+          { id: 'w4', name: '4 Gözlü Pəncərə', panes: 4, defaultSashes: ['fixed', 'left', 'right', 'fixed'], w: 280, h: 145 }
         ],
         profiles: ['yerli_ucuz', 'yerli_orta', 'yerli_bahali', 'turk_bahali'],
         glasses: ['cut_ag', 'cut_reng', 'tek_ag', 'tek_reng'],
@@ -1632,10 +1652,10 @@
         { id: 'gold', name: 'Qızılı (Gold)', hex: '#D97706', stroke: '#92400E' }
       ],
       cambalkon: [
-        { id: 'cb_white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8' },
-        { id: 'cb_eloksal', name: 'Eloksal Boz', hex: '#94A3B8', stroke: '#475569' },
+        { id: 'cb_eloksal', name: 'Eloksal Gümüşü', hex: '#CBD5E1', stroke: '#64748B' },
         { id: 'cb_anthracite', name: 'Antrasit', hex: '#2D3748', stroke: '#0F172A' },
-        { id: 'cb_brown', name: 'Tünd Qəhvəyi', hex: '#4A2C18', stroke: '#2D1A0E' }
+        { id: 'cb_black', name: 'Qara Mat', hex: '#18181B', stroke: '#09090B' },
+        { id: 'cb_golden_oak', name: 'Qızılı Palıd', hex: '#B46927', stroke: '#7C4314' }
       ]
     };
 
@@ -1731,15 +1751,17 @@
           sashMeters: +sashMeters.toFixed(2), sashBoys,
           totalBoys, totalProfileMeters,
           glassArea: +glassArea.toFixed(2),
-          panelArea: +panelArea.toFixed(2)
+          panelArea: +panelArea.toFixed(2),
+          profileCost: Math.round(profileCost),
+          glassCost: Math.round(glassArea * glassRate + panelArea * panelRate)
         };
       } else if (item.category === 'shower') {
         const isCorner = Boolean(model.isCorner);
         const totalW = isCorner ? (W + W2) : W;
         area = +(totalW * H).toFixed(2);
 
-        const glassRate = PRICING_CONFIG.shower.glassPerSqm[item.glass] || 95;
-        const kitCost = PRICING_CONFIG.shower.hardwareKit[model.id] || 110;
+        const glassRate = PRICING_CONFIG.shower.glassPerSqm[item.glass] || 52;
+        const kitCost = PRICING_CONFIG.shower.hardwareKit[model.id] || 135;
         const colorMult = PRICING_CONFIG.shower.colorMult[item.color] || 1.0;
 
         unitPrice = (area * glassRate) + (kitCost * colorMult);
@@ -1749,7 +1771,9 @@
           isCorner,
           totalWidthCm: Math.round(totalW * 100),
           glassArea: area,
-          hardwareLabel: isCorner ? 'Künc profili + Maqnit rezin + Künc dəsti' : 'Divararası profil + Rolik/Menteşə dəsti'
+          hardwareLabel: isCorner ? 'Künc profili + Maqnit rezin + Künc dəsti' : 'Divararası profil + Rolik/Menteşə dəsti',
+          glassCost: Math.round(area * glassRate),
+          hardwareCost: Math.round(kitCost * colorMult)
         };
       } else if (item.category === 'cambalkon') {
         const isDouble = item.glass === 'cb_double_clear' || item.glass === 'cb_double_tinted';
@@ -1790,7 +1814,9 @@
           sashFrameMeters: +sashFrameMeters.toFixed(2),
           sashFrameBoys,
           totalBoys: railBoys + sashFrameBoys,
-          glassArea: area
+          glassArea: area,
+          profileCost: Math.round((railCost + sashFrameCost) * colorMult),
+          glassCost: Math.round(glassCost)
         };
       }
 
@@ -1826,10 +1852,8 @@
       if (item.modelId === 'sh_corner_l') {
         return `
           <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Back 90-degree Tiled Bathroom Walls -->
             <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
             <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
-            <!-- Subtle Tile Lines on Back Walls -->
             <line x1="170" y1="65" x2="58" y2="111" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
             <line x1="170" y1="102" x2="58" y2="148" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
             <line x1="170" y1="65" x2="282" y2="111" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
@@ -1837,38 +1861,30 @@
             <line x1="114" y1="51" x2="114" y2="161" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
             <line x1="226" y1="51" x2="226" y2="161" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
 
-            <!-- Stylized Shower Head Silhouette Inside -->
             <line x1="138" y1="60" x2="138" y2="120" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
             <path d="M138,60 Q146,54 156,60" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
             <ellipse cx="158" cy="63" rx="8" ry="3.5" fill="#94A3B8"/>
 
-            <!-- 3D Shower Tray / Curb Base -->
             <polygon points="170,138 58,184 170,224 282,184" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
             <polygon points="58,184 170,224 170,234 58,194" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
             <polygon points="282,184 170,224 170,234 282,194" fill="#94A3B8" stroke="#64748B" stroke-width="1"/>
 
-            <!-- Left Glass Panel (Coming forward from left wall to front 90° corner) -->
             <polygon points="58,74 170,114 170,222 58,182" fill="${glFill}" stroke="${profDark}" stroke-width="1.6"/>
-            <!-- Right Glass Panel (Coming forward from right wall to front 90° corner) -->
             <polygon points="282,74 170,114 170,222 282,182" fill="${glFill2}" stroke="${profDark}" stroke-width="1.6"/>
 
-            <!-- Glass Gloss / Reflection Streaks -->
             <line x1="76" y1="92" x2="108" y2="130" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.65" stroke-linecap="round"/>
             <line x1="82" y1="112" x2="102" y2="136" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round"/>
             <line x1="258" y1="92" x2="226" y2="132" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.65" stroke-linecap="round"/>
 
-            <!-- Top, Bottom & Vertical Corner Aluminum Profiles -->
             <polyline points="58,74 170,114 282,74" fill="none" stroke="${prof}" stroke-width="4.2" stroke-linejoin="round"/>
             <polyline points="58,182 170,222 282,182" fill="none" stroke="${prof}" stroke-width="4" stroke-linejoin="round"/>
             <line x1="170" y1="114" x2="170" y2="222" stroke="${profDark}" stroke-width="3.6"/>
             <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
             <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
 
-            <!-- Door Handles (Chrome / Black / Gold) -->
             <line x1="156" y1="154" x2="156" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
             <line x1="184" y1="154" x2="184" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
 
-            <!-- Separate Dimension Labels (En 1, En 2, Hündürlük) -->
             <rect x="74" y="210" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="101" y="222" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
 
@@ -1885,36 +1901,27 @@
       if (item.modelId === 'sh_corner_oval') {
         return `
           <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Back 90-degree Tiled Walls -->
             <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
             <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
-            <!-- Shower Head Inside -->
             <line x1="142" y1="60" x2="142" y2="118" stroke="#94A3B8" stroke-width="2.2"/>
             <ellipse cx="160" cy="63" rx="8" ry="3.5" fill="#94A3B8"/>
 
-            <!-- Oval 3D Tray Base -->
             <path d="M170,138 L58,184 Q170,236 282,184 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
             <path d="M58,184 Q170,236 282,184 L282,194 Q170,246 58,194 Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
 
-            <!-- Curved Glass Front + Side Panels -->
             <path d="M58,74 Q170,126 282,74 L282,182 Q170,234 58,182 Z" fill="${glFill}" stroke="${profDark}" stroke-width="1.6"/>
-            <!-- Curved Top & Bottom Rails -->
             <path d="M58,74 Q170,126 282,74" fill="none" stroke="${prof}" stroke-width="4.4"/>
             <path d="M58,182 Q170,234 282,182" fill="none" stroke="${prof}" stroke-width="4.2"/>
-            <!-- Vertical Stanchions + Center Split -->
             <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
             <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
             <line x1="115" y1="95" x2="115" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
             <line x1="225" y1="95" x2="225" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
             <line x1="170" y1="100" x2="170" y2="208" stroke="${profDark}" stroke-width="2"/>
 
-            <!-- Handles -->
             <line x1="158" y1="145" x2="158" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
             <line x1="182" y1="145" x2="182" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Gloss -->
             <path d="M126,108 Q148,118 156,142" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.65" stroke-linecap="round"/>
 
-            <!-- Dimension Labels -->
             <rect x="74" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="101" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
             <rect x="212" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
@@ -1928,23 +1935,17 @@
       // C) STRAIGHT WALL-TO-WALL SHOWER CABIN
       return `
         <svg viewBox="0 0 340 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-          <!-- Left & Right Bathroom Walls -->
           <rect x="44" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
           <rect x="276" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
-          <!-- Top & Bottom Rails -->
           <rect x="64" y="36" width="212" height="5" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
           <rect x="64" y="202" width="212" height="6" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
-          <!-- Fixed Left Glass + Sliding Right Door -->
           <rect x="66" y="41" width="103" height="161" fill="${glFill}" stroke="${profDark}" stroke-width="1.4"/>
           <rect x="171" y="41" width="103" height="161" fill="${glFill2}" stroke="${profDark}" stroke-width="1.4"/>
-          <!-- Gloss -->
           <line x1="82" y1="60" x2="112" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
           <line x1="190" y1="60" x2="220" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
-          <!-- Handle + Slide Arrow -->
           <line x1="184" y1="112" x2="184" y2="140" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
           <line x1="214" y1="126" x2="240" y2="126" stroke="#0F172A" stroke-width="1.6"/>
           <polyline points="220,121 214,126 220,131" fill="none" stroke="#0F172A" stroke-width="1.6"/>
-          <!-- Dimensions -->
           <line x1="64" y1="22" x2="276" y2="22" stroke="#EA580C" stroke-width="1.4"/>
           <rect x="142" y="12" width="56" height="18" rx="6" fill="#EA580C"/>
           <text x="170" y="24.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
@@ -1970,9 +1971,7 @@
 
       let panelsSvg = '';
       if (!isSiyirme) {
-        // KITAB KİMİ AÇILAN (QATLANAN) — Left 2 panels folded inward in perspective + right flat panels
         panelsSvg += `
-          <!-- Folded Perspective Book Panels on Left -->
           <polygon points="${x0 + 4},${y0 + 8} ${x0 + 28},${y0 + 18} ${x0 + 28},${y0 + h - 18} ${x0 + 4},${y0 + h - 8}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
           <polygon points="${x0 + 28},${y0 + 18} ${x0 + 52},${y0 + 10} ${x0 + 52},${y0 + h - 10} ${x0 + 28},${y0 + h - 18}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
         `;
@@ -1984,13 +1983,11 @@
             <line x1="${px + 10}" y1="${y0 + 22}" x2="${px + 24}" y2="${y0 + 40}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
           `;
         }
-        // Folding Arc Arrow
         panelsSvg += `
           <path d="M${x0 + 78},${y0 + h/2} Q${x0 + 48},${y0 + h/2 - 22} ${x0 + 30},${y0 + h/2}" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
           <polyline points="${x0 + 36},${y0 + h/2 - 5} ${x0 + 30},${y0 + h/2} ${x0 + 37},${y0 + h/2 + 4}" fill="none" stroke="#EA580C" stroke-width="2"/>
         `;
       } else {
-        // SİYİRMƏ (SÜRMƏLİ 3–5 RAYLI) — Slightly overlapping parallel panels + horizontal arrows
         for (let i = 0; i < 4; i++) {
           const px = x0 + 4 + i * 60;
           const pyOffset = (i % 2) * 3;
@@ -2000,7 +1997,6 @@
             <line x1="${px + 12}" y1="${y0 + 24}" x2="${px + 26}" y2="${y0 + 44}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
           `;
         }
-        // Horizontal Sliding Arrows (← →)
         panelsSvg += `
           <line x1="138" y1="${y0 + h/2}" x2="202" y2="${y0 + h/2}" stroke="#EA580C" stroke-width="2.2"/>
           <polyline points="146,${y0 + h/2 - 5} 138,${y0 + h/2} 146,${y0 + h/2 + 5}" fill="none" stroke="#EA580C" stroke-width="2.2"/>
@@ -2010,23 +2006,19 @@
 
       return `
         <svg viewBox="0 0 340 232" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-          <!-- Dimensions -->
           <line x1="${x0}" y1="${y0 - 12}" x2="${x0 + w}" y2="${y0 - 12}" stroke="#EA580C" stroke-width="1.4"/>
           <rect x="${x0 + w/2 - 28}" y="${y0 - 22}" width="56" height="18" rx="6" fill="#EA580C"/>
           <text x="${x0 + w/2}" y="${y0 - 9.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
           <line x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + h}" stroke="#0F172A" stroke-width="1.4"/>
           <text x="${x0 - 22}" y="${y0 + h/2}" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + h/2})">${item.h} sm</text>
 
-          <!-- Top & Bottom Aluminum Carrier Rails (Thicker for Double Glazing) -->
           <rect x="${x0}" y="${y0}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
           <rect x="${x0}" y="${y0 + h - (isDouble ? 10 : 7)}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
-          <!-- Side Wall Profiles -->
           <rect x="${x0}" y="${y0}" width="5" height="${h}" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
           <rect x="${x0 + w - 5}" y="${y0}" width="5" height="${h}" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
 
           ${panelsSvg}
 
-          <!-- System Badge at Bottom -->
           <rect x="82" y="204" width="176" height="20" rx="10" fill="${isDouble ? '#0F172A' : '#E2E8F0'}"/>
           <text x="170" y="217.5" text-anchor="middle" fill="${isDouble ? '#FFFFFF' : '#0F172A'}" font-size="9.5" font-weight="700">
             ${isSiyirme ? 'Siyirmə' : 'Kitab'} • ${isDouble ? 'Cütqat Isıcamlı + Profil' : 'Təkqat 8mm Temperli'}
@@ -2050,12 +2042,12 @@
       const frameFill = colorObj.hex;
       const frameStroke = colorObj.stroke;
 
-      const ratio = Math.min(2.2, Math.max(0.42, (item.w || 140) / (item.h || 140)));
+      const ratio = Math.min(2.3, Math.max(0.42, (item.w || 140) / (item.h || 140)));
       let boxW = 220, boxH = 155;
-      if (ratio >= 1.4) { boxW = 240; boxH = Math.round(240 / ratio); }
+      if (ratio >= 1.4) { boxW = 248; boxH = Math.round(248 / ratio); }
       else if (ratio <= 0.7) { boxH = 165; boxW = Math.round(165 * ratio); }
       else { boxH = 155; boxW = Math.round(155 * ratio); }
-      boxW = Math.min(250, Math.max(82, boxW));
+      boxW = Math.min(256, Math.max(82, boxW));
       boxH = Math.min(168, Math.max(82, boxH));
 
       const x0 = Math.round((340 - boxW) / 2);
@@ -2092,7 +2084,7 @@
         } else {
           innerContent = `
             <rect x="${px}" y="${mainY}" width="${pw}" height="${mainH}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
-            <line x1="${px + 8}" y1="${mainY + 14}" x2="${px + Math.min(28, pw - 8)}" y2="${mainY + 34}" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.6" stroke-linecap="round"/>
+            <line x1="${px + 6}" y1="${mainY + 14}" x2="${px + Math.min(26, pw - 6)}" y2="${mainY + 34}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
           `;
         }
 
@@ -2101,13 +2093,13 @@
         const midX = px + pw / 2;
 
         if (sashType === 'left') {
-          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'right') {
-          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'tilt_left') {
-          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         } else if (sashType === 'tilt_right') {
-          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         }
 
         panesSvg += `<g ${hitAttr}>${innerContent}${openingSvg}</g>`;
@@ -2546,7 +2538,7 @@
     function generateUstaOrderLink(payload) {
       const encoded = toBase64Url(JSON.stringify(payload));
       const isHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      const baseUrl = isHosted ? (window.location.origin + window.location.pathname) : `https://${MASTER_CONFIG.brand}/`;
+      const baseUrl = isHosted ? (window.location.origin + window.location.pathname) : `https://${MASTER_CONFIG.brandName}/`;
       return `${baseUrl}?sifaris=${encoded}`;
     }
 
@@ -2561,10 +2553,10 @@
     function buildWhatsappMessage(payload, ustaLink) {
       let grandTotal = 0;
       const lines = [
-        `Salam! *${MASTER_CONFIG.brand}* saytından yeni sifariş:`,
+        `Salam! *${MASTER_CONFIG.brandName}* saytından yeni sifariş:`,
         `📋 Sifariş №: *${payload.id}*`,
         `👤 Müştəri: ${payload.c.n}`,
-        payload.c.p ? `📞 Telefon: ${payload.c.p}` : null,
+        payload.c.p ? `📞 Müştəri telefonu: ${payload.c.p}` : null,
         payload.c.a ? `📍 Ünvan / Qeyd: ${payload.c.a}` : null,
         ``, `*Sifariş olunan məhsullar:*`
       ].filter(Boolean);
@@ -2598,15 +2590,15 @@
        10. MASTER ORDER SHEET RENDERER ("USTA SİFARİŞ VƏRƏQİ")
        ========================================================================== */
     function openUstaOrderSheet(payload) {
-      const splash = document.getElementById('splash-screen');
+      const splash = document.getElementById('splashScreen');
       if (splash) splash.style.display = 'none';
-      document.getElementById('main-site').style.display = 'none';
+      document.getElementById('mainSite').style.display = 'none';
       document.getElementById('cartModal').classList.remove('open');
       document.getElementById('sideDrawer').classList.remove('open');
       document.getElementById('drawerBackdrop').classList.remove('open');
       forceUnlockBodyScroll(false);
 
-      const ustaView = document.getElementById('usta-view');
+      const ustaView = document.getElementById('ustaView');
       ustaView.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'instant' });
 
@@ -2698,7 +2690,7 @@
         <div class="usta-banner">
           <div>
             <h1>Usta Sifariş Vərəqi — ${payload.id}</h1>
-            <div class="usta-banner-meta">Tarix: ${payload.dt} • ${MASTER_CONFIG.brand} • ${MASTER_CONFIG.phoneDisplay}</div>
+            <div class="usta-banner-meta">Tarix: ${payload.dt} • ${MASTER_CONFIG.brandName} • ${MASTER_CONFIG.phoneDisplay}</div>
           </div>
           <div class="usta-actions">
             <button type="button" class="btn btn-primary" onclick="window.print()">Çap et</button>
@@ -2721,7 +2713,7 @@
           </div>
           ${itemsHtml}
           <div class="usta-total-bar">
-            <span>Ümumi Sifariş Məbləği:</span>
+            <span>Ümumi Sifariş Məbləği (Quraşdırma daxil):</span>
             <span>${grandTotal} AZN</span>
           </div>
         </div>
@@ -2729,7 +2721,7 @@
 
       document.getElementById('backToSiteBtn').addEventListener('click', () => {
         ustaView.classList.remove('active');
-        document.getElementById('main-site').style.display = 'block';
+        document.getElementById('mainSite').style.display = 'block';
         try { window.history.replaceState({}, '', window.location.origin + window.location.pathname); } catch (e) {}
       });
     }
@@ -2804,22 +2796,26 @@
     }
 
     function injectMasterContact() {
-      const waDirect = `https://wa.me/${MASTER_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Salam! ${MASTER_CONFIG.brand} saytından məsləhət və pulsuz ölçü üçün yazıram.`)}`;
+      const waDirect = `https://wa.me/${MASTER_CONFIG.whatsappNum}?text=${encodeURIComponent(`Salam! ${MASTER_CONFIG.brandName} saytından məsləhət və pulsuz ölçü üçün yazıram.`)}`;
+      document.getElementById('headerPhonePill').href = `tel:${MASTER_CONFIG.phoneTel}`;
+      document.getElementById('headerPhonePill').textContent = `📞 ${MASTER_CONFIG.phoneShort}`;
       document.getElementById('drawerMasterPhoneDisplay').textContent = MASTER_CONFIG.phoneDisplay;
       document.getElementById('drawerCallBtn').href = `tel:${MASTER_CONFIG.phoneTel}`;
       document.getElementById('drawerWhatsappBtn').href = waDirect;
       document.getElementById('heroWhatsappBtn').href = waDirect;
+      document.getElementById('heroWhatsappBtn').textContent = `WhatsApp (${MASTER_CONFIG.phoneShort})`;
       const footerPhone = document.getElementById('footerPhoneLink');
       footerPhone.textContent = MASTER_CONFIG.phoneDisplay;
       footerPhone.href = `tel:${MASTER_CONFIG.phoneTel}`;
       document.getElementById('footerWhatsappLink').href = waDirect;
+      document.getElementById('footerWhatsappLink').textContent = `WhatsApp: ${MASTER_CONFIG.phoneDisplay}`;
     }
 
     function initApp() {
       if (checkUstaUrlParam()) return;
       injectMasterContact();
 
-      const splash = document.getElementById('splash-screen');
+      const splash = document.getElementById('splashScreen');
       setTimeout(() => {
         splash.classList.add('hide');
         setTimeout(() => { splash.style.display = 'none'; }, 300);
@@ -2908,7 +2904,7 @@
         const payload = buildOrderPayload();
         const link = generateUstaOrderLink(payload);
         const msg = buildWhatsappMessage(payload, link);
-        window.open(`https://wa.me/${MASTER_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        window.open(`https://wa.me/${MASTER_CONFIG.whatsappNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       });
 
       document.getElementById('previewUstaLinkBtn').addEventListener('click', () => { if (cart.length) openUstaOrderSheet(buildOrderPayload()); });
