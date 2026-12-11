@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pencerem.az</title>
-  <meta name="description" content="pencerem.az — PVC və Alüminium pəncərə, qapı, 8mm temperli duş kabina və cambalkon sistemləri. Canlı interaktiv qiymət kalkulyatoru." />
+  <meta name="description" content="pencerem.az — PVC və Alüminium pəncərə, qapı, 3D künc duş kabina və kitab/siyirmə cambalkon sistemləri. Canlı interaktiv qiymət kalkulyatoru." />
 
   <!-- Custom 3D Architectural Opening-Window SVG Favicon (No letter "P") -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%230F172A'/%3E%3Cstop offset='1' stop-color='%231E293B'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl' x1='14' y1='11' x2='36' y2='37' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2338BDF8' stop-opacity='0.95'/%3E%3Cstop offset='1' stop-color='%230EA5E9' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='10' y1='38' x2='38' y2='38' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23F97316'/%3E%3Cstop offset='1' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23bg)'/%3E%3Crect x='10' y='9' width='28' height='28' rx='3.5' fill='none' stroke='%23FFFFFF' stroke-width='2.6'/%3E%3Cpath d='M13.5 12.5 L29.5 10.5 L29.5 34.5 L13.5 33.5 Z' fill='url(%23gl)' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cline x1='17' y1='16' x2='24' y2='23' stroke='%23FFFFFF' stroke-width='1.8' stroke-opacity='0.78' stroke-linecap='round'/%3E%3Cline x1='17' y1='22' x2='21.5' y2='26.5' stroke='%23FFFFFF' stroke-width='1.5' stroke-opacity='0.58' stroke-linecap='round'/%3E%3Crect x='10' y='39' width='28' height='3.2' rx='1.6' fill='url(%23sun)'/%3E%3C/svg%3E" />
@@ -16,7 +16,7 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & AMBIENT ARCHITECTURAL BACKGROUND (NO SQUARE GRIDS)
+       1. DESIGN TOKENS & AMBIENT ARCHITECTURAL BACKGROUND
        ========================================================================== */
     :root {
       --bg-white: #FFFFFF;
@@ -31,7 +31,6 @@
       --accent-hover: #C2410C;
       --accent-soft: #FFF7ED;
       --emerald: #16A34A;
-      --emerald-hover: #15803D;
       --emerald-soft: #F0FDF4;
       --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.09), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
@@ -46,7 +45,7 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
-      overflow-x: clip; /* Preserves position:sticky across all browsers */
+      overflow-x: clip;
     }
     section[id], footer[id] { scroll-margin-top: 78px; }
     body {
@@ -100,7 +99,7 @@
       gap: 14px;
       padding: 18px 28px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(226, 232, 240, 0.9);
       box-shadow: var(--shadow-lg);
       overflow: hidden;
@@ -121,16 +120,11 @@
       color: var(--text-main);
     }
     .splash-wordmark span { color: var(--accent); }
-    @keyframes splashIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes splashShimmer {
-      to { transform: translateX(140%); }
-    }
+    @keyframes splashIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    @keyframes splashShimmer { to { transform: translateX(140%); } }
 
     /* ==========================================================================
-       3. STICKY 64px HEADER & 3-LINE MENU BUTTON (ALL DEVICES)
+       3. STICKY 64px HEADER & 3-LINE MENU BUTTON
        ========================================================================== */
     .site-header {
       position: sticky;
@@ -170,11 +164,7 @@
     .nav-links a { transition: color 0.18s; }
     .nav-links a:hover { color: var(--accent); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
     .cart-header-btn {
       height: 40px;
       padding: 0 13px;
@@ -240,11 +230,7 @@
       overscroll-behavior: none;
       transition: opacity 0.22s var(--ease), visibility 0.22s var(--ease);
     }
-    .drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .side-drawer {
       position: fixed;
       top: 0;
@@ -264,12 +250,7 @@
       transform: translateX(100%);
       transition: transform 0.24s var(--ease), opacity 0.22s var(--ease), visibility 0.22s var(--ease);
     }
-    .side-drawer.open {
-      visibility: visible;
-      pointer-events: auto;
-      opacity: 1;
-      transform: translateX(0);
-    }
+    .side-drawer.open { visibility: visible; pointer-events: auto; opacity: 1; transform: translateX(0); }
     .drawer-head {
       padding: 18px 20px;
       border-bottom: 1px solid var(--border);
@@ -304,11 +285,7 @@
       transition: all 0.18s;
       width: 100%;
     }
-    .drawer-link:hover {
-      background: var(--accent-soft);
-      border-color: rgba(234, 88, 12, 0.22);
-      color: var(--accent);
-    }
+    .drawer-link:hover { background: var(--accent-soft); border-color: rgba(234, 88, 12, 0.22); color: var(--accent); }
     .drawer-link-left { display: flex; align-items: center; gap: 11px; }
     .drawer-master-card {
       margin: 0 16px 16px;
@@ -320,24 +297,9 @@
       flex-direction: column;
       gap: 10px;
     }
-    .drawer-master-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #94A3B8;
-    }
-    .drawer-master-phone {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
-    }
-    .drawer-master-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .drawer-master-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94A3B8; }
+    .drawer-master-phone { font-size: 1.15rem; font-weight: 800; color: #FFFFFF; }
+    .drawer-master-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     /* ==========================================================================
        5. BUTTONS
@@ -368,17 +330,13 @@
       box-shadow: 0 8px 20px -5px rgba(22, 163, 74, 0.36);
     }
     .btn-emerald:hover { transform: translateY(-1px); }
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
+    .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: var(--border-strong); }
     .btn-outline:hover { border-color: var(--text-main); background: var(--bg-pearl); }
     .btn-ghost { background: var(--bg-soft); color: var(--text-main); }
     .btn-ghost:hover { background: var(--border); }
 
     /* ==========================================================================
-       6. HERO SECTION — AMBIENT GLASS SHEEN + 4-TAB LIVE SHOWCASE
+       6. HERO SECTION + 4-TAB LIVE SHOWCASE
        ========================================================================== */
     .hero {
       position: relative;
@@ -390,24 +348,7 @@
       border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       overflow-x: clip;
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -25%;
-      right: -10%;
-      width: 56%;
-      height: 150%;
-      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.65) 48%, rgba(255, 255, 255, 0.18) 54%, transparent 65%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
     .hero-badge {
       display: inline-flex;
       align-items: center;
@@ -434,25 +375,10 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--text-body);
-      max-width: 540px;
-      margin-bottom: 22px;
-    }
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    .hero-sub { font-size: 1rem; color: var(--text-body); max-width: 540px; margin-bottom: 22px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .hero-ctas .btn { padding: 13px 22px; font-size: 0.95rem; }
-    .trust-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 520px;
-    }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; }
     .trust-item {
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(226, 232, 240, 0.9);
@@ -463,9 +389,8 @@
     .trust-item strong { display: block; font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
     .trust-item span { font-size: 0.75rem; color: var(--text-light); }
 
-    /* Interactive 4-Tab Hero Showcase Card */
     .showcase-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -473,12 +398,7 @@
       box-shadow: var(--shadow-lg);
       padding: 16px;
     }
-    .showcase-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .showcase-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .showcase-tab {
       padding: 9px 10px;
       border-radius: 10px;
@@ -492,11 +412,7 @@
       text-align: center;
     }
     .showcase-tab:hover { border-color: var(--border-strong); color: var(--text-main); }
-    .showcase-tab.active {
-      background: var(--text-main);
-      color: #fff;
-      border-color: var(--text-main);
-    }
+    .showcase-tab.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
     .showcase-stage {
       background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
       border: 1px solid var(--border);
@@ -505,7 +421,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 215px;
+      min-height: 225px;
       position: relative;
       margin-bottom: 14px;
     }
@@ -521,13 +437,7 @@
       font-weight: 700;
       color: var(--text-main);
     }
-    .showcase-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .showcase-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .showcase-meta-title { font-weight: 800; font-size: 0.96rem; color: var(--text-main); }
     .showcase-meta-sub { font-size: 0.8rem; color: var(--text-light); }
     .showcase-price-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -542,26 +452,12 @@
       border-top: 1px solid rgba(226, 232, 240, 0.7);
       border-bottom: 1px solid rgba(226, 232, 240, 0.7);
     }
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 28px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 28px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
     .section-head p { color: var(--text-body); font-size: 0.95rem; }
 
-    /* Category Grid */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    /* Category Grid (5 categories) */
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
     .cat-btn {
       background: rgba(255, 255, 255, 0.94);
       border: 1.5px solid var(--border);
@@ -576,11 +472,7 @@
       text-align: center;
     }
     .cat-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .cat-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.24);
-    }
+    .cat-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.24); }
     .cat-icon {
       width: 34px;
       height: 34px;
@@ -592,8 +484,8 @@
       color: var(--text-main);
     }
     .cat-btn.active .cat-icon { background: var(--accent); color: #fff; }
-    .cat-name { font-weight: 800; font-size: 0.88rem; color: var(--text-main); }
-    .cat-sub { font-size: 0.72rem; color: var(--text-light); }
+    .cat-name { font-weight: 800; font-size: 0.86rem; color: var(--text-main); }
+    .cat-sub { font-size: 0.71rem; color: var(--text-light); }
 
     /* STICKY COMPACT LIVE PREVIEW BAR FOR MOBILE & TABLET (< 960px) */
     .mobile-sticky-preview {
@@ -609,14 +501,10 @@
       margin-bottom: 18px;
       box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16);
     }
-    .msp-compact-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .msp-compact-row { display: flex; align-items: center; gap: 12px; }
     .msp-svg-box {
-      width: 124px;
-      min-width: 116px;
+      width: 126px;
+      min-width: 118px;
       flex-shrink: 0;
       background: var(--bg-pearl);
       border: 1px solid var(--border);
@@ -628,44 +516,19 @@
     }
     .msp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .msp-title { font-weight: 800; font-size: 0.88rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .msp-dims { font-size: 0.75rem; font-weight: 600; color: var(--text-light); }
+    .msp-dims { font-size: 0.74rem; font-weight: 600; color: var(--text-light); }
     .msp-price { font-size: 1.12rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
     .msp-btns { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
-    .msp-btn-sm {
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-    }
+    .msp-btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; }
     .msp-btn-add { background: var(--accent); color: #fff; flex: 1; }
     .msp-btn-expand { background: var(--bg-pearl); color: var(--text-main); border-color: var(--border-strong); }
-    .msp-expanded-stage {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
+    .msp-expanded-stage { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .mobile-sticky-preview.expanded .msp-expanded-stage { display: block; }
     .mobile-sticky-preview.expanded .msp-svg-box { display: none; }
-    .msp-expanded-svg {
-      background: var(--bg-pearl);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      max-width: 340px;
-      margin: 0 auto;
-    }
+    .msp-expanded-svg { background: var(--bg-pearl); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-width: 340px; margin: 0 auto; }
 
     /* Interactive Pane Pills */
-    .pane-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-      justify-content: center;
-    }
+    .pane-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; justify-content: center; }
     .pane-pill {
       padding: 6px 10px;
       border-radius: 99px;
@@ -681,44 +544,16 @@
       gap: 5px;
     }
     .pane-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .pane-pill .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-light);
-    }
+    .pane-pill .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-light); }
     .pane-pill.is-tilt .pill-dot { background: var(--accent); }
     .pane-pill.is-open .pill-dot { background: #0284C7; }
 
     /* Calculator 2-Column Layout */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .calc-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .step-block {
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
+    .calc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .calc-card { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .step-block { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
     .step-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
-    .step-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 0.98rem;
-      margin-bottom: 13px;
-      color: var(--text-main);
-    }
+    .step-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; margin-bottom: 13px; color: var(--text-main); }
     .step-num {
       width: 25px;
       height: 25px;
@@ -733,16 +568,8 @@
     }
 
     /* Option Grids */
-    .option-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-      gap: 10px;
-    }
-    .option-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; }
+    .option-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .opt-card {
       background: #fff;
       border: 1.5px solid var(--border);
@@ -753,41 +580,29 @@
       text-align: left;
     }
     .opt-card:hover { border-color: var(--border-strong); background: var(--bg-pearl); }
-    .opt-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-    .opt-title { font-weight: 700; font-size: 0.86rem; color: var(--text-main); margin-bottom: 3px; }
-    .opt-desc { font-size: 0.74rem; color: var(--text-light); line-height: 1.35; }
-    .opt-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--bg-soft);
-      color: var(--text-body);
-    }
+    .opt-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+    .opt-title { font-weight: 700; font-size: 0.85rem; color: var(--text-main); margin-bottom: 3px; }
+    .opt-desc { font-size: 0.73rem; color: var(--text-light); line-height: 1.35; }
+    .opt-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; background: var(--bg-soft); color: var(--text-body); }
     .opt-card.active .opt-badge { background: var(--accent); color: #fff; }
 
     /* Dimension Inputs */
     .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .field-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-body); margin-bottom: 6px; }
+    .dim-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .field-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-body); margin-bottom: 6px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
       width: 100%;
-      padding: 11px 44px 11px 14px;
+      padding: 11px 40px 11px 12px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-main);
       background: #fff;
     }
     .input-wrap input:focus { outline: none; border-color: var(--accent); }
-    .input-unit { position: absolute; right: 12px; font-size: 0.82rem; font-weight: 700; color: var(--text-light); pointer-events: none; }
+    .input-unit { position: absolute; right: 11px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); pointer-events: none; }
 
     .toggle-row {
       margin-top: 13px;
@@ -852,13 +667,7 @@
     .qty-stepper span { min-width: 42px; text-align: center; font-weight: 800; font-size: 0.96rem; }
 
     /* Desktop Sticky Preview Panel */
-    .preview-panel {
-      background: rgba(255, 255, 255, 0.97);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-    }
+    .preview-panel { background: rgba(255, 255, 255, 0.97); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
     .preview-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .preview-title { font-weight: 800; font-size: 0.98rem; }
     .preview-hint { font-size: 0.74rem; color: var(--accent); font-weight: 700; background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
@@ -867,7 +676,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
-      min-height: 220px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -914,7 +723,6 @@
       color: #15803D;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
       white-space: nowrap;
     }
     .live-price-box .free-install-pill {
@@ -935,6 +743,11 @@
       padding: 8px 12px;
       border-radius: var(--radius-sm);
     }
+
+    /* ==========================================================================
+       8. CATALOG, FEATURES, FAQ, FOOTER
+       ========================================================================== */
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .catalog-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -951,60 +764,21 @@
     .catalog-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; }
     .catalog-card p { font-size: 0.86rem; color: var(--text-body); }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .feature-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .feature-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .feature-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 20px; box-shadow: var(--shadow-sm); }
+    .feature-num { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
     .feature-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
     .feature-card p { font-size: 0.86rem; color: var(--text-body); }
 
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
-    .faq-q {
-      width: 100%;
-      padding: 16px 20px;
-      background: transparent;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-      text-align: left;
-    }
+    .faq-q { width: 100%; padding: 16px 20px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); cursor: pointer; text-align: left; }
     .faq-a { display: none; padding: 0 20px 18px; font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
     .faq-item.open .faq-a { display: block; }
     .faq-item.open .faq-chevron { transform: rotate(180deg); }
     .faq-chevron { transition: transform 0.2s; flex-shrink: 0; }
 
-    .site-footer {
-      background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%);
-      color: #CBD5E1;
-      padding: 50px 0 42px;
-    }
+    .site-footer { background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%); color: #CBD5E1; padding: 50px 0 42px; }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .footer-title { color: #fff; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
@@ -1043,51 +817,19 @@
     }
     .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
     .modal-head h3 { font-size: 1.15rem; font-weight: 800; }
-    .icon-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-pearl);
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-body {
-      padding: 20px 22px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      flex: 1;
-    }
+    .icon-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-pearl); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; flex: 1; }
     .cart-item { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; background: var(--bg-pearl); }
     .cart-item-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .cart-item-title { font-weight: 800; font-size: 0.94rem; }
     .cart-item-specs { font-size: 0.8rem; color: var(--text-body); line-height: 1.45; }
     .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
     .cart-item-qty { display: inline-flex; align-items: center; gap: 6px; }
-    .cart-qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .cart-qty-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: #fff; font-weight: 800; cursor: pointer; }
     .cart-item-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
     .form-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-body); margin-bottom: 5px; }
-    .form-field input, .form-field textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      color: var(--text-main);
-    }
+    .form-field input, .form-field textarea { width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--text-main); }
     .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); }
     .modal-foot { padding: 16px 22px; border-top: 1px solid var(--border); background: var(--bg-pearl); display: flex; flex-direction: column; gap: 10px; }
     .modal-total-row { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 1.1rem; }
@@ -1133,9 +875,9 @@
     .usta-svg-box { background: var(--bg-pearl); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; align-items: center; justify-content: center; }
     .usta-cut-box { margin-top: 14px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: var(--radius-sm); padding: 12px 14px; }
     .usta-cut-title { font-size: 0.82rem; font-weight: 800; color: #9A3412; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
-    .usta-cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; font-size: 0.82rem; }
+    .usta-cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; font-size: 0.82rem; }
     .usta-cut-pill { background: #fff; border: 1px solid #FDBA74; border-radius: 8px; padding: 6px 10px; }
-    .usta-cut-pill strong { display: block; color: var(--text-main); font-size: 0.9rem; }
+    .usta-cut-pill strong { display: block; color: var(--text-main); font-size: 0.88rem; }
     .usta-total-bar { background: var(--text-main); color: #fff; padding: 18px 22px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 800; }
 
     /* ==========================================================================
@@ -1143,7 +885,7 @@
        ========================================================================== */
     @media (min-width: 640px) {
       .showcase-tabs { grid-template-columns: repeat(4, 1fr); }
-      .cat-grid { grid-template-columns: repeat(4, 1fr); }
+      .cat-grid { grid-template-columns: repeat(5, 1fr); }
       .color-grid { grid-template-columns: repeat(4, 1fr); }
       .form-grid { grid-template-columns: repeat(2, 1fr); }
       .form-field.full { grid-column: 1 / -1; }
@@ -1151,25 +893,14 @@
     @media (min-width: 768px) {
       .nav-links { display: flex; }
       .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
-      .usta-item-grid { grid-template-columns: 280px 1fr; }
+      .usta-item-grid { grid-template-columns: 290px 1fr; }
     }
     @media (min-width: 960px) {
       .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 44px; }
-      .calc-layout {
-        grid-template-columns: minmax(0, 1.15fr) minmax(370px, 0.85fr);
-        gap: 28px;
-        align-items: start;
-      }
-      .preview-panel {
-        position: sticky;
-        top: 84px;
-        align-self: start;
-        max-height: calc(100vh - 104px);
-        overflow-y: auto;
-      }
+      .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr); gap: 28px; align-items: start; }
+      .preview-panel { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; }
       .mobile-sticky-preview { display: none; }
     }
-
     @media print {
       #splash-screen, #main-site, .usta-actions, .no-print { display: none !important; }
       #usta-view { display: block !important; background: #fff !important; padding: 0 !important; }
@@ -1185,18 +916,9 @@
     <div class="splash-inner">
       <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
         <defs>
-          <linearGradient id="spBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#0F172A"/>
-            <stop offset="1" stop-color="#1E293B"/>
-          </linearGradient>
-          <linearGradient id="spGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/>
-            <stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/>
-          </linearGradient>
-          <linearGradient id="spSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#F97316"/>
-            <stop offset="1" stop-color="#FB923C"/>
-          </linearGradient>
+          <linearGradient id="spBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+          <linearGradient id="spGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/></linearGradient>
+          <linearGradient id="spSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FB923C"/></linearGradient>
         </defs>
         <rect width="48" height="48" rx="13" fill="url(#spBg)"/>
         <rect x="10" y="9" width="28" height="28" rx="3.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
@@ -1219,31 +941,14 @@
       <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Bağla">×</button>
     </div>
     <nav class="drawer-nav">
-      <button type="button" class="drawer-link" data-drawer-target="#hero">
-        <span class="drawer-link-left">🏠 Giriş</span><span>→</span>
-      </button>
-      <button type="button" class="drawer-link" data-drawer-target="#kalkulyator">
-        <span class="drawer-link-left">🧮 Sifariş ver / Kalkulyator</span><span>→</span>
-      </button>
-      <button type="button" class="drawer-link" data-drawer-target="#kataloq">
-        <span class="drawer-link-left">🪟 Məhsullar</span><span>→</span>
-      </button>
-      <button type="button" class="drawer-link" id="drawerCartBtn">
-        <span class="drawer-link-left">🛒 Səbət</span>
-        <span class="cart-badge" id="drawerCartBadge">0</span>
-      </button>
-      <button type="button" class="drawer-link" data-drawer-target="#ustunlukler">
-        <span class="drawer-link-left">✨ Necə işləyir</span><span>→</span>
-      </button>
-      <button type="button" class="drawer-link" data-drawer-target="#suallar">
-        <span class="drawer-link-left">❓ Suallar</span><span>→</span>
-      </button>
-      <button type="button" class="drawer-link" data-drawer-target="#elaqe">
-        <span class="drawer-link-left">📞 Əlaqə / Usta çağır</span><span>→</span>
-      </button>
+      <button type="button" class="drawer-link" data-drawer-target="#hero"><span class="drawer-link-left">🏠 Giriş</span><span>→</span></button>
+      <button type="button" class="drawer-link" data-drawer-target="#kalkulyator"><span class="drawer-link-left">🧮 Sifariş ver / Kalkulyator</span><span>→</span></button>
+      <button type="button" class="drawer-link" data-drawer-target="#kataloq"><span class="drawer-link-left">🪟 Məhsullar</span><span>→</span></button>
+      <button type="button" class="drawer-link" id="drawerCartBtn"><span class="drawer-link-left">🛒 Səbət</span><span class="cart-badge" id="drawerCartBadge">0</span></button>
+      <button type="button" class="drawer-link" data-drawer-target="#ustunlukler"><span class="drawer-link-left">✨ Necə işləyir</span><span>→</span></button>
+      <button type="button" class="drawer-link" data-drawer-target="#suallar"><span class="drawer-link-left">❓ Suallar</span><span>→</span></button>
+      <button type="button" class="drawer-link" data-drawer-target="#elaqe"><span class="drawer-link-left">📞 Əlaqə / Usta çağır</span><span>→</span></button>
     </nav>
-
-    <!-- Prominent Master Direct Contact Card (Injected from MASTER_CONFIG) -->
     <div class="drawer-master-card">
       <div>
         <div class="drawer-master-label">Usta ilə birbaşa əlaqə</div>
@@ -1275,18 +980,9 @@
         <a href="#hero" class="logo-link" aria-label="pencerem.az ana səhifə">
           <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="hdBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#0F172A"/>
-                <stop offset="1" stop-color="#1E293B"/>
-              </linearGradient>
-              <linearGradient id="hdGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/>
-                <stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/>
-              </linearGradient>
-              <linearGradient id="hdSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#F97316"/>
-                <stop offset="1" stop-color="#FB923C"/>
-              </linearGradient>
+              <linearGradient id="hdBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+              <linearGradient id="hdGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/></linearGradient>
+              <linearGradient id="hdSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FB923C"/></linearGradient>
             </defs>
             <rect width="48" height="48" rx="13" fill="url(#hdBg)"/>
             <rect x="10" y="9" width="28" height="28" rx="3.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
@@ -1329,9 +1025,9 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Sumqayıt və Bakı üzrə Peşəkar İstehsal
           </div>
-          <h1>PVC və Alüminium Sistemlərdə <span>Anında Dəqiq Qiymət</span></h1>
+          <h1>PVC, 3D Duş Kabina və Cambalkonda <span>Anında Dəqiq Qiymət</span></h1>
           <p class="hero-sub">
-            Pəncərə, qapı, 8mm temperli duş kabina və cambalkon ölçülərinizi daxil edin — canlı texniki çizim üzərində açılmaları seçin və bir kliklə WhatsApp-dan sifariş verin.
+            Pəncərə, qapı, 3D künc duş kabina və kitab/siyirmə cambalkon ölçülərinizi daxil edin — canlı texniki çizim üzərində seçim edin və bir kliklə WhatsApp-dan sifariş verin.
           </p>
           <div class="hero-ctas">
             <a href="#kalkulyator" class="btn btn-primary">Qiymət Hesabla</a>
@@ -1358,8 +1054,8 @@
           <div class="showcase-tabs" id="showcaseTabs">
             <button type="button" class="showcase-tab active" data-preset="pvc_2">Ağ 2 Gözlü Pəncərə</button>
             <button type="button" class="showcase-tab" data-preset="antrasit_balcony">Antrasit Balkon Bloku</button>
-            <button type="button" class="showcase-tab" data-preset="shower_8">8mm Duş Kabina</button>
-            <button type="button" class="showcase-tab" data-preset="cambalkon">Alüminium Cambalkon</button>
+            <button type="button" class="showcase-tab" data-preset="shower_corner">3D Künc Duş Kabina</button>
+            <button type="button" class="showcase-tab" data-preset="cambalkon_kitab">Kitab/Siyirmə Cambalkon</button>
           </div>
           <div class="showcase-stage">
             <span class="showcase-dim-pill" id="showcaseDimPill">140 × 140 sm</span>
@@ -1372,7 +1068,7 @@
             </div>
             <div class="showcase-price-cta">
               <div class="showcase-price" id="showcasePrice">0 AZN</div>
-              <button type="button" class="btn btn-outline" id="loadShowcaseBtn" style="padding:9px 14px;font-size:0.83rem;">Bu şablonu hesabla →</button>
+              <button type="button" class="btn btn-outline" id="loadShowcaseBtn" style="padding:9px 14px;font-size:0.83rem;">Bunu hesabla →</button>
             </div>
           </div>
         </div>
@@ -1384,10 +1080,10 @@
       <div class="container">
         <div class="section-head">
           <h2>İnteraktiv Qiymət Kalkulyatoru</h2>
-          <p>Kateqoriyanı seçin, ölçüləri daxil edin və pəncərə gözlərinə klikləyərək 5 açılma rejimindən (Sabit, Sola/Sağa açılan, Sola/Sağa cüt açılan) istədiyinizi təyin edin.</p>
+          <p>Kateqoriyanı seçin, ölçüləri daxil edin — canlı 2D/3D texniki çizim üzərində bütün dəyişiklikləri anında görün.</p>
         </div>
 
-        <!-- Main Product Categories -->
+        <!-- Main 5 Product Categories -->
         <div class="cat-grid" id="categoryGrid"></div>
 
         <!-- STICKY COMPACT LIVE PREVIEW BAR (MOBILE & TABLET < 960px) -->
@@ -1416,20 +1112,27 @@
         <!-- 2-Column Configurator + Sticky Desktop Preview -->
         <div class="calc-layout">
           <div class="calc-card">
-            <!-- Step 1: Model -->
+            <!-- Step 1: Model / Mechanism -->
             <div class="step-block">
-              <div class="step-title"><span class="step-num">1</span> Konstruksiya Modeli</div>
+              <div class="step-title"><span class="step-num">1</span> <span id="step1Label">Konstruksiya Modeli</span></div>
               <div class="option-grid" id="modelGrid"></div>
             </div>
 
-            <!-- Step 2: Dimensions -->
+            <!-- Step 2: Dimensions (Dynamic 2 or 3 inputs for Corner Shower) -->
             <div class="step-block">
               <div class="step-title"><span class="step-num">2</span> Ölçülər (santimetrlə)</div>
-              <div class="dim-grid">
+              <div class="dim-grid" id="dimGrid">
                 <div class="field-group">
-                  <label for="inputWidth">En (W)</label>
+                  <label for="inputWidth" id="labelWidth">En (W)</label>
                   <div class="input-wrap">
                     <input type="number" id="inputWidth" min="30" max="600" value="140" />
+                    <span class="input-unit">sm</span>
+                  </div>
+                </div>
+                <div class="field-group" id="width2Group" style="display:none;">
+                  <label for="inputWidth2">Sağ divar eni</label>
+                  <div class="input-wrap">
+                    <input type="number" id="inputWidth2" min="50" max="250" value="90" />
                     <span class="input-unit">sm</span>
                   </div>
                 </div>
@@ -1451,26 +1154,26 @@
             </div>
 
             <!-- Step 3: Profile / System -->
-            <div class="step-block">
-              <div class="step-title"><span class="step-num">3</span> Profil / Sistem Səviyyəsi</div>
+            <div class="step-block" id="profileStepBlock">
+              <div class="step-title"><span class="step-num">3</span> <span id="step3Label">Profil / Sistem Səviyyəsi</span></div>
               <div class="option-grid-2" id="profileGrid"></div>
             </div>
 
-            <!-- Step 4: Glass / Panel (NO 3-layer glass) -->
+            <!-- Step 4: Glass / Panel -->
             <div class="step-block" id="glassStepBlock">
-              <div class="step-title"><span class="step-num">4</span> Şüşə / Panel Növü</div>
+              <div class="step-title"><span class="step-num">4</span> <span id="step4Label">Şüşə / Panel Növü</span></div>
               <div class="option-grid-2" id="glassGrid"></div>
             </div>
 
             <!-- Step 5: Color -->
             <div class="step-block">
-              <div class="step-title"><span class="step-num">5</span> Profil Rəngi</div>
+              <div class="step-title"><span class="step-num">5</span> <span id="step5Label">Profil / Aksesuar Rəngi</span></div>
               <div class="color-grid" id="colorGrid"></div>
             </div>
 
             <!-- Step 6: Extras -->
             <div class="step-block" id="accStepBlock">
-              <div class="step-title"><span class="step-num">6</span> Əlavə Xidmət və Aksesuarlar</div>
+              <div class="step-title"><span class="step-num">6</span> Əlavə Aksesuarlar</div>
               <div class="acc-grid" id="accGrid"></div>
             </div>
 
@@ -1524,29 +1227,29 @@
         <div class="catalog-grid">
           <div class="catalog-card">
             <div>
-              <h3>PVC Pəncərə Sistemləri</h3>
-              <p>Yerli Ekonom, Yerli Standart, Yerli Premium və Türk Premium profillər. Tək qat və cüt qat şüşəpaket, ağ və rəngli seçimlər.</p>
+              <h3>PVC Pəncərə & Qapılar</h3>
+              <p>Yerli Ekonom, Yerli Standart, Yerli Premium və Türk Premium profillər. 5 açılma rejimi, tək qat və cüt qat şüşəpaket.</p>
             </div>
             <button type="button" class="btn btn-outline" data-jump-cat="pvc_win">Kalkulyatorda seç →</button>
           </div>
           <div class="catalog-card">
             <div>
-              <h3>PVC Qapı & Balkon Blokları</h3>
-              <p>Yarım şüşəli balkon qapıları, tam şüşəli qapılar, tam sendviç panelli qapılar və balkon blokları.</p>
+              <h3>Balkon Bloku (Qapı+Pəncərə)</h3>
+              <p>Balkon qapısı və pəncərəsinin vahid konstruksiyada yığılması — ağ, antrasit, qızılı palıd və tünd qoz seçimlərində.</p>
             </div>
-            <button type="button" class="btn btn-outline" data-jump-cat="pvc_door">Kalkulyatorda seç →</button>
+            <button type="button" class="btn btn-outline" data-jump-cat="balcony_block">Kalkulyatorda seç →</button>
           </div>
           <div class="catalog-card">
             <div>
-              <h3>8mm Temperli Duş Kabinalar</h3>
-              <p>Zərbəyə davamlı 8mm temperli şüşə və paslanmayan polad furnitura ilə düz, künc və sürgülü modellər.</p>
+              <h3>3D Künc & Düz Duş Kabina</h3>
+              <p>8mm temperli şəffaf, buzlu və bürünc şüşə; L-Formalı 90° künc, Oval radius və Düz divararası modellər. Xrom, Qara, Qızılı furnitura.</p>
             </div>
             <button type="button" class="btn btn-outline" data-jump-cat="shower">Kalkulyatorda seç →</button>
           </div>
           <div class="catalog-card">
             <div>
-              <h3>Alüminium Cambalkon</h3>
-              <p>Möhkəm alüminium çərçivə, tək qat 8mm temperli və ya izolyasiyalı cüt qat şüşəpaketli qatlanan cambalkon sistemləri.</p>
+              <h3>Kitab & Siyirmə Cambalkon</h3>
+              <p>Kitab kimi qatlanan və ya 3–5 raylı siyirmə sistemlər. Təkqat 8mm temperli və əlavə alüminium çərçivəli Cütqat Isıcamlı (4+12+4) seçimlər.</p>
             </div>
             <button type="button" class="btn btn-outline" data-jump-cat="cambalkon">Kalkulyatorda seç →</button>
           </div>
@@ -1565,7 +1268,7 @@
           <div class="feature-card">
             <div class="feature-num">1</div>
             <h3>Onlayn Hesablayın</h3>
-            <p>Ölçüləri və 5 açılma istiqamətini canlı çizim üzərində seçib təxmini qiyməti dərhal görün.</p>
+            <p>Ölçüləri daxil edin, 2D/3D canlı çizim üzərində bütün detalları seçib təxmini qiyməti dərhal görün.</p>
           </div>
           <div class="feature-card">
             <div class="feature-num">2</div>
@@ -1579,8 +1282,8 @@
           </div>
           <div class="feature-card">
             <div class="feature-num">4</div>
-            <h3>3–5 Günə Pulsuz Quraşdırma</h3>
-            <p>Zavod keyfiyyətində istehsal, tamamilə pulsuz çatdırılma və quraşdırma, üstəlik 5 il rəsmi zəmanət ilə təhvil veririk.</p>
+            <h3>Pulsuz Quraşdırma</h3>
+            <p>Zavod keyfiyyətində istehsal, tamamilə pulsuz çatdırılma və quraşdırma, üstəlik 5 il rəsmi zəmanət.</p>
           </div>
         </div>
       </div>
@@ -1599,35 +1302,28 @@
               Ölçü götürülməsi və quraşdırma ödənişlidirmi?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR — əlavə heç bir montaj haqqı tələb olunmur.</div>
+            <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              Ölçü götürülməsi ödənişlidirmi?
+              Cambalkonda Təkqat 8mm və Cütqat Isıcamlı arasında nə fərq var?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Xeyr, Sumqayıt və Bakı ərazisində ustamızın ünvana gəlib dəqiq lazer ölçü götürməsi və yerində məsləhət verməsi tamamilə pulsuzdur.</div>
+            <div class="faq-a">Təkqat 8mm temperli şüşə külək və yağışdan qoruyur, çərçivəsiz panoramik görünüş verir. Cütqat Isıcamlı (4+12+4) sistemdə isə hər şüşə qanadının ətrafında əlavə termo-alüminium çərçivə profili və gücləndirilmiş qoşa çarxlar olur ki, bu da maksimum istilik və səs izolyasiyası yaradır.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
-              Tək qat və cüt qat şüşəpaket arasında fərq nədir?
+              Künc duş kabinada iki divar ölçüsü necə götürülür?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Cüt qat şüşəpaket yaşayış mənzilləri üçün standartdır — istiliyi saxlayır, səs-küyü azaldır və tərləmənin qarşısını alır. Tək qat şüşə isə daha çox qeyri-yaşayış sahələri və ya iqtisadi seçimlər üçün tətbiq olunur.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              Sifariş neçə günə hazırlanır və quraşdırılır?
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-a">Ağ PVC pəncərə və qapılar adətən 3–5 iş günü ərzində hazırlanır və quraşdırılır. Rəngli profillər, duş kabina və cambalkon sistemləri 5–7 iş günü çəkə bilər.</div>
+            <div class="faq-a">Küncdən sol divar boyu və küncdən sağ divar boyu məsafəni (məs: 90 × 90 sm və ya 90 × 110 sm) ölçüb kalkulyatora daxil etməyiniz kifayətdir. Son dəqiq lazer ölçünü ustamız yerində pulsuz götürür.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               Zəmanət verilirmi?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Bəli, bütün PVC/Alüminium profillərə, hermetik şüşəpaketlərə və quraşdırma işlərinə 5 il rəsmi zəmanət verilir.</div>
+            <div class="faq-a">Bəli, bütün PVC/Alüminium profillərə, hermetik şüşəpaketlərə, temperli duş kabinalara və quraşdırma işlərinə 5 il rəsmi zəmanət verilir.</div>
           </div>
         </div>
       </div>
@@ -1641,18 +1337,9 @@
             <a href="#hero" class="logo-link" style="color:#fff;margin-bottom:12px;">
               <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
                 <defs>
-                  <linearGradient id="ftBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#1E293B"/>
-                    <stop offset="1" stop-color="#0F172A"/>
-                  </linearGradient>
-                  <linearGradient id="ftGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/>
-                    <stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/>
-                  </linearGradient>
-                  <linearGradient id="ftSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#F97316"/>
-                    <stop offset="1" stop-color="#FB923C"/>
-                  </linearGradient>
+                  <linearGradient id="ftBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+                  <linearGradient id="ftGl" x1="14" y1="11" x2="36" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0.45"/></linearGradient>
+                  <linearGradient id="ftSun" x1="10" y1="38" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FB923C"/></linearGradient>
                 </defs>
                 <rect width="48" height="48" rx="13" fill="url(#ftBg)" stroke="#334155"/>
                 <rect x="10" y="9" width="28" height="28" rx="3.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
@@ -1663,7 +1350,7 @@
               <span>pencerem<span class="accent">.az</span></span>
             </a>
             <p style="font-size:0.88rem;max-width:340px;color:#94A3B8;">
-              PVC və Alüminium qapı-pəncərə, duş kabina və cambalkon sistemlərinin peşəkar istehsalı və quraşdırılması.
+              PVC və Alüminium qapı-pəncərə, 3D künc duş kabina və kitab/siyirmə cambalkon sistemlərinin peşəkar istehsalı və pulsuz quraşdırılması.
             </p>
           </div>
           <div>
@@ -1687,7 +1374,7 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 pencerem.az — Bütün hüquqlar qorunur.</span>
-          <span>Keyfiyyətli qapı-pəncərə sistemləri</span>
+          <span>Keyfiyyətli qapı-pəncərə, duş kabina və cambalkon sistemləri</span>
         </div>
       </div>
     </footer>
@@ -1749,7 +1436,7 @@
 
   <script>
     /* ==========================================================================
-       1. CENTRALIZED MASTER PHONE CONFIG (UPDATE IN 1 LINE)
+       1. CENTRALIZED MASTER PHONE CONFIG
        ========================================================================== */
     const MASTER_CONFIG = {
       phoneDisplay: '+994 50 482 72 20',
@@ -1758,7 +1445,7 @@
       brand: 'pencerem.az'
     };
 
-    const CART_STORAGE_KEY = 'pencerem_az_cart_v6';
+    const CART_STORAGE_KEY = 'pencerem_az_cart_v7';
 
     /* ==========================================================================
        2. HIDDEN BACKEND PRICING ENGINE (NEVER SHOWN TO CUSTOMER)
@@ -1771,14 +1458,13 @@
         yerli_bahali: 13.5,
         turk_bahali: 14.5
       },
-      // Colored PVC profile multiplier
       pvcColorMult: {
         white: 1.00,
         anthracite: 1.25,
         golden_oak: 1.25,
         walnut: 1.25
       },
-      // Glass & Sandwich Panel m² rates (NO 3-layer glass)
+      // PVC Glass & Sandwich Panel m² rates (NO 3-layer glass)
       glassPerSqm: {
         tek_ag: 15,
         tek_reng: 19,
@@ -1786,16 +1472,60 @@
         cut_reng: 45,
         panel: 22
       },
-      // Optional tilt-turn mechanism surcharge
       tiltSurcharge: 25,
-      // Qiymətin içinə gizli əlavə olunan quraşdırma haqqı (AZN / 1 ədəd) — 1 sətirdən dəyişə bilərsiniz
+      // Hidden installation fee included in every unit price ("Quraşdırma PULSUZ")
       includedInstallFee: 35,
-      // Non-PVC base m² rates + hardware
-      otherBasePerSqm: {
-        shower: { base: 145, minArea: 1.6, hardware: 40 },
-        cambalkon: { base: 155, minArea: 2.0, hardware: 30 }
+
+      // SHOWER CABIN (DUŞ KABİNA) HIDDEN RATES
+      shower: {
+        glassPerSqm: {
+          sh_clear8: 95,
+          sh_frosted8: 110,
+          sh_bronze8: 120
+        },
+        hardwareKit: {
+          sh_corner_l: 125,     // 90° künc profili, maqnit rezin, künc dəsti
+          sh_corner_oval: 155,  // Radius/oval künc relsi, əyri şüşə fərqi, künc dəsti
+          sh_straight: 80       // Düz divararası dəst
+        },
+        colorMult: {
+          chrome: 1.00,
+          black: 1.12,
+          gold: 1.20
+        }
       },
-      // Yalnız əlavə seçilən aksesuarlar (Quraşdırma çıxarılıb — qiymətə daxildir)
+
+      // CAMBALKON (SİYİRMƏ + KİTAB + TƏKQAT vs CÜTQAT PROFİL FƏRQİ) HIDDEN RATES
+      cambalkon: {
+        // Glass per m²
+        glassPerSqm: {
+          cb_single_clear: 65,    // Təkqat 8mm temperli (Ağ)
+          cb_single_tinted: 78,   // Təkqat 8mm temperli (Rəngli/Bürünc/Tünd)
+          cb_double_clear: 115,   // Cütqat Isıcamlı 4+12+4 (Ağ)
+          cb_double_tinted: 132   // Cütqat Isıcamlı 4+12+4 (Rəngli/Bürünc/Tünd)
+        },
+        // Aluminum rail & frame profile per meter (rounded to 6m boys)
+        railPerMeter: {
+          single: 16,             // Standart üst/alt rels
+          double: 26              // Qalın termo-alüminium daşıyıcı rels
+        },
+        sashFramePerMeter: 14,    // Cütqatda HƏR qanadın ətrafında əlavə alüminium çərçivə profili
+        // Hardware / Rollers / Thermal Brushes per panel
+        hardwarePerPanel: {
+          kitab_single: 18,
+          kitab_double: 34,       // Ağır yükə davamlı qoşa çarx + termo fırça
+          siyirme_single: 22,
+          siyirme_double: 38
+        },
+        colorMult: {
+          cb_white: 1.00,
+          cb_eloksal: 1.06,
+          cb_anthracite: 1.14,
+          cb_brown: 1.14
+        }
+      },
+
+      // PVC Optional Extras (No installation here — it's free/included)
       extras: {
         setka: { name: 'Ağcaqanad toru', price: 22 },
         podokonnik: { name: 'Pəncərəaltı (podokonnik)', price: 25 },
@@ -1807,6 +1537,7 @@
     const CATEGORIES = {
       pvc_win: {
         id: 'pvc_win', name: 'PVC Pəncərə', sub: '1, 2, 3 gözlü',
+        step1: 'Pəncərə Modeli', step3: 'Profil Səviyyəsi', step4: 'Şüşə Növü', step5: 'Profil Rəngi',
         models: [
           { id: 'w1', name: '1 Gözlü Pəncərə', panes: 1, defaultSashes: ['right'], w: 80, h: 130 },
           { id: 'w2', name: '2 Gözlü Pəncərə', panes: 2, defaultSashes: ['fixed', 'right'], w: 140, h: 140 },
@@ -1814,40 +1545,53 @@
         ],
         profiles: ['yerli_ucuz', 'yerli_orta', 'yerli_bahali', 'turk_bahali'],
         glasses: ['cut_ag', 'cut_reng', 'tek_ag', 'tek_reng'],
-        allowFramuqa: true, allowAcc: true
+        colors: 'pvc', allowFramuqa: true, allowAcc: true
       },
       pvc_door: {
-        id: 'pvc_door', name: 'PVC Qapı & Blok', sub: 'Balkon / Panel / Blok',
+        id: 'pvc_door', name: 'PVC Qapı', sub: 'Balkon / Otaq qapısı',
+        step1: 'Qapı Modeli', step3: 'Profil Səviyyəsi', step4: 'Şüşə / Panel Növü', step5: 'Profil Rəngi',
         models: [
           { id: 'door_half', name: 'Yarım şüşəli balkon qapısı', panes: 1, defaultSashes: ['right'], w: 80, h: 210, glassRatio: 2/3, panelRatio: 1/3 },
           { id: 'door_full_glass', name: 'Tam şüşəli balkon qapısı', panes: 1, defaultSashes: ['right'], w: 85, h: 210, glassRatio: 1, panelRatio: 0 },
-          { id: 'door_panel', name: 'Tam sendviç panelli qapı', panes: 1, defaultSashes: ['right'], w: 75, h: 205, glassRatio: 0, panelRatio: 1 },
-          { id: 'balcony_block', name: 'Balkon bloku (Qapı + Pəncərə)', panes: 3, defaultSashes: ['fixed', 'tilt_left', 'right'], w: 260, h: 220, glassRatio: 0.85, panelRatio: 0.15 }
+          { id: 'door_panel', name: 'Tam sendviç panelli qapı', panes: 1, defaultSashes: ['right'], w: 75, h: 205, glassRatio: 0, panelRatio: 1 }
         ],
         profiles: ['yerli_ucuz', 'yerli_orta', 'yerli_bahali', 'turk_bahali'],
         glasses: ['cut_ag', 'cut_reng', 'tek_ag', 'tek_reng'],
-        allowFramuqa: false, allowAcc: true
+        colors: 'pvc', allowFramuqa: false, allowAcc: true
+      },
+      balcony_block: {
+        id: 'balcony_block', name: 'Balkon Bloku', sub: 'Qapı + Pəncərə',
+        step1: 'Balkon Bloku Modeli', step3: 'Profil Səviyyəsi', step4: 'Şüşə Növü', step5: 'Profil Rəngi',
+        models: [
+          { id: 'bb_2', name: '2 Gözlü (Pəncərə + Qapı)', panes: 2, defaultSashes: ['tilt_left', 'right'], w: 200, h: 220, glassRatio: 0.84, panelRatio: 0.16 },
+          { id: 'bb_3', name: '3 Gözlü (2 Pəncərə + Qapı)', panes: 3, defaultSashes: ['fixed', 'tilt_left', 'right'], w: 260, h: 220, glassRatio: 0.86, panelRatio: 0.14 }
+        ],
+        profiles: ['yerli_ucuz', 'yerli_orta', 'yerli_bahali', 'turk_bahali'],
+        glasses: ['cut_ag', 'cut_reng', 'tek_ag', 'tek_reng'],
+        colors: 'pvc', allowFramuqa: false, allowAcc: true
       },
       shower: {
-        id: 'shower', name: 'Duş Kabina', sub: '8mm Temperli şüşə',
+        id: 'shower', name: 'Duş Kabina', sub: '3D Künc / Oval / Düz',
+        step1: 'Duş Kabina Forması', step3: '', step4: '8mm Temperli Şüşə Seçimi', step5: 'Profil və Aksesuar Rəngi',
         models: [
-          { id: 'sh_straight', name: 'Düz Duş Kabina', panes: 2, defaultSashes: ['fixed', 'right'], w: 120, h: 200 },
-          { id: 'sh_corner', name: 'Künc Duş Kabina', panes: 2, defaultSashes: ['slide', 'slide'], w: 100, h: 200 },
-          { id: 'sh_slide', name: 'Sürgülü Duş Kabina', panes: 2, defaultSashes: ['fixed', 'slide'], w: 130, h: 200 }
+          { id: 'sh_corner_l', name: 'Künc Duş Kabina (L-Formalı 90°)', isCorner: true, w: 90, w2: 90, h: 195 },
+          { id: 'sh_corner_oval', name: 'Künc Oval Duş Kabina (Radius)', isCorner: true, w: 90, w2: 90, h: 195 },
+          { id: 'sh_straight', name: 'Düz Divararası Duş Kabina', isCorner: false, w: 120, w2: 0, h: 195 }
         ],
-        profiles: ['sh_chrome', 'sh_black'],
+        profiles: [],
         glasses: ['sh_clear8', 'sh_frosted8', 'sh_bronze8'],
-        allowFramuqa: false, allowAcc: false
+        colors: 'shower', allowFramuqa: false, allowAcc: false
       },
       cambalkon: {
-        id: 'cambalkon', name: 'Cambalkon', sub: 'Alüminium çərçivə',
+        id: 'cambalkon', name: 'Cambalkon', sub: 'Kitab / Siyirmə',
+        step1: 'Açılma Mexanizmi', step3: '', step4: 'Şüşə və Profil Sistemi', step5: 'Alüminium Profil Rəngi',
         models: [
-          { id: 'cb_single', name: 'Tək qat 8mm Temperli', panes: 4, defaultSashes: ['slide','slide','slide','slide'], w: 300, h: 200 },
-          { id: 'cb_double', name: 'Cüt qat Şüşəpaketli', panes: 4, defaultSashes: ['slide','slide','slide','slide'], w: 300, h: 200 }
+          { id: 'cb_kitab', name: 'Kitab kimi açılan (Qatlanan)', desc: 'Rels boyu sürüşüb kənarda kitab kimi yığılır', w: 300, h: 200 },
+          { id: 'cb_siyirme', name: 'Siyirmə (Sürməli 3–5 raylı)', desc: 'Paralel rels üzərində bir-birinin arxasına sürüşür', w: 300, h: 200 }
         ],
-        profiles: ['cb_std', 'cb_iso'],
-        glasses: ['cb_clear8', 'cb_tinted8', 'cb_double_gl'],
-        allowFramuqa: false, allowAcc: false
+        profiles: [],
+        glasses: ['cb_single_clear', 'cb_single_tinted', 'cb_double_clear', 'cb_double_tinted'],
+        colors: 'cambalkon', allowFramuqa: false, allowAcc: false
       }
     };
 
@@ -1855,42 +1599,53 @@
       yerli_ucuz: { name: 'Yerli Ekonom', desc: 'Büdcəyə uyğun sərfəli seriya', badge: 'Ekonom' },
       yerli_orta: { name: 'Yerli Standart', desc: 'Mənzillər üçün ən çox seçilən balans', badge: 'Ən çox seçilən' },
       yerli_bahali: { name: 'Yerli Premium', desc: 'Qalın divarlı, yüksək izolyasiya', badge: 'Premium' },
-      turk_bahali: { name: 'Türk Premium', desc: 'Maksimum keyfiyyətli Türkiyə profili', badge: 'Top sinif' },
-      sh_chrome: { name: 'Paslanmaz Parlaq (Xrom)', desc: '304 paslanmayan polad furnitura', mult: 1.0 },
-      sh_black: { name: 'Paslanmaz Mat Qara', desc: 'Modern qara paslanmayan furnitura', mult: 1.12 },
-      cb_std: { name: 'Standart Alüminium', desc: 'Möhkəm rels və paslanmaz rolik', mult: 1.0 },
-      cb_iso: { name: 'İzolyasiyalı Alüminium', desc: 'Gücləndirilmiş istilik-səs qoruması', mult: 1.25 }
+      turk_bahali: { name: 'Türk Premium', desc: 'Maksimum keyfiyyətli Türkiyə profili', badge: 'Top sinif' }
     };
 
     const GLASSES_UI = {
+      // PVC (NO 3-layer glass)
       cut_ag: { name: 'Cüt qat şüşəpaket (Ağ)', desc: 'Standart ikiqat istilik və səs izolyasiyası' },
       cut_reng: { name: 'Cüt qat şüşəpaket (Rəngli)', desc: 'Günəşdən qoruyan tündləşdirilmiş ikiqat' },
       tek_ag: { name: 'Tək qat şüşə (Ağ)', desc: 'Yüngül və iqtisadi tək qat şüşə' },
       tek_reng: { name: 'Tək qat şüşə (Rəngli)', desc: 'Rəngli tək qat şüşə' },
-      sh_clear8: { name: '8mm Şəffaf Temperli', desc: 'Zərbəyə davamlı təhlükəsiz şüşə', mult: 1.0 },
-      sh_frosted8: { name: '8mm Mat (Buzlu) Temperli', desc: 'Məxfilik verən qumlama şüşə', mult: 1.10 },
-      sh_bronze8: { name: '8mm Bronz Temperli', desc: 'Premium bronz rəngli temperli şüşə', mult: 1.15 },
-      cb_clear8: { name: '8mm Tək qat Şəffaf Temperli', desc: 'Standart temperli cambalkon şüşəsi', mult: 1.0 },
-      cb_tinted8: { name: '8mm Tək qat Rəngli Temperli', desc: 'Günəşdən qoruyan tonlu şüşə', mult: 1.12 },
-      cb_double_gl: { name: 'Cüt qat Şüşəpaket', desc: 'Maksimum istilik izolyasiyası', mult: 1.30 }
+      // Shower
+      sh_clear8: { name: '8mm Temperli Şəffaf', desc: 'Zərbəyə davamlı kristal təmiz şüşə' },
+      sh_frosted8: { name: '8mm Temperli Buzlu (Mat)', desc: 'Məxfilik verən qumlama mat şüşə' },
+      sh_bronze8: { name: '8mm Temperli Bürünc/Tünd', desc: 'Premium tündləşdirilmiş bürünc şüşə' },
+      // Cambalkon (Single vs Double Isıcamlı)
+      cb_single_clear: { name: 'Təkqat 8mm Temperli (Ağ)', desc: 'Standart üst/alt rels, çərçivəsiz panoramik görünüş', badge: 'Təkqat 8mm' },
+      cb_single_tinted: { name: 'Təkqat 8mm Temperli (Rəngli/Bürünc)', desc: 'Günəşdən qoruyan 8mm temperli şüşə', badge: 'Təkqat 8mm' },
+      cb_double_clear: { name: 'Cütqat Isıcamlı 4+12+4 (Ağ)', desc: 'Hər qanadda əlavə alüminium çərçivə + termo rels + qoşa çarx', badge: 'İstilik İzolyasiyalı' },
+      cb_double_tinted: { name: 'Cütqat Isıcamlı 4+12+4 (Rəngli/Bürünc)', desc: 'Əlavə termo-alüminium çərçivə + günəş qorumalı ikiqat şüşə', badge: 'Premium Isıcamlı' }
     };
 
-    const COLORS_UI = [
-      { id: 'white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8' },
-      { id: 'anthracite', name: 'Antrasit Boz', hex: '#2D3748', stroke: '#1A202C' },
-      { id: 'golden_oak', name: 'Qızılı Palıd', hex: '#B46927', stroke: '#7C4314' },
-      { id: 'walnut', name: 'Tünd Qoz', hex: '#4A2C18', stroke: '#2D1A0E' }
-    ];
+    const COLOR_PALETTES = {
+      pvc: [
+        { id: 'white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8' },
+        { id: 'anthracite', name: 'Antrasit Boz', hex: '#2D3748', stroke: '#1A202C' },
+        { id: 'golden_oak', name: 'Qızılı Palıd', hex: '#B46927', stroke: '#7C4314' },
+        { id: 'walnut', name: 'Tünd Qoz', hex: '#4A2C18', stroke: '#2D1A0E' }
+      ],
+      shower: [
+        { id: 'chrome', name: 'Parlaq Xrom', hex: '#CBD5E1', stroke: '#64748B' },
+        { id: 'black', name: 'Mat Qara', hex: '#1E293B', stroke: '#0F172A' },
+        { id: 'gold', name: 'Qızılı (Gold)', hex: '#D97706', stroke: '#92400E' }
+      ],
+      cambalkon: [
+        { id: 'cb_white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8' },
+        { id: 'cb_eloksal', name: 'Eloksal Boz', hex: '#94A3B8', stroke: '#475569' },
+        { id: 'cb_anthracite', name: 'Antrasit', hex: '#2D3748', stroke: '#0F172A' },
+        { id: 'cb_brown', name: 'Tünd Qəhvəyi', hex: '#4A2C18', stroke: '#2D1A0E' }
+      ]
+    };
 
-    // ALL 5 OPENING MODES (BOTH LEFT AND RIGHT TILT-TURN INCLUDED)
     const SASH_CYCLE = ['fixed', 'left', 'right', 'tilt_left', 'tilt_right'];
     const SASH_LABELS = {
       fixed: 'Sabit',
       left: 'Sola açılan',
       right: 'Sağa açılan',
       tilt_left: 'Sola cüt açılan',
-      tilt_right: 'Sağa cüt açılan',
-      slide: 'Sürgülü'
+      tilt_right: 'Sağa cüt açılan'
     };
 
     /* ==========================================================================
@@ -1900,6 +1655,7 @@
       category: 'pvc_win',
       modelId: 'w2',
       w: 140,
+      w2: 90,
       h: 140,
       sashes: ['fixed', 'right'],
       framuqa: false,
@@ -1913,27 +1669,32 @@
     let cart = [];
 
     /* ==========================================================================
-       4. EXACT HIDDEN PRICING ENGINE (6m BOY ROUNDING)
+       4. EXACT HIDDEN PRICING ENGINE (PVC, 3D SHOWER, KITAB/SIYIRME CAMBALKON)
        ========================================================================== */
+    function isPvcCategory(catId) {
+      return catId === 'pvc_win' || catId === 'pvc_door' || catId === 'balcony_block';
+    }
+
     function calculateItem(item) {
       const cat = CATEGORIES[item.category] || CATEGORIES.pvc_win;
       const model = cat.models.find(m => m.id === item.modelId) || cat.models[0];
       const W = Math.max(0.3, (Number(item.w) || 100) / 100);
+      const W2 = Math.max(0.5, (Number(item.w2) || 90) / 100);
       const H = Math.max(0.3, (Number(item.h) || 100) / 100);
-      const area = W * H;
       const qty = Math.max(1, Number(item.qty) || 1);
 
+      let area = +(W * H).toFixed(2);
       let unitPrice = 0;
       let breakdown = null;
 
-      if (item.category === 'pvc_win' || item.category === 'pvc_door') {
+      if (isPvcCategory(item.category)) {
         const ratePerMeter = PRICING_CONFIG.pvcProfilePerMeter[item.profile] || 11.0;
         const colorMult = PRICING_CONFIG.pvcColorMult[item.color] || 1.0;
         const panes = model.panes || 1;
         const framuqa = Boolean(item.framuqa && cat.allowFramuqa);
         const H_main = framuqa ? H * 0.78 : H;
 
-        // 1 boy = 6 meters, rounded up separately for frame, mullion, opening sashes
+        // 6m boy rounding separately for frame, mullion, sash
         const frameMeters = 2 * (W + H);
         const frameBoys = Math.ceil(frameMeters / 6);
 
@@ -1961,65 +1722,333 @@
         const glassRate = PRICING_CONFIG.glassPerSqm[item.glass] || 38;
         const panelRate = PRICING_CONFIG.glassPerSqm.panel;
 
-        const glassCost = glassArea * glassRate;
-        const panelCost = panelArea * panelRate;
-        const tiltCost = tiltSashes * PRICING_CONFIG.tiltSurcharge;
-
-        unitPrice = profileCost + glassCost + panelCost + tiltCost;
+        unitPrice = profileCost + (glassArea * glassRate) + (panelArea * panelRate) + (tiltSashes * PRICING_CONFIG.tiltSurcharge);
 
         breakdown = {
-          isPvc: true,
-          frameMeters: +frameMeters.toFixed(2),
-          frameBoys,
-          mullionMeters: +mullionMeters.toFixed(2),
-          mullionBoys,
-          sashMeters: +sashMeters.toFixed(2),
-          sashBoys,
-          totalBoys,
-          totalProfileMeters,
+          type: 'pvc',
+          frameMeters: +frameMeters.toFixed(2), frameBoys,
+          mullionMeters: +mullionMeters.toFixed(2), mullionBoys,
+          sashMeters: +sashMeters.toFixed(2), sashBoys,
+          totalBoys, totalProfileMeters,
           glassArea: +glassArea.toFixed(2),
           panelArea: +panelArea.toFixed(2)
         };
-      } else {
-        const cfg = PRICING_CONFIG.otherBasePerSqm[item.category] || { base: 150, minArea: 1.6, hardware: 35 };
-        const effArea = Math.max(cfg.minArea, area);
-        const pMult = PROFILES_UI[item.profile]?.mult || 1.0;
-        const gMult = GLASSES_UI[item.glass]?.mult || 1.0;
-        const cMult = item.color === 'white' ? 1.0 : 1.12;
-        unitPrice = (effArea * cfg.base * pMult * gMult * cMult) + cfg.hardware;
-        breakdown = { isPvc: false, area: +area.toFixed(2) };
+      } else if (item.category === 'shower') {
+        const isCorner = Boolean(model.isCorner);
+        const totalW = isCorner ? (W + W2) : W;
+        area = +(totalW * H).toFixed(2);
+
+        const glassRate = PRICING_CONFIG.shower.glassPerSqm[item.glass] || 95;
+        const kitCost = PRICING_CONFIG.shower.hardwareKit[model.id] || 110;
+        const colorMult = PRICING_CONFIG.shower.colorMult[item.color] || 1.0;
+
+        unitPrice = (area * glassRate) + (kitCost * colorMult);
+
+        breakdown = {
+          type: 'shower',
+          isCorner,
+          totalWidthCm: Math.round(totalW * 100),
+          glassArea: area,
+          hardwareLabel: isCorner ? 'Künc profili + Maqnit rezin + Künc dəsti' : 'Divararası profil + Rolik/Menteşə dəsti'
+        };
+      } else if (item.category === 'cambalkon') {
+        const isDouble = item.glass === 'cb_double_clear' || item.glass === 'cb_double_tinted';
+        const isSiyirme = model.id === 'cb_siyirme';
+        const panelCount = Math.max(3, Math.min(10, Math.round(W / 0.62)));
+        const panelW = W / panelCount;
+
+        // 1) Top + Bottom carrier rails (rounded to 6m boys)
+        const railMeters = 2 * W;
+        const railBoys = Math.ceil(railMeters / 6);
+        const railRate = isDouble ? PRICING_CONFIG.cambalkon.railPerMeter.double : PRICING_CONFIG.cambalkon.railPerMeter.single;
+        const railCost = (railBoys * 6) * railRate;
+
+        // 2) EXTRA ALUMINUM FRAME PROFILES AROUND EVERY GLASS PANE FOR DOUBLE GLAZING (ISICAMLI)
+        const sashFrameMeters = isDouble ? (panelCount * 2 * (panelW + H)) : 0;
+        const sashFrameBoys = isDouble ? Math.ceil(sashFrameMeters / 6) : 0;
+        const sashFrameCost = isDouble ? ((sashFrameBoys * 6) * PRICING_CONFIG.cambalkon.sashFramePerMeter) : 0;
+
+        // 3) Glass cost
+        const glassRate = PRICING_CONFIG.cambalkon.glassPerSqm[item.glass] || 65;
+        const glassCost = area * glassRate;
+
+        // 4) Rollers & thermal brushes per panel
+        const hwKey = `${isSiyirme ? 'siyirme' : 'kitab'}_${isDouble ? 'double' : 'single'}`;
+        const hwCost = panelCount * (PRICING_CONFIG.cambalkon.hardwarePerPanel[hwKey] || 20);
+
+        const colorMult = PRICING_CONFIG.cambalkon.colorMult[item.color] || 1.0;
+
+        unitPrice = (railCost + sashFrameCost) * colorMult + glassCost + hwCost;
+
+        breakdown = {
+          type: 'cambalkon',
+          mechanism: isSiyirme ? 'Siyirmə (3–5 raylı)' : 'Kitab kimi açılan (Qatlanan)',
+          isDouble,
+          panelCount,
+          railMeters: +railMeters.toFixed(2),
+          railBoys,
+          sashFrameMeters: +sashFrameMeters.toFixed(2),
+          sashFrameBoys,
+          totalBoys: railBoys + sashFrameBoys,
+          glassArea: area
+        };
       }
 
       let extrasCost = 0;
       (item.accessories || []).forEach(key => {
         if (PRICING_CONFIG.extras[key]) extrasCost += PRICING_CONFIG.extras[key].price;
       });
-      // Quraşdırma haqqı müştəriyə "PULSUZ" təqdim olunur, lakin arxa fonda yekun qiymətə avtomatik daxil edilir
-      unitPrice = Math.round(unitPrice + (PRICING_CONFIG.includedInstallFee || 0) + extrasCost);
 
-      return { unitPrice, totalPrice: unitPrice * qty, area: +area.toFixed(2), breakdown };
+      unitPrice = Math.round(unitPrice + (PRICING_CONFIG.includedInstallFee || 0) + extrasCost);
+      return { unitPrice, totalPrice: unitPrice * qty, area, breakdown };
     }
 
     /* ==========================================================================
-       5. INTERACTIVE TECHNICAL SVG RENDERER (ALL 5 OPENING MODES)
+       5. TECHNICAL SVG RENDERERS (PVC 2D, 3D ISOMETRIC SHOWER, KITAB/SIYIRME CAMBALKON)
        ========================================================================== */
+    function renderShowerSVG(item) {
+      const palette = COLOR_PALETTES.shower;
+      const colObj = palette.find(c => c.id === item.color) || palette[0];
+      const prof = colObj.hex;
+      const profDark = colObj.stroke;
+
+      let glFill = 'rgba(186, 230, 253, 0.42)';
+      let glFill2 = 'rgba(125, 211, 252, 0.34)';
+      if (item.glass === 'sh_frosted8') {
+        glFill = 'rgba(226, 232, 240, 0.72)';
+        glFill2 = 'rgba(203, 213, 225, 0.65)';
+      } else if (item.glass === 'sh_bronze8') {
+        glFill = 'rgba(146, 64, 14, 0.34)';
+        glFill2 = 'rgba(120, 53, 15, 0.28)';
+      }
+
+      // A) 3D ISOMETRIC L-SHAPED 90° CORNER SHOWER CABIN
+      if (item.modelId === 'sh_corner_l') {
+        return `
+          <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Back 90-degree Tiled Bathroom Walls -->
+            <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+            <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
+            <!-- Subtle Tile Lines on Back Walls -->
+            <line x1="170" y1="65" x2="58" y2="111" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+            <line x1="170" y1="102" x2="58" y2="148" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+            <line x1="170" y1="65" x2="282" y2="111" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+            <line x1="170" y1="102" x2="282" y2="148" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+            <line x1="114" y1="51" x2="114" y2="161" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+            <line x1="226" y1="51" x2="226" y2="161" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
+
+            <!-- Stylized Shower Head Silhouette Inside -->
+            <line x1="138" y1="60" x2="138" y2="120" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M138,60 Q146,54 156,60" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
+            <ellipse cx="158" cy="63" rx="8" ry="3.5" fill="#94A3B8"/>
+
+            <!-- 3D Shower Tray / Curb Base -->
+            <polygon points="170,138 58,184 170,224 282,184" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+            <polygon points="58,184 170,224 170,234 58,194" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+            <polygon points="282,184 170,224 170,234 282,194" fill="#94A3B8" stroke="#64748B" stroke-width="1"/>
+
+            <!-- Left Glass Panel (Coming forward from left wall to front 90° corner) -->
+            <polygon points="58,74 170,114 170,222 58,182" fill="${glFill}" stroke="${profDark}" stroke-width="1.6"/>
+            <!-- Right Glass Panel (Coming forward from right wall to front 90° corner) -->
+            <polygon points="282,74 170,114 170,222 282,182" fill="${glFill2}" stroke="${profDark}" stroke-width="1.6"/>
+
+            <!-- Glass Gloss / Reflection Streaks -->
+            <line x1="76" y1="92" x2="108" y2="130" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.65" stroke-linecap="round"/>
+            <line x1="82" y1="112" x2="102" y2="136" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round"/>
+            <line x1="258" y1="92" x2="226" y2="132" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.65" stroke-linecap="round"/>
+
+            <!-- Top, Bottom & Vertical Corner Aluminum Profiles -->
+            <polyline points="58,74 170,114 282,74" fill="none" stroke="${prof}" stroke-width="4.2" stroke-linejoin="round"/>
+            <polyline points="58,182 170,222 282,182" fill="none" stroke="${prof}" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="170" y1="114" x2="170" y2="222" stroke="${profDark}" stroke-width="3.6"/>
+            <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
+            <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
+
+            <!-- Door Handles (Chrome / Black / Gold) -->
+            <line x1="156" y1="154" x2="156" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="184" y1="154" x2="184" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Separate Dimension Labels (En 1, En 2, Hündürlük) -->
+            <rect x="74" y="210" width="54" height="17" rx="5" fill="#EA580C"/>
+            <text x="101" y="222" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
+
+            <rect x="212" y="210" width="54" height="17" rx="5" fill="#EA580C"/>
+            <text x="239" y="222" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w2 || 90} sm</text>
+
+            <line x1="36" y1="74" x2="36" y2="184" stroke="#0F172A" stroke-width="1.3"/>
+            <text x="26" y="130" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
+          </svg>
+        `;
+      }
+
+      // B) 3D ISOMETRIC OVAL (RADIUS) CORNER SHOWER CABIN
+      if (item.modelId === 'sh_corner_oval') {
+        return `
+          <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Back 90-degree Tiled Walls -->
+            <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+            <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
+            <!-- Shower Head Inside -->
+            <line x1="142" y1="60" x2="142" y2="118" stroke="#94A3B8" stroke-width="2.2"/>
+            <ellipse cx="160" cy="63" rx="8" ry="3.5" fill="#94A3B8"/>
+
+            <!-- Oval 3D Tray Base -->
+            <path d="M170,138 L58,184 Q170,236 282,184 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+            <path d="M58,184 Q170,236 282,184 L282,194 Q170,246 58,194 Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+
+            <!-- Curved Glass Front + Side Panels -->
+            <path d="M58,74 Q170,126 282,74 L282,182 Q170,234 58,182 Z" fill="${glFill}" stroke="${profDark}" stroke-width="1.6"/>
+            <!-- Curved Top & Bottom Rails -->
+            <path d="M58,74 Q170,126 282,74" fill="none" stroke="${prof}" stroke-width="4.4"/>
+            <path d="M58,182 Q170,234 282,182" fill="none" stroke="${prof}" stroke-width="4.2"/>
+            <!-- Vertical Stanchions + Center Split -->
+            <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
+            <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
+            <line x1="115" y1="95" x2="115" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="225" y1="95" x2="225" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="170" y1="100" x2="170" y2="208" stroke="${profDark}" stroke-width="2"/>
+
+            <!-- Handles -->
+            <line x1="158" y1="145" x2="158" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="182" y1="145" x2="182" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Gloss -->
+            <path d="M126,108 Q148,118 156,142" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.65" stroke-linecap="round"/>
+
+            <!-- Dimension Labels -->
+            <rect x="74" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
+            <text x="101" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
+            <rect x="212" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
+            <text x="239" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w2 || 90} sm</text>
+            <line x1="36" y1="74" x2="36" y2="184" stroke="#0F172A" stroke-width="1.3"/>
+            <text x="26" y="130" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
+          </svg>
+        `;
+      }
+
+      // C) STRAIGHT WALL-TO-WALL SHOWER CABIN
+      return `
+        <svg viewBox="0 0 340 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left & Right Bathroom Walls -->
+          <rect x="44" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
+          <rect x="276" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
+          <!-- Top & Bottom Rails -->
+          <rect x="64" y="36" width="212" height="5" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+          <rect x="64" y="202" width="212" height="6" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+          <!-- Fixed Left Glass + Sliding Right Door -->
+          <rect x="66" y="41" width="103" height="161" fill="${glFill}" stroke="${profDark}" stroke-width="1.4"/>
+          <rect x="171" y="41" width="103" height="161" fill="${glFill2}" stroke="${profDark}" stroke-width="1.4"/>
+          <!-- Gloss -->
+          <line x1="82" y1="60" x2="112" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
+          <line x1="190" y1="60" x2="220" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
+          <!-- Handle + Slide Arrow -->
+          <line x1="184" y1="112" x2="184" y2="140" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="214" y1="126" x2="240" y2="126" stroke="#0F172A" stroke-width="1.6"/>
+          <polyline points="220,121 214,126 220,131" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+          <!-- Dimensions -->
+          <line x1="64" y1="22" x2="276" y2="22" stroke="#EA580C" stroke-width="1.4"/>
+          <rect x="142" y="12" width="56" height="18" rx="6" fill="#EA580C"/>
+          <text x="170" y="24.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
+          <line x1="28" y1="36" x2="28" y2="208" stroke="#0F172A" stroke-width="1.3"/>
+          <text x="19" y="122" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 19 122)">${item.h} sm</text>
+        </svg>
+      `;
+    }
+
+    function renderCambalkonSVG(item) {
+      const palette = COLOR_PALETTES.cambalkon;
+      const colObj = palette.find(c => c.id === item.color) || palette[0];
+      const prof = colObj.hex;
+      const profDark = colObj.stroke;
+      const isDouble = item.glass === 'cb_double_clear' || item.glass === 'cb_double_tinted';
+      const isTinted = item.glass === 'cb_single_tinted' || item.glass === 'cb_double_tinted';
+      const isSiyirme = item.modelId === 'cb_siyirme';
+
+      const glFill = isTinted ? 'rgba(100, 116, 139, 0.42)' : 'rgba(186, 230, 253, 0.55)';
+      const x0 = 42, y0 = 42, w = 256, h = 152;
+      const panels = 5;
+      const pw = w / panels;
+
+      let panelsSvg = '';
+      if (!isSiyirme) {
+        // KITAB KİMİ AÇILAN (QATLANAN) — Left 2 panels folded inward in perspective + right flat panels
+        panelsSvg += `
+          <!-- Folded Perspective Book Panels on Left -->
+          <polygon points="${x0 + 4},${y0 + 8} ${x0 + 28},${y0 + 18} ${x0 + 28},${y0 + h - 18} ${x0 + 4},${y0 + h - 8}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
+          <polygon points="${x0 + 28},${y0 + 18} ${x0 + 52},${y0 + 10} ${x0 + 52},${y0 + h - 10} ${x0 + 28},${y0 + h - 18}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
+        `;
+        for (let i = 1; i < panels; i++) {
+          const px = x0 + i * pw;
+          panelsSvg += `
+            <rect x="${px + 2}" y="${y0 + 8}" width="${pw - 4}" height="${h - 16}" fill="${glFill}" stroke="${isDouble ? profDark : '#94A3B8'}" stroke-width="${isDouble ? 3.4 : 1.1}"/>
+            ${isDouble ? `<rect x="${px + 5.5}" y="${y0 + 11.5}" width="${pw - 11}" height="${h - 23}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.7"/>` : ''}
+            <line x1="${px + 10}" y1="${y0 + 22}" x2="${px + 24}" y2="${y0 + 40}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+          `;
+        }
+        // Folding Arc Arrow
+        panelsSvg += `
+          <path d="M${x0 + 78},${y0 + h/2} Q${x0 + 48},${y0 + h/2 - 22} ${x0 + 30},${y0 + h/2}" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3"/>
+          <polyline points="${x0 + 36},${y0 + h/2 - 5} ${x0 + 30},${y0 + h/2} ${x0 + 37},${y0 + h/2 + 4}" fill="none" stroke="#EA580C" stroke-width="2"/>
+        `;
+      } else {
+        // SİYİRMƏ (SÜRMƏLİ 3–5 RAYLI) — Slightly overlapping parallel panels + horizontal arrows
+        for (let i = 0; i < 4; i++) {
+          const px = x0 + 4 + i * 60;
+          const pyOffset = (i % 2) * 3;
+          panelsSvg += `
+            <rect x="${px}" y="${y0 + 8 + pyOffset}" width="68" height="${h - 16 - pyOffset}" fill="${glFill}" stroke="${isDouble ? profDark : '#94A3B8'}" stroke-width="${isDouble ? 3.4 : 1.2}"/>
+            ${isDouble ? `<rect x="${px + 3.5}" y="${y0 + 11.5 + pyOffset}" width="61" height="${h - 23 - pyOffset}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.7"/>` : ''}
+            <line x1="${px + 12}" y1="${y0 + 24}" x2="${px + 26}" y2="${y0 + 44}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+          `;
+        }
+        // Horizontal Sliding Arrows (← →)
+        panelsSvg += `
+          <line x1="138" y1="${y0 + h/2}" x2="202" y2="${y0 + h/2}" stroke="#EA580C" stroke-width="2.2"/>
+          <polyline points="146,${y0 + h/2 - 5} 138,${y0 + h/2} 146,${y0 + h/2 + 5}" fill="none" stroke="#EA580C" stroke-width="2.2"/>
+          <polyline points="194,${y0 + h/2 - 5} 202,${y0 + h/2} 194,${y0 + h/2 + 5}" fill="none" stroke="#EA580C" stroke-width="2.2"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 340 232" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dimensions -->
+          <line x1="${x0}" y1="${y0 - 12}" x2="${x0 + w}" y2="${y0 - 12}" stroke="#EA580C" stroke-width="1.4"/>
+          <rect x="${x0 + w/2 - 28}" y="${y0 - 22}" width="56" height="18" rx="6" fill="#EA580C"/>
+          <text x="${x0 + w/2}" y="${y0 - 9.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
+          <line x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + h}" stroke="#0F172A" stroke-width="1.4"/>
+          <text x="${x0 - 22}" y="${y0 + h/2}" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + h/2})">${item.h} sm</text>
+
+          <!-- Top & Bottom Aluminum Carrier Rails (Thicker for Double Glazing) -->
+          <rect x="${x0}" y="${y0}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
+          <rect x="${x0}" y="${y0 + h - (isDouble ? 10 : 7)}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
+          <!-- Side Wall Profiles -->
+          <rect x="${x0}" y="${y0}" width="5" height="${h}" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+          <rect x="${x0 + w - 5}" y="${y0}" width="5" height="${h}" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+
+          ${panelsSvg}
+
+          <!-- System Badge at Bottom -->
+          <rect x="82" y="204" width="176" height="20" rx="10" fill="${isDouble ? '#0F172A' : '#E2E8F0'}"/>
+          <text x="170" y="217.5" text-anchor="middle" fill="${isDouble ? '#FFFFFF' : '#0F172A'}" font-size="9.5" font-weight="700">
+            ${isSiyirme ? 'Siyirmə' : 'Kitab'} • ${isDouble ? 'Cütqat Isıcamlı + Profil' : 'Təkqat 8mm Temperli'}
+          </text>
+        </svg>
+      `;
+    }
+
     function renderTechnicalSVG(item, interactive = false) {
+      if (item.category === 'shower') return renderShowerSVG(item);
+      if (item.category === 'cambalkon') return renderCambalkonSVG(item);
+
       const cat = CATEGORIES[item.category] || CATEGORIES.pvc_win;
       const model = cat.models.find(m => m.id === item.modelId) || cat.models[0];
-      const colorObj = COLORS_UI.find(c => c.id === item.color) || COLORS_UI[0];
+      const colorObj = COLOR_PALETTES.pvc.find(c => c.id === item.color) || COLOR_PALETTES.pvc[0];
       const panes = model.panes || 1;
       const sashes = item.sashes || model.defaultSashes;
       const framuqa = Boolean(item.framuqa && cat.allowFramuqa);
 
-      let glassFill = '#DBEAFE';
-      if (['cut_reng', 'tek_reng', 'sh_bronze8', 'cb_tinted8'].includes(item.glass)) {
-        glassFill = '#94A3B8';
-      } else if (item.glass === 'sh_frosted8') {
-        glassFill = '#E2E8F0';
-      }
-
-      const frameFill = item.category === 'shower' ? (item.profile === 'sh_black' ? '#1E293B' : '#CBD5E1') : colorObj.hex;
-      const frameStroke = item.category === 'shower' ? '#475569' : colorObj.stroke;
+      const glassFill = (item.glass === 'cut_reng' || item.glass === 'tek_reng') ? '#94A3B8' : '#DBEAFE';
+      const frameFill = colorObj.hex;
+      const frameStroke = colorObj.stroke;
 
       const ratio = Math.min(2.2, Math.max(0.42, (item.w || 140) / (item.h || 140)));
       let boxW = 220, boxH = 155;
@@ -2031,8 +2060,7 @@
 
       const x0 = Math.round((340 - boxW) / 2);
       const y0 = Math.round((225 - boxH) / 2) + 6;
-      const pad = item.category === 'shower' ? 4 : 9;
-
+      const pad = 9;
       const framH = framuqa ? Math.round(boxH * 0.22) : 0;
       const mainY = y0 + pad + framH;
       const mainH = boxH - pad * 2 - framH;
@@ -2040,12 +2068,8 @@
       const paneW = innerW / panes;
 
       let panesSvg = '';
-
       if (framuqa) {
-        panesSvg += `
-          <rect x="${x0 + pad}" y="${y0 + pad}" width="${innerW}" height="${framH - 4}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.5" rx="2"/>
-          <line x1="${x0 + pad + 10}" y1="${y0 + pad + 8}" x2="${x0 + pad + 26}" y2="${y0 + pad + framH - 10}" stroke="#fff" stroke-width="2" stroke-opacity="0.55"/>
-        `;
+        panesSvg += `<rect x="${x0 + pad}" y="${y0 + pad}" width="${innerW}" height="${framH - 4}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.5" rx="2"/>`;
       }
 
       for (let i = 0; i < panes; i++) {
@@ -2054,10 +2078,7 @@
         const sashType = sashes[i] || 'fixed';
         const isPanelOnly = model.panelRatio === 1;
         const isHalfDoor = (model.panelRatio && model.panelRatio > 0 && model.panelRatio < 1) && (panes === 1 || i === panes - 1);
-
-        const hitAttr = interactive && (item.category === 'pvc_win' || item.category === 'pvc_door')
-          ? `class="svg-pane-hit" data-pane-index="${i}"`
-          : '';
+        const hitAttr = interactive ? `class="svg-pane-hit" data-pane-index="${i}"` : '';
 
         let innerContent = '';
         if (isPanelOnly) {
@@ -2080,32 +2101,13 @@
         const midX = px + pw / 2;
 
         if (sashType === 'left') {
-          openingSvg = `
-            <polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/>
-            <rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>
-          `;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'right') {
-          openingSvg = `
-            <polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/>
-            <rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>
-          `;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'tilt_left') {
-          openingSvg = `
-            <polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/>
-            <polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>
-          `;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + pw - 8.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         } else if (sashType === 'tilt_right') {
-          openingSvg = `
-            <polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/>
-            <polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>
-          `;
-        } else if (sashType === 'slide') {
-          openingSvg = `
-            <line x1="${midX - 10}" y1="${midY}" x2="${midX + 10}" y2="${midY}" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
-            <polyline points="${midX + 5},${midY - 4} ${midX + 10},${midY} ${midX + 5},${midY + 4}" fill="none" stroke="#0F172A" stroke-width="1.6"/>
-          `;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + 5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         }
 
         panesSvg += `<g ${hitAttr}>${innerContent}${openingSvg}</g>`;
@@ -2130,19 +2132,19 @@
     const HERO_PRESETS = {
       pvc_2: {
         title: 'PVC 2 Gözlü Pəncərə', sub: 'Yerli Standart • Cüt qat şüşəpaket',
-        data: { category: 'pvc_win', modelId: 'w2', w: 140, h: 140, sashes: ['fixed', 'right'], framuqa: false, profile: 'yerli_orta', glass: 'cut_ag', color: 'white', accessories: [], qty: 1 }
+        data: { category: 'pvc_win', modelId: 'w2', w: 140, w2: 0, h: 140, sashes: ['fixed', 'right'], framuqa: false, profile: 'yerli_orta', glass: 'cut_ag', color: 'white', accessories: [], qty: 1 }
       },
       antrasit_balcony: {
         title: 'Antrasit Balkon Bloku', sub: 'Türk Premium • Antrasit Boz',
-        data: { category: 'pvc_door', modelId: 'balcony_block', w: 260, h: 220, sashes: ['fixed', 'tilt_left', 'right'], framuqa: false, profile: 'turk_bahali', glass: 'cut_ag', color: 'anthracite', accessories: [], qty: 1 }
+        data: { category: 'balcony_block', modelId: 'bb_3', w: 260, w2: 0, h: 220, sashes: ['fixed', 'tilt_left', 'right'], framuqa: false, profile: 'turk_bahali', glass: 'cut_ag', color: 'anthracite', accessories: [], qty: 1 }
       },
-      shower_8: {
-        title: '8mm Temperli Duş Kabina', sub: 'Paslanmaz 304 • Şəffaf 8mm şüşə',
-        data: { category: 'shower', modelId: 'sh_corner', w: 100, h: 200, sashes: ['slide', 'slide'], framuqa: false, profile: 'sh_chrome', glass: 'sh_clear8', color: 'white', accessories: [], qty: 1 }
+      shower_corner: {
+        title: '3D Künc Duş Kabina (90°)', sub: '8mm Temperli Şəffaf • Mat Qara',
+        data: { category: 'shower', modelId: 'sh_corner_l', w: 90, w2: 90, h: 195, sashes: [], framuqa: false, profile: '', glass: 'sh_clear8', color: 'black', accessories: [], qty: 1 }
       },
-      cambalkon: {
-        title: 'Alüminium Cambalkon', sub: 'Tək qat 8mm temperli • Alüminium',
-        data: { category: 'cambalkon', modelId: 'cb_single', w: 300, h: 200, sashes: ['slide', 'slide', 'slide', 'slide'], framuqa: false, profile: 'cb_std', glass: 'cb_clear8', color: 'anthracite', accessories: [], qty: 1 }
+      cambalkon_kitab: {
+        title: 'Kitab Cambalkon (Isıcamlı)', sub: 'Cütqat 4+12+4 • Antrasit Profil',
+        data: { category: 'cambalkon', modelId: 'cb_kitab', w: 300, w2: 0, h: 200, sashes: [], framuqa: false, profile: '', glass: 'cb_double_clear', color: 'cb_anthracite', accessories: [], qty: 1 }
       }
     };
 
@@ -2152,10 +2154,11 @@
       activeHeroPreset = key;
       const preset = HERO_PRESETS[key];
       const calc = calculateItem(preset.data);
-      document.querySelectorAll('.showcase-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.preset === key);
-      });
-      document.getElementById('showcaseDimPill').textContent = `${preset.data.w} × ${preset.data.h} sm`;
+      document.querySelectorAll('.showcase-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.preset === key));
+      const dimText = (preset.data.category === 'shower' && preset.data.w2)
+        ? `${preset.data.w} × ${preset.data.w2} × ${preset.data.h} sm`
+        : `${preset.data.w} × ${preset.data.h} sm`;
+      document.getElementById('showcaseDimPill').textContent = dimText;
       document.getElementById('showcaseSvgMount').innerHTML = renderTechnicalSVG(preset.data, false);
       document.getElementById('showcaseTitle').textContent = preset.title;
       document.getElementById('showcaseSub').textContent = preset.sub;
@@ -2180,24 +2183,12 @@
     }
 
     function renderPanePills(mountEl) {
-      const isClickable = (state.category === 'pvc_win' || state.category === 'pvc_door');
-      if (!isClickable) {
-        mountEl.innerHTML = '';
-        return;
-      }
+      if (!isPvcCategory(state.category)) { mountEl.innerHTML = ''; return; }
       mountEl.innerHTML = state.sashes.map((s, idx) => {
         const cls = (s === 'tilt_left' || s === 'tilt_right') ? 'is-tilt' : (s !== 'fixed' ? 'is-open' : '');
-        return `
-          <button type="button" class="pane-pill ${cls}" data-pill-idx="${idx}">
-            <span class="pill-dot"></span>
-            Göz ${idx + 1}: ${SASH_LABELS[s]}
-          </button>
-        `;
+        return `<button type="button" class="pane-pill ${cls}" data-pill-idx="${idx}"><span class="pill-dot"></span>Göz ${idx + 1}: ${SASH_LABELS[s]}</button>`;
       }).join('');
-
-      mountEl.querySelectorAll('.pane-pill').forEach(btn => {
-        btn.addEventListener('click', () => cyclePane(Number(btn.dataset.pillIdx)));
-      });
+      mountEl.querySelectorAll('.pane-pill').forEach(btn => btn.addEventListener('click', () => cyclePane(Number(btn.dataset.pillIdx))));
     }
 
     function selectCategory(catId) {
@@ -2207,11 +2198,13 @@
       state.category = catId;
       state.modelId = firstModel.id;
       state.w = firstModel.w;
+      state.w2 = firstModel.w2 || 90;
       state.h = firstModel.h;
-      state.sashes = [...firstModel.defaultSashes];
+      state.sashes = firstModel.defaultSashes ? [...firstModel.defaultSashes] : [];
       state.framuqa = false;
-      state.profile = cat.profiles.includes('yerli_orta') ? 'yerli_orta' : cat.profiles[0];
+      state.profile = cat.profiles.includes('yerli_orta') ? 'yerli_orta' : (cat.profiles[0] || '');
       state.glass = cat.glasses[0];
+      state.color = COLOR_PALETTES[cat.colors][0].id;
       state.accessories = [];
       state.qty = 1;
       renderAllCalculator();
@@ -2228,19 +2221,17 @@
           <span class="cat-sub">${cat.sub}</span>
         </button>
       `).join('');
-
-      mount.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
-      });
+      mount.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => selectCategory(btn.dataset.cat)));
     }
 
     function renderModels() {
       const cat = CATEGORIES[state.category];
+      document.getElementById('step1Label').textContent = cat.step1;
       const mount = document.getElementById('modelGrid');
       mount.innerHTML = cat.models.map(m => `
         <button type="button" class="opt-card ${state.modelId === m.id ? 'active' : ''}" data-model="${m.id}">
           <div class="opt-title">${m.name}</div>
-          <div class="opt-desc">${m.w} × ${m.h} sm tövsiyə</div>
+          <div class="opt-desc">${m.desc || (m.isCorner ? `${m.w} × ${m.w2} × ${m.h} sm` : `${m.w} × ${m.h} sm tövsiyə`)}</div>
         </button>
       `).join('');
 
@@ -2250,8 +2241,9 @@
           if (!m) return;
           state.modelId = m.id;
           state.w = m.w;
+          state.w2 = m.w2 || 90;
           state.h = m.h;
-          state.sashes = [...m.defaultSashes];
+          state.sashes = m.defaultSashes ? [...m.defaultSashes] : [];
           renderAllCalculator();
         });
       });
@@ -2259,6 +2251,10 @@
 
     function renderProfiles() {
       const cat = CATEGORIES[state.category];
+      const block = document.getElementById('profileStepBlock');
+      if (!cat.profiles.length) { block.style.display = 'none'; return; }
+      block.style.display = 'block';
+      document.getElementById('step3Label').textContent = cat.step3;
       const mount = document.getElementById('profileGrid');
       mount.innerHTML = cat.profiles.map(pId => {
         const p = PROFILES_UI[pId];
@@ -2270,13 +2266,8 @@
           </button>
         `;
       }).join('');
-
       mount.querySelectorAll('.opt-card').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.profile = btn.dataset.profile;
-          renderProfiles();
-          updateLivePreview();
-        });
+        btn.addEventListener('click', () => { state.profile = btn.dataset.profile; renderProfiles(); updateLivePreview(); });
       });
     }
 
@@ -2284,11 +2275,9 @@
       const cat = CATEGORIES[state.category];
       const model = cat.models.find(m => m.id === state.modelId) || cat.models[0];
       const block = document.getElementById('glassStepBlock');
-      if (model.panelRatio === 1) {
-        block.style.display = 'none';
-        return;
-      }
+      if (model.panelRatio === 1) { block.style.display = 'none'; return; }
       block.style.display = 'block';
+      document.getElementById('step4Label').textContent = cat.step4;
       const mount = document.getElementById('glassGrid');
       mount.innerHTML = cat.glasses.map(gId => {
         const g = GLASSES_UI[gId];
@@ -2296,67 +2285,55 @@
           <button type="button" class="opt-card ${state.glass === gId ? 'active' : ''}" data-glass="${gId}">
             <div class="opt-title">${g.name}</div>
             <div class="opt-desc">${g.desc}</div>
+            ${g.badge ? `<span class="opt-badge">${g.badge}</span>` : ''}
           </button>
         `;
       }).join('');
-
       mount.querySelectorAll('.opt-card').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.glass = btn.dataset.glass;
-          renderGlasses();
-          updateLivePreview();
-        });
+        btn.addEventListener('click', () => { state.glass = btn.dataset.glass; renderGlasses(); updateLivePreview(); });
       });
     }
 
     function renderColors() {
+      const cat = CATEGORIES[state.category];
+      document.getElementById('step5Label').textContent = cat.step5;
+      const palette = COLOR_PALETTES[cat.colors] || COLOR_PALETTES.pvc;
       const mount = document.getElementById('colorGrid');
-      mount.innerHTML = COLORS_UI.map(c => `
+      mount.innerHTML = palette.map(c => `
         <button type="button" class="color-card ${state.color === c.id ? 'active' : ''}" data-color="${c.id}">
           <span class="swatch" style="background:${c.hex};"></span>
           <span style="font-size:0.84rem;font-weight:700;">${c.name}</span>
         </button>
       `).join('');
-
       mount.querySelectorAll('.color-card').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.color = btn.dataset.color;
-          renderColors();
-          updateLivePreview();
-        });
+        btn.addEventListener('click', () => { state.color = btn.dataset.color; renderColors(); updateLivePreview(); });
       });
     }
 
     function renderAccessories() {
       const cat = CATEGORIES[state.category];
       const block = document.getElementById('accStepBlock');
-      if (!cat.allowAcc) {
-        block.style.display = 'none';
-        return;
-      }
+      if (!cat.allowAcc) { block.style.display = 'none'; return; }
       block.style.display = 'block';
       const mount = document.getElementById('accGrid');
       mount.innerHTML = Object.entries(PRICING_CONFIG.extras).map(([key, acc]) => {
         const checked = state.accessories.includes(key);
-        return `
-          <label class="acc-item ${checked ? 'checked' : ''}">
-            <input type="checkbox" value="${key}" ${checked ? 'checked' : ''} />
-            <span class="acc-name">${acc.name}</span>
-          </label>
-        `;
+        return `<label class="acc-item ${checked ? 'checked' : ''}"><input type="checkbox" value="${key}" ${checked ? 'checked' : ''} /><span class="acc-name">${acc.name}</span></label>`;
       }).join('');
-
       mount.querySelectorAll('input[type="checkbox"]').forEach(chk => {
         chk.addEventListener('change', () => {
-          if (chk.checked) {
-            if (!state.accessories.includes(chk.value)) state.accessories.push(chk.value);
-          } else {
-            state.accessories = state.accessories.filter(x => x !== chk.value);
-          }
+          if (chk.checked) { if (!state.accessories.includes(chk.value)) state.accessories.push(chk.value); }
+          else { state.accessories = state.accessories.filter(x => x !== chk.value); }
           renderAccessories();
           updateLivePreview();
         });
       });
+    }
+
+    function getColorName(catId, colorId) {
+      const cat = CATEGORIES[catId] || CATEGORIES.pvc_win;
+      const palette = COLOR_PALETTES[cat.colors] || COLOR_PALETTES.pvc;
+      return (palette.find(c => c.id === colorId) || palette[0]).name;
     }
 
     function updateLivePreview() {
@@ -2365,7 +2342,7 @@
       const calc = calculateItem(state);
       const profName = PROFILES_UI[state.profile]?.name || '';
       const glassName = model.panelRatio === 1 ? 'Sendviç panel' : (GLASSES_UI[state.glass]?.name || '');
-      const colorName = COLORS_UI.find(c => c.id === state.color)?.name || 'Ağ';
+      const colorName = getColorName(state.category, state.color);
 
       const svgInteractive = renderTechnicalSVG(state, true);
       const desktopStage = document.getElementById('liveSvgStage');
@@ -2383,32 +2360,40 @@
       renderPanePills(document.getElementById('desktopPanePills'));
       renderPanePills(document.getElementById('mobilePanePills'));
 
-      const isClickable = (state.category === 'pvc_win' || state.category === 'pvc_door');
-      document.getElementById('previewHintText').style.display = isClickable ? 'inline-block' : 'none';
+      const isPvc = isPvcCategory(state.category);
+      document.getElementById('previewHintText').style.display = isPvc ? 'inline-block' : 'none';
 
-      const sashSummary = isClickable
-        ? `<div class="summary-row"><span>Açılmalar:</span><span>${state.sashes.map(s => SASH_LABELS[s]).join(', ')}</span></div>`
-        : '';
+      const dimStr = (state.category === 'shower' && model.isCorner)
+        ? `${state.w} × ${state.w2} × ${state.h} sm (${calc.area} m²)`
+        : `${state.w} × ${state.h} sm (${calc.area} m²)`;
 
       document.getElementById('liveSummaryList').innerHTML = `
         <div class="summary-row"><span>Məhsul:</span><span>${cat.name} — ${model.name}</span></div>
-        <div class="summary-row"><span>Ölçülər:</span><span>${state.w} × ${state.h} sm (${calc.area} m²)</span></div>
-        ${sashSummary}
-        <div class="summary-row"><span>Profil / Sistem:</span><span>${profName}</span></div>
-        <div class="summary-row"><span>Şüşə / Panel:</span><span>${glassName}</span></div>
+        <div class="summary-row"><span>Ölçülər:</span><span>${dimStr}</span></div>
+        ${isPvc ? `<div class="summary-row"><span>Açılmalar:</span><span>${state.sashes.map(s => SASH_LABELS[s]).join(', ')}</span></div>` : ''}
+        ${profName ? `<div class="summary-row"><span>Profil:</span><span>${profName}</span></div>` : ''}
+        <div class="summary-row"><span>Şüşə / Sistem:</span><span>${glassName}</span></div>
         <div class="summary-row"><span>Rəng:</span><span>${colorName}</span></div>
       `;
 
       document.getElementById('livePriceVal').textContent = `${calc.totalPrice} AZN`;
       document.getElementById('livePriceSub').textContent = `${state.qty} ədəd × ${calc.unitPrice} AZN`;
       document.getElementById('mobileStripTitle').textContent = `${cat.name} — ${model.name}`;
-      document.getElementById('mobileStripSpecs').textContent = `${state.w} × ${state.h} sm • ${profName}`;
+      document.getElementById('mobileStripSpecs').textContent = `${dimStr.split(' (')[0]} • ${colorName}`;
       document.getElementById('mobileStripPrice').textContent = `${calc.totalPrice} AZN`;
     }
 
     function renderAllCalculator() {
       const cat = CATEGORIES[state.category];
+      const model = cat.models.find(m => m.id === state.modelId) || cat.models[0];
+      const isCornerShower = state.category === 'shower' && model.isCorner;
+
+      document.getElementById('labelWidth').textContent = isCornerShower ? 'Sol divar eni' : 'En (W)';
+      document.getElementById('width2Group').style.display = isCornerShower ? 'block' : 'none';
+      document.getElementById('dimGrid').classList.toggle('cols-3', isCornerShower);
+
       document.getElementById('inputWidth').value = state.w;
+      document.getElementById('inputWidth2').value = state.w2;
       document.getElementById('inputHeight').value = state.h;
       document.getElementById('framuqaRow').style.display = cat.allowFramuqa ? 'flex' : 'none';
       document.getElementById('framuqaToggle').checked = state.framuqa;
@@ -2449,19 +2434,12 @@
     function addCurrentToCart() {
       const calc = calculateItem(state);
       cart.push({
-        category: state.category,
-        modelId: state.modelId,
-        w: state.w,
-        h: state.h,
-        sashes: [...state.sashes],
-        framuqa: state.framuqa,
-        profile: state.profile,
-        glass: state.glass,
-        color: state.color,
-        accessories: [...state.accessories],
-        qty: state.qty,
-        unitPrice: calc.unitPrice,
-        totalPrice: calc.totalPrice
+        category: state.category, modelId: state.modelId,
+        w: state.w, w2: state.w2, h: state.h,
+        sashes: [...state.sashes], framuqa: state.framuqa,
+        profile: state.profile, glass: state.glass, color: state.color,
+        accessories: [...state.accessories], qty: state.qty,
+        unitPrice: calc.unitPrice, totalPrice: calc.totalPrice
       });
       saveCart();
       showToast('Məhsul səbətə əlavə olundu!');
@@ -2490,8 +2468,9 @@
         grandTotal += calc.totalPrice;
         const profName = PROFILES_UI[item.profile]?.name || '';
         const glassName = model.panelRatio === 1 ? 'Sendviç panel' : (GLASSES_UI[item.glass]?.name || '');
-        const colorName = COLORS_UI.find(c => c.id === item.color)?.name || 'Ağ';
+        const colorName = getColorName(item.category, item.color);
         const accNames = (item.accessories || []).map(k => PRICING_CONFIG.extras[k]?.name).filter(Boolean).join(', ');
+        const dimStr = (item.category === 'shower' && model.isCorner) ? `${item.w} × ${item.w2} × ${item.h} sm` : `${item.w} × ${item.h} sm`;
 
         return `
           <div class="cart-item">
@@ -2499,9 +2478,9 @@
               <div>
                 <div class="cart-item-title">${idx + 1}. ${cat.name} — ${model.name}</div>
                 <div class="cart-item-specs">
-                  Ölçü: <strong>${item.w} × ${item.h} sm</strong><br/>
-                  Açılmalar: ${(item.sashes || []).map(s => SASH_LABELS[s] || s).join(', ')}<br/>
-                  Profil: ${profName} • Şüşə/Panel: ${glassName} • Rəng: ${colorName}
+                  Ölçü: <strong>${dimStr}</strong><br/>
+                  ${isPvcCategory(item.category) ? `Açılmalar: ${(item.sashes || []).map(s => SASH_LABELS[s] || s).join(', ')}<br/>` : ''}
+                  ${profName ? `Profil: ${profName} • ` : ''}Şüşə/Sistem: ${glassName} • Rəng: ${colorName}
                   ${item.framuqa ? '<br/>Üst framuqa: Bəli' : ''}
                   ${accNames ? `<br/>Əlavələr: ${accNames}` : ''}
                 </div>
@@ -2523,29 +2502,13 @@
 
       document.getElementById('cartTotalPrice').textContent = `${grandTotal} AZN`;
 
-      mount.querySelectorAll('[data-remove]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          cart.splice(Number(btn.dataset.remove), 1);
-          saveCart();
-          renderCartModal();
-        });
-      });
-      mount.querySelectorAll('[data-qty-dec]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.qtyDec);
-          if (cart[i].qty > 1) { cart[i].qty -= 1; saveCart(); renderCartModal(); }
-        });
-      });
-      mount.querySelectorAll('[data-qty-inc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.qtyInc);
-          if (cart[i].qty < 99) { cart[i].qty += 1; saveCart(); renderCartModal(); }
-        });
-      });
+      mount.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.remove), 1); saveCart(); renderCartModal(); }));
+      mount.querySelectorAll('[data-qty-dec]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyDec); if (cart[i].qty > 1) { cart[i].qty -= 1; saveCart(); renderCartModal(); } }));
+      mount.querySelectorAll('[data-qty-inc]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyInc); if (cart[i].qty < 99) { cart[i].qty += 1; saveCart(); renderCartModal(); } }));
     }
 
     /* ==========================================================================
-       9. MASTER'S QUICK-VIEW ORDER LINK (UTF-8 SAFE BASE64URL)
+       9. MASTER'S QUICK-VIEW ORDER LINK & WHATSAPP MESSAGE
        ========================================================================== */
     function toBase64Url(str) {
       const bytes = new TextEncoder().encode(str);
@@ -2565,29 +2528,17 @@
 
     function buildOrderPayload() {
       const now = new Date();
-      const orderId = 'PN-' + String(now.getTime()).slice(-6);
-      const dateStr = now.toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-
       return {
-        id: orderId,
-        dt: dateStr,
+        id: 'PN-' + String(now.getTime()).slice(-6),
+        dt: now.toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         c: {
           n: (document.getElementById('custName').value || '').trim() || 'Müştəri',
           p: (document.getElementById('custPhone').value || '').trim() || '',
           a: (document.getElementById('custAddress').value || '').trim() || ''
         },
         it: cart.map(item => ({
-          cat: item.category,
-          m: item.modelId,
-          w: item.w,
-          h: item.h,
-          s: item.sashes,
-          f: item.framuqa ? 1 : 0,
-          pr: item.profile,
-          g: item.glass,
-          cl: item.color,
-          ac: item.accessories,
-          q: item.qty
+          cat: item.category, m: item.modelId, w: item.w, w2: item.w2 || 0, h: item.h,
+          s: item.sashes, f: item.framuqa ? 1 : 0, pr: item.profile, g: item.glass, cl: item.color, ac: item.accessories, q: item.qty
         }))
       };
     }
@@ -2595,25 +2546,15 @@
     function generateUstaOrderLink(payload) {
       const encoded = toBase64Url(JSON.stringify(payload));
       const isHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      const baseUrl = isHosted
-        ? (window.location.origin + window.location.pathname)
-        : `https://${MASTER_CONFIG.brand}/`;
+      const baseUrl = isHosted ? (window.location.origin + window.location.pathname) : `https://${MASTER_CONFIG.brand}/`;
       return `${baseUrl}?sifaris=${encoded}`;
     }
 
     function expandCompactItem(raw) {
       return {
-        category: raw.cat,
-        modelId: raw.m,
-        w: raw.w,
-        h: raw.h,
-        sashes: raw.s || ['fixed'],
-        framuqa: Boolean(raw.f),
-        profile: raw.pr,
-        glass: raw.g,
-        color: raw.cl,
-        accessories: raw.ac || [],
-        qty: raw.q || 1
+        category: raw.cat, modelId: raw.m, w: raw.w, w2: raw.w2 || 90, h: raw.h,
+        sashes: raw.s || [], framuqa: Boolean(raw.f), profile: raw.pr || '',
+        glass: raw.g, color: raw.cl, accessories: raw.ac || [], qty: raw.q || 1
       };
     }
 
@@ -2625,8 +2566,7 @@
         `👤 Müştəri: ${payload.c.n}`,
         payload.c.p ? `📞 Telefon: ${payload.c.p}` : null,
         payload.c.a ? `📍 Ünvan / Qeyd: ${payload.c.a}` : null,
-        ``,
-        `*Sifariş olunan məhsullar:*`
+        ``, `*Sifariş olunan məhsullar:*`
       ].filter(Boolean);
 
       payload.it.forEach((raw, idx) => {
@@ -2637,26 +2577,20 @@
         grandTotal += calc.totalPrice;
         const profName = PROFILES_UI[item.profile]?.name || '';
         const glassName = model.panelRatio === 1 ? 'Sendviç panel' : (GLASSES_UI[item.glass]?.name || '');
-        const colorName = COLORS_UI.find(c => c.id === item.color)?.name || 'Ağ';
+        const colorName = getColorName(item.category, item.color);
+        const dimStr = (item.category === 'shower' && model.isCorner) ? `${item.w}×${item.w2}×${item.h} sm` : `${item.w}×${item.h} sm`;
 
         lines.push(`${idx + 1}) *${cat.name} — ${model.name}*`);
-        lines.push(`   • Ölçü: ${item.w}×${item.h} sm | Say: ${item.qty} ədəd`);
-        lines.push(`   • Açılmalar: ${item.sashes.map(s => SASH_LABELS[s] || s).join(', ')}`);
-        lines.push(`   • Profil: ${profName} | Rəng: ${colorName}`);
-        lines.push(`   • Şüşə/Panel: ${glassName}`);
-        if (item.accessories.length) {
-          lines.push(`   • Əlavələr: ${item.accessories.map(k => PRICING_CONFIG.extras[k]?.name).filter(Boolean).join(', ')}`);
-        }
+        lines.push(`   • Ölçü: ${dimStr} | Say: ${item.qty} ədəd`);
+        if (isPvcCategory(item.category)) lines.push(`   • Açılmalar: ${item.sashes.map(s => SASH_LABELS[s] || s).join(', ')}`);
+        if (profName) lines.push(`   • Profil: ${profName} | Rəng: ${colorName}`);
+        else lines.push(`   • Rəng: ${colorName}`);
+        lines.push(`   • Şüşə/Sistem: ${glassName}`);
+        if (item.accessories.length) lines.push(`   • Əlavələr: ${item.accessories.map(k => PRICING_CONFIG.extras[k]?.name).filter(Boolean).join(', ')}`);
         lines.push(`   • Təxmini qiymət: *${calc.totalPrice} AZN*`);
       });
 
-      lines.push(``);
-      lines.push(`🎁 Quraşdırma: *PULSUZ (Hədiyyə)*`);
-      lines.push(`💰 *Ümumi təxmini məbləğ: ${grandTotal} AZN*`);
-      lines.push(``);
-      lines.push(`🔗 Usta Sifariş Vərəqi (Çizim + Material Hesabatı):`);
-      lines.push(ustaLink);
-
+      lines.push(``, `🎁 Quraşdırma: *PULSUZ (Hədiyyə)*`, `💰 *Ümumi təxmini məbləğ: ${grandTotal} AZN*`, ``, `🔗 Usta Sifariş Vərəqi (Çizim + Material Hesabatı):`, ustaLink);
       return lines.join('\n');
     }
 
@@ -2670,7 +2604,7 @@
       document.getElementById('cartModal').classList.remove('open');
       document.getElementById('sideDrawer').classList.remove('open');
       document.getElementById('drawerBackdrop').classList.remove('open');
-      forceUnlockBodyScroll();
+      forceUnlockBodyScroll(false);
 
       const ustaView = document.getElementById('usta-view');
       ustaView.classList.add('active');
@@ -2689,31 +2623,51 @@
 
         const profName = PROFILES_UI[item.profile]?.name || '';
         const glassName = model.panelRatio === 1 ? 'Sendviç panel' : (GLASSES_UI[item.glass]?.name || '');
-        const colorName = COLORS_UI.find(c => c.id === item.color)?.name || 'Ağ';
+        const colorName = getColorName(item.category, item.color);
         const accNames = item.accessories.map(k => PRICING_CONFIG.extras[k]?.name).filter(Boolean).join(', ');
+        const dimStr = (item.category === 'shower' && model.isCorner) ? `${item.w} × ${item.w2} × ${item.h} sm` : `${item.w} × ${item.h} sm`;
         const bd = calc.breakdown;
 
-        const cutHtml = bd && bd.isPvc ? `
-          <div class="usta-cut-box">
-            <div class="usta-cut-title">Usta Material və 6m Boy Hesabatı (1 ədəd üzrə)</div>
-            <div class="usta-cut-grid">
-              <div class="usta-cut-pill">Çərçivə (Kasa)<strong>${bd.frameMeters} m (${bd.frameBoys} boy)</strong></div>
-              <div class="usta-cut-pill">Stoyka / İmpost<strong>${bd.mullionMeters} m (${bd.mullionBoys} boy)</strong></div>
-              <div class="usta-cut-pill">Açılan Qanad<strong>${bd.sashMeters} m (${bd.sashBoys} boy)</strong></div>
-              <div class="usta-cut-pill">Cəmi 6m Profil<strong>${bd.totalBoys} boy (${bd.totalProfileMeters} m)</strong></div>
-              <div class="usta-cut-pill">Şüşə Sahəsi<strong>${bd.glassArea} m²</strong></div>
-              <div class="usta-cut-pill">Sendviç Panel<strong>${bd.panelArea} m²</strong></div>
+        let cutHtml = '';
+        if (bd.type === 'pvc') {
+          cutHtml = `
+            <div class="usta-cut-box">
+              <div class="usta-cut-title">Usta Material və 6m Boy Hesabatı (1 ədəd üzrə)</div>
+              <div class="usta-cut-grid">
+                <div class="usta-cut-pill">Çərçivə (Kasa)<strong>${bd.frameMeters} m (${bd.frameBoys} boy)</strong></div>
+                <div class="usta-cut-pill">Stoyka / İmpost<strong>${bd.mullionMeters} m (${bd.mullionBoys} boy)</strong></div>
+                <div class="usta-cut-pill">Açılan Qanad<strong>${bd.sashMeters} m (${bd.sashBoys} boy)</strong></div>
+                <div class="usta-cut-pill">Cəmi 6m Profil<strong>${bd.totalBoys} boy (${bd.totalProfileMeters} m)</strong></div>
+                <div class="usta-cut-pill">Şüşə Sahəsi<strong>${bd.glassArea} m²</strong></div>
+                <div class="usta-cut-pill">Sendviç Panel<strong>${bd.panelArea} m²</strong></div>
+              </div>
             </div>
-          </div>
-        ` : `
-          <div class="usta-cut-box">
-            <div class="usta-cut-title">Usta Sahə Hesabatı</div>
-            <div class="usta-cut-grid">
-              <div class="usta-cut-pill">Ümumi Sahə<strong>${calc.area} m²</strong></div>
-              <div class="usta-cut-pill">Say<strong>${item.qty} ədəd</strong></div>
+          `;
+        } else if (bd.type === 'shower') {
+          cutHtml = `
+            <div class="usta-cut-box">
+              <div class="usta-cut-title">Usta Duş Kabina Material Hesabatı</div>
+              <div class="usta-cut-grid">
+                <div class="usta-cut-pill">Ümumi En<strong>${bd.totalWidthCm} sm</strong></div>
+                <div class="usta-cut-pill">8mm Temperli Şüşə<strong>${bd.glassArea} m²</strong></div>
+                <div class="usta-cut-pill">Aksesuar Dəsti<strong>${bd.hardwareLabel}</strong></div>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } else if (bd.type === 'cambalkon') {
+          cutHtml = `
+            <div class="usta-cut-box">
+              <div class="usta-cut-title">Usta Cambalkon Profil və Şüşə Hesabatı</div>
+              <div class="usta-cut-grid">
+                <div class="usta-cut-pill">Mexanizm<strong>${bd.mechanism} (${bd.panelCount} qanad)</strong></div>
+                <div class="usta-cut-pill">Üst/Alt Rels<strong>${bd.railMeters} m (${bd.railBoys} boy)</strong></div>
+                <div class="usta-cut-pill">Qanad Çərçivə Profili<strong>${bd.isDouble ? `${bd.sashFrameMeters} m (${bd.sashFrameBoys} boy)` : 'Yoxdur (Təkqat)'}</strong></div>
+                <div class="usta-cut-pill">Cəmi Alüminium<strong>${bd.totalBoys} boy (${bd.totalBoys * 6} m)</strong></div>
+                <div class="usta-cut-pill">Şüşə Sahəsi<strong>${bd.glassArea} m²</strong></div>
+              </div>
+            </div>
+          `;
+        }
 
         return `
           <div class="usta-item-card">
@@ -2725,10 +2679,10 @@
                   <span style="font-weight:800;color:var(--accent);font-size:1.05rem;">${calc.totalPrice} AZN</span>
                 </div>
                 <div class="summary-list" style="margin-bottom:0;padding:8px 0;">
-                  <div class="summary-row"><span>Ölçülər:</span><span>${item.w} × ${item.h} sm (${item.qty} ədəd)</span></div>
-                  <div class="summary-row"><span>Göz açılmaları:</span><span>${item.sashes.map(s => SASH_LABELS[s] || s).join(', ')}</span></div>
-                  <div class="summary-row"><span>Profil / Sistem:</span><span>${profName}</span></div>
-                  <div class="summary-row"><span>Şüşə / Panel:</span><span>${glassName}</span></div>
+                  <div class="summary-row"><span>Ölçülər:</span><span>${dimStr} (${item.qty} ədəd)</span></div>
+                  ${isPvcCategory(item.category) ? `<div class="summary-row"><span>Göz açılmaları:</span><span>${item.sashes.map(s => SASH_LABELS[s] || s).join(', ')}</span></div>` : ''}
+                  ${profName ? `<div class="summary-row"><span>Profil:</span><span>${profName}</span></div>` : ''}
+                  <div class="summary-row"><span>Şüşə / Sistem:</span><span>${glassName}</span></div>
                   <div class="summary-row"><span>Rəng:</span><span>${colorName}</span></div>
                   ${item.framuqa ? `<div class="summary-row"><span>Üst framuqa:</span><span>Bəli</span></div>` : ''}
                   ${accNames ? `<div class="summary-row"><span>Əlavələr:</span><span>${accNames}</span></div>` : ''}
@@ -2825,9 +2779,7 @@
       document.body.style.width = '';
       document.body.style.overflow = '';
       isScrollLocked = false;
-      if (restore) {
-        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
-      }
+      if (restore) window.scrollTo({ top: savedScrollY, behavior: 'instant' });
     }
 
     let toastTimer = null;
@@ -2846,106 +2798,65 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Usta sifariş linki kopyalandı!');
-      } catch (e) {
-        showToast('Linki kopyalamaq mümkün olmadı');
-      }
+      try { document.execCommand('copy'); showToast('Usta sifariş linki kopyalandı!'); }
+      catch (e) { showToast('Linki kopyalamaq mümkün olmadı'); }
       document.body.removeChild(ta);
     }
 
     function injectMasterContact() {
       const waDirect = `https://wa.me/${MASTER_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Salam! ${MASTER_CONFIG.brand} saytından məsləhət və pulsuz ölçü üçün yazıram.`)}`;
-
       document.getElementById('drawerMasterPhoneDisplay').textContent = MASTER_CONFIG.phoneDisplay;
       document.getElementById('drawerCallBtn').href = `tel:${MASTER_CONFIG.phoneTel}`;
       document.getElementById('drawerWhatsappBtn').href = waDirect;
       document.getElementById('heroWhatsappBtn').href = waDirect;
-
       const footerPhone = document.getElementById('footerPhoneLink');
       footerPhone.textContent = MASTER_CONFIG.phoneDisplay;
       footerPhone.href = `tel:${MASTER_CONFIG.phoneTel}`;
-
       document.getElementById('footerWhatsappLink').href = waDirect;
     }
 
     function initApp() {
-      // 1. Check if opened as Master Order Sheet (?sifaris=...)
       if (checkUstaUrlParam()) return;
-
-      // 2. Inject Master Contact Everywhere
       injectMasterContact();
 
-      // 3. Fast 0.6s Splash Screen
       const splash = document.getElementById('splash-screen');
       setTimeout(() => {
         splash.classList.add('hide');
         setTimeout(() => { splash.style.display = 'none'; }, 300);
       }, 600);
 
-      // 4. Bulletproof Drawer & Cart Modal Controls
       const drawer = document.getElementById('sideDrawer');
       const backdrop = document.getElementById('drawerBackdrop');
       const cartModal = document.getElementById('cartModal');
 
-      function openDrawer() {
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-        lockBodyScroll();
-      }
-
+      function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); lockBodyScroll(); }
       function closeDrawer(callback) {
-        // 1. Immediately hide drawer & backdrop
         drawer.classList.remove('open');
         backdrop.classList.remove('open');
-        // 2. Restore body styles & saved scroll position immediately
         forceUnlockBodyScroll(true);
-        // 3. Execute navigation or modal callback in next animation frame
-        if (typeof callback === 'function') {
-          requestAnimationFrame(() => callback());
-        }
+        if (typeof callback === 'function') requestAnimationFrame(() => callback());
       }
-
-      function openCartModal() {
-        renderCartModal();
-        cartModal.classList.add('open');
-        lockBodyScroll();
-      }
-
-      function closeCartModal() {
-        cartModal.classList.remove('open');
-        forceUnlockBodyScroll(true);
-      }
+      function openCartModal() { renderCartModal(); cartModal.classList.add('open'); lockBodyScroll(); }
+      function closeCartModal() { cartModal.classList.remove('open'); forceUnlockBodyScroll(true); }
 
       document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
       document.getElementById('closeDrawerBtn').addEventListener('click', () => closeDrawer());
       backdrop.addEventListener('click', () => closeDrawer());
 
-      // Clicking ANY section button inside the drawer: close first, then smooth scroll
       document.querySelectorAll('[data-drawer-target]').forEach(btn => {
         btn.addEventListener('click', () => {
           const selector = btn.dataset.drawerTarget;
           closeDrawer(() => {
             const targetEl = document.querySelector(selector);
-            if (targetEl) {
-              const top = targetEl.getBoundingClientRect().top + window.scrollY - 78;
-              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-            }
+            if (targetEl) window.scrollTo({ top: Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
           });
         });
       });
 
-      // Clicking Cart inside the drawer: close drawer first, then open Cart modal
-      document.getElementById('drawerCartBtn').addEventListener('click', () => {
-        closeDrawer(() => openCartModal());
-      });
-
-      // Clicking Call or WhatsApp inside the drawer: close drawer immediately
+      document.getElementById('drawerCartBtn').addEventListener('click', () => closeDrawer(() => openCartModal()));
       document.getElementById('drawerCallBtn').addEventListener('click', () => closeDrawer());
       document.getElementById('drawerWhatsappBtn').addEventListener('click', () => closeDrawer());
 
-      // Escape key closes active Modal or Drawer
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           if (cartModal.classList.contains('open')) closeCartModal();
@@ -2953,30 +2864,23 @@
         }
       });
 
-      // Catalog Jump Buttons
       document.querySelectorAll('[data-jump-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectCategory(btn.dataset.jumpCat);
           const target = document.getElementById('kalkulyator');
-          const top = target.getBoundingClientRect().top + window.scrollY - 78;
-          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
         });
       });
 
-      // Hero Showcase Tabs
-      document.querySelectorAll('.showcase-tab').forEach(btn => {
-        btn.addEventListener('click', () => renderHeroShowcase(btn.dataset.preset));
-      });
+      document.querySelectorAll('.showcase-tab').forEach(btn => btn.addEventListener('click', () => renderHeroShowcase(btn.dataset.preset)));
       document.getElementById('loadShowcaseBtn').addEventListener('click', () => {
         const d = HERO_PRESETS[activeHeroPreset].data;
         Object.assign(state, { ...d, sashes: [...d.sashes], accessories: [...d.accessories] });
         renderAllCalculator();
         const target = document.getElementById('kalkulyator');
-        const top = target.getBoundingClientRect().top + window.scrollY - 78;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
       });
 
-      // Mobile Sticky Preview Expand / Collapse
       const mspEl = document.getElementById('mobileStickyPreview');
       const mspExpandBtn = document.getElementById('mobileExpandBtn');
       mspExpandBtn.addEventListener('click', () => {
@@ -2985,43 +2889,20 @@
       });
       document.getElementById('mobileQuickAddBtn').addEventListener('click', addCurrentToCart);
 
-      // Dimension & Framuqa Inputs
-      document.getElementById('inputWidth').addEventListener('input', e => {
-        state.w = Math.max(30, Math.min(600, Number(e.target.value) || 30));
-        updateLivePreview();
-      });
-      document.getElementById('inputHeight').addEventListener('input', e => {
-        state.h = Math.max(30, Math.min(350, Number(e.target.value) || 30));
-        updateLivePreview();
-      });
-      document.getElementById('framuqaToggle').addEventListener('change', e => {
-        state.framuqa = e.target.checked;
-        updateLivePreview();
-      });
+      document.getElementById('inputWidth').addEventListener('input', e => { state.w = Math.max(30, Math.min(600, Number(e.target.value) || 30)); updateLivePreview(); });
+      document.getElementById('inputWidth2').addEventListener('input', e => { state.w2 = Math.max(50, Math.min(250, Number(e.target.value) || 50)); updateLivePreview(); });
+      document.getElementById('inputHeight').addEventListener('input', e => { state.h = Math.max(30, Math.min(350, Number(e.target.value) || 30)); updateLivePreview(); });
+      document.getElementById('framuqaToggle').addEventListener('change', e => { state.framuqa = e.target.checked; updateLivePreview(); });
 
-      // Quantity Stepper
-      document.getElementById('qtyMinus').addEventListener('click', () => {
-        state.qty = Math.max(1, state.qty - 1);
-        document.getElementById('qtyValue').textContent = state.qty;
-        updateLivePreview();
-      });
-      document.getElementById('qtyPlus').addEventListener('click', () => {
-        state.qty = Math.min(99, state.qty + 1);
-        document.getElementById('qtyValue').textContent = state.qty;
-        updateLivePreview();
-      });
+      document.getElementById('qtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); });
+      document.getElementById('qtyPlus').addEventListener('click', () => { state.qty = Math.min(99, state.qty + 1); document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); });
 
-      // Cart Controls
       document.getElementById('addToCartBtn').addEventListener('click', addCurrentToCart);
-      document.getElementById('quickOrderBtn').addEventListener('click', () => {
-        addCurrentToCart();
-        openCartModal();
-      });
+      document.getElementById('quickOrderBtn').addEventListener('click', () => { addCurrentToCart(); openCartModal(); });
       document.getElementById('openCartBtn').addEventListener('click', openCartModal);
       document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
       cartModal.addEventListener('click', e => { if (e.target === cartModal) closeCartModal(); });
 
-      // WhatsApp Order + Master Link
       document.getElementById('sendWhatsappOrderBtn').addEventListener('click', () => {
         if (!cart.length) return;
         const payload = buildOrderPayload();
@@ -3030,26 +2911,16 @@
         window.open(`https://wa.me/${MASTER_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       });
 
-      document.getElementById('previewUstaLinkBtn').addEventListener('click', () => {
-        if (!cart.length) return;
-        openUstaOrderSheet(buildOrderPayload());
-      });
+      document.getElementById('previewUstaLinkBtn').addEventListener('click', () => { if (cart.length) openUstaOrderSheet(buildOrderPayload()); });
+      document.getElementById('copyUstaLinkBtn').addEventListener('click', () => { if (cart.length) copyTextFallback(generateUstaOrderLink(buildOrderPayload())); });
 
-      document.getElementById('copyUstaLinkBtn').addEventListener('click', () => {
-        if (!cart.length) return;
-        copyTextFallback(generateUstaOrderLink(buildOrderPayload()));
-      });
-
-      // FAQ Accordion
       document.querySelectorAll('.faq-q').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
-          const open = item.classList.toggle('open');
-          btn.setAttribute('aria-expanded', open);
+          btn.setAttribute('aria-expanded', item.classList.toggle('open'));
         });
       });
 
-      // Initial Renders
       loadCart();
       renderHeroShowcase('pvc_2');
       renderAllCalculator();
