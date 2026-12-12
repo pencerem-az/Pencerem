@@ -16,12 +16,13 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & AMBIENT ARCHITECTURAL BACKGROUND
+       1. DESIGN TOKENS, ARCHITECTURAL DARK MODE & AMBIENT BACKDROP
        ========================================================================== */
     :root {
       --bg-white: #FFFFFF;
       --bg-pearl: #F8FAFC;
       --bg-soft: #F1F5F9;
+      --bg-elevated: rgba(255, 255, 255, 0.94);
       --text-main: #0F172A;
       --text-body: #475569;
       --text-light: #64748B;
@@ -32,6 +33,8 @@
       --accent-soft: #FFF7ED;
       --emerald: #16A34A;
       --emerald-soft: #F0FDF4;
+      --backdrop-ambient-1: rgba(14, 165, 233, 0.08);
+      --backdrop-ambient-2: rgba(249, 115, 22, 0.07);
       --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.09), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
       --shadow-lg: 0 24px 52px -14px rgba(15, 23, 42, 0.14);
@@ -39,6 +42,29 @@
       --radius-md: 16px;
       --radius-lg: 22px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+
+    html.dark-mode {
+      --bg-white: #111622;
+      --bg-pearl: #0B0F17;
+      --bg-soft: #171E2E;
+      --bg-elevated: rgba(18, 24, 38, 0.92);
+      --text-main: #F8FAFC;
+      --text-body: #CBD5E1;
+      --text-light: #94A3B8;
+      --border: #252F44;
+      --border-strong: #374563;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --accent-soft: rgba(249, 115, 22, 0.15);
+      --emerald: #22C55E;
+      --emerald-soft: rgba(34, 197, 94, 0.14);
+      --backdrop-ambient-1: rgba(56, 189, 248, 0.07);
+      --backdrop-ambient-2: rgba(249, 115, 22, 0.11);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 14px 34px -8px rgba(0, 0, 0, 0.52);
+      --shadow-lg: 0 26px 58px -12px rgba(0, 0, 0, 0.68);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,12 +79,13 @@
       color: var(--text-main);
       background-color: var(--bg-pearl);
       background-image:
-        radial-gradient(ellipse 80% 50% at 10% -5%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 65% 45% at 92% 8%, rgba(249, 115, 22, 0.07) 0%, transparent 58%);
+        radial-gradient(ellipse 80% 50% at 10% -5%, var(--backdrop-ambient-1) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 45% at 92% 8%, var(--backdrop-ambient-2) 0%, transparent 58%);
       background-attachment: fixed;
       line-height: 1.55;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s var(--ease), color 0.24s var(--ease);
     }
     img, svg { display: block; max-width: 100%; }
     button, input, select, textarea { font-family: inherit; }
@@ -78,7 +105,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background-color: #FFFFFF;
+      background-color: var(--bg-white);
       background-image:
         radial-gradient(circle at 28% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 52%),
         radial-gradient(circle at 72% 70%, rgba(249, 115, 22, 0.12) 0%, transparent 52%);
@@ -99,8 +126,8 @@
       gap: 14px;
       padding: 18px 28px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-lg);
       overflow: hidden;
       animation: splashIn 0.32s var(--ease) forwards;
@@ -109,7 +136,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.95) 50%, transparent 80%);
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
       transform: translateX(-120%);
       animation: splashShimmer 0.52s ease-out 0.04s forwards;
     }
@@ -124,78 +151,137 @@
     @keyframes splashShimmer { to { transform: translateX(140%); } }
 
     /* ==========================================================================
-       3. STICKY 64px HEADER & 3-LINE MENU BUTTON
+       3. STICKY 64px HEADER, SCROLL PROGRESS BAR, DARK TOGGLE & ACTIVE NAV
        ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--bg-elevated);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .scroll-progress-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #EA580C 0%, #F59E0B 55%, #FB923C 100%);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.45);
+      transition: width 0.08s linear;
     }
     .header-inner {
       height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .logo-link {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       letter-spacing: -0.03em;
       color: var(--text-main);
       cursor: pointer;
+      flex-shrink: 0;
     }
     .logo-link .accent { color: var(--accent); }
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
-      font-size: 0.91rem;
+      gap: 20px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-body);
     }
-    .nav-links a { transition: color 0.18s; }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a {
+      position: relative;
+      padding: 6px 2px;
+      transition: color 0.18s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #EA580C, #F59E0B);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.24s var(--ease);
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); font-weight: 700; }
+    .nav-links a.active::after { transform: scaleX(1); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
     .header-phone-pill {
       display: none;
       height: 40px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
       background: var(--emerald-soft);
-      border: 1.5px solid rgba(22, 163, 74, 0.25);
+      border: 1.5px solid rgba(22, 163, 74, 0.28);
       color: var(--emerald);
       font-weight: 800;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       align-items: center;
       gap: 6px;
       transition: all 0.2s;
     }
     .header-phone-pill:hover { background: var(--emerald); color: #fff; }
-    @media (min-width: 1080px) { .header-phone-pill { display: inline-flex; } }
+    @media (min-width: 1120px) { .header-phone-pill { display: inline-flex; } }
+
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover { border-color: var(--accent); color: var(--accent); transform: rotate(10deg); }
+    html.dark-mode .theme-icon-sun { display: inline-block; }
+    html.dark-mode .theme-icon-moon { display: none; }
+    html:not(.dark-mode) .theme-icon-sun { display: none; }
+    html:not(.dark-mode) .theme-icon-moon { display: inline-block; }
 
     .cart-header-btn {
       height: 40px;
-      padding: 0 13px;
-      background: rgba(248, 250, 252, 0.95);
+      padding: 0 12px;
+      background: var(--bg-white);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text-main);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       cursor: pointer;
       transition: all 0.2s;
+      position: relative;
     }
     .cart-header-btn:hover { border-color: var(--accent); color: var(--accent); }
     .cart-badge {
@@ -210,14 +296,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s var(--spring);
     }
+    .cart-badge.bounce {
+      animation: badgeBounce 0.48s var(--spring);
+    }
+    @keyframes badgeBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.42) rotate(-8deg); }
+      65% { transform: scale(0.9) rotate(5deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
     .menu-drawer-btn {
       height: 40px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--text-main);
       background: var(--text-main);
-      color: #fff;
+      color: var(--bg-white);
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -226,9 +323,9 @@
       cursor: pointer;
       transition: all 0.2s var(--ease);
     }
-    .menu-drawer-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .menu-drawer-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
     .menu-drawer-label { display: none; }
-    @media (min-width: 480px) { .menu-drawer-label { display: inline; } }
+    @media (min-width: 500px) { .menu-drawer-label { display: inline; } }
 
     /* ==========================================================================
        4. BULLETPROOF SLIDE-OUT RIGHT DRAWER ("YARDIMÇI PANEL")
@@ -237,7 +334,7 @@
       position: fixed;
       inset: 0;
       z-index: 600;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       opacity: 0;
@@ -255,9 +352,9 @@
       bottom: 0;
       width: min(350px, 88vw);
       z-index: 610;
-      background: #FFFFFF;
+      background: var(--bg-white);
       border-left: 1px solid var(--border);
-      box-shadow: -16px 0 42px rgba(15, 23, 42, 0.18);
+      box-shadow: -16px 0 42px rgba(15, 23, 42, 0.24);
       display: flex;
       flex-direction: column;
       overscroll-behavior: contain;
@@ -265,7 +362,7 @@
       pointer-events: none;
       opacity: 0;
       transform: translateX(100%);
-      transition: transform 0.24s var(--ease), opacity 0.22s var(--ease), visibility 0.22s var(--ease);
+      transition: transform 0.25s var(--ease), opacity 0.22s var(--ease), visibility 0.22s var(--ease);
     }
     .side-drawer.open { visibility: visible; pointer-events: auto; opacity: 1; transform: translateX(0); }
     .drawer-head {
@@ -302,13 +399,14 @@
       transition: all 0.18s;
       width: 100%;
     }
-    .drawer-link:hover { background: var(--accent-soft); border-color: rgba(234, 88, 12, 0.22); color: var(--accent); }
+    .drawer-link:hover { background: var(--accent-soft); border-color: rgba(234, 88, 12, 0.26); color: var(--accent); transform: translateX(2px); }
     .drawer-link-left { display: flex; align-items: center; gap: 11px; }
     .drawer-master-card {
       margin: 0 16px 16px;
       padding: 14px;
       border-radius: 14px;
       background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -319,7 +417,7 @@
     .drawer-master-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     /* ==========================================================================
-       5. BUTTONS
+       5. BUTTONS & SCROLL REVEAL ANIMATIONS
        ========================================================================== */
     .btn {
       display: inline-flex;
@@ -334,35 +432,47 @@
       cursor: pointer;
       transition: all 0.2s var(--ease);
       white-space: nowrap;
+      position: relative;
     }
+    .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
       color: #fff;
       box-shadow: 0 8px 20px -5px rgba(234, 88, 12, 0.44);
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -5px rgba(234, 88, 12, 0.55); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -5px rgba(234, 88, 12, 0.56); }
     .btn-emerald {
       background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%);
       color: #fff;
       box-shadow: 0 8px 20px -5px rgba(22, 163, 74, 0.36);
     }
     .btn-emerald:hover { transform: translateY(-1px); }
-    .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: var(--border-strong); }
-    .btn-outline:hover { border-color: var(--text-main); background: var(--bg-pearl); }
+    .btn-outline { background: var(--bg-white); color: var(--text-main); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--bg-soft); }
     .btn-ghost { background: var(--bg-soft); color: var(--text-main); }
     .btn-ghost:hover { background: var(--border); }
 
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.56s var(--ease), transform 0.56s var(--ease);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* ==========================================================================
-       6. HERO SECTION + 4-TAB LIVE SHOWCASE
+       6. HERO SECTION + 4-TAB LIVE SHOWCASE WITH SLIDING PILL
        ========================================================================== */
     .hero {
       position: relative;
-      padding: 40px 0 58px;
+      padding: 38px 0 54px;
       background:
-        radial-gradient(ellipse 70% 60% at 85% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
-        radial-gradient(ellipse 55% 50% at 12% 85%, rgba(251, 146, 60, 0.12) 0%, transparent 60%),
-        linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 52%, #F0F9FF 100%);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+        radial-gradient(ellipse 70% 60% at 85% 18%, var(--backdrop-ambient-1) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 50% at 12% 85%, var(--backdrop-ambient-2) 0%, transparent 60%),
+        linear-gradient(135deg, var(--bg-white) 0%, var(--bg-pearl) 65%, var(--bg-soft) 100%);
+      border-bottom: 1px solid var(--border);
       overflow-x: clip;
     }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
@@ -372,15 +482,15 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 99px;
-      background: rgba(240, 253, 244, 0.92);
+      background: var(--emerald-soft);
       color: var(--emerald);
       font-size: 0.82rem;
       font-weight: 700;
-      border: 1px solid rgba(22, 163, 74, 0.24);
+      border: 1px solid rgba(22, 163, 74, 0.26);
       margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+      font-size: clamp(1.88rem, 4.4vw, 3.05rem);
       font-weight: 800;
       line-height: 1.13;
       letter-spacing: -0.035em;
@@ -388,65 +498,108 @@
       margin-bottom: 14px;
     }
     .hero h1 span {
-      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-sub { font-size: 1rem; color: var(--text-body); max-width: 540px; margin-bottom: 22px; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .hero-ctas .btn { padding: 13px 22px; font-size: 0.95rem; }
-    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 540px; }
     .trust-item {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease), border-color 0.2s;
     }
-    .trust-item strong { display: block; font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
-    .trust-item span { font-size: 0.75rem; color: var(--text-light); }
+    .trust-item:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .trust-item strong { display: block; font-size: 0.88rem; font-weight: 800; color: var(--text-main); }
+    .trust-item span { font-size: 0.74rem; color: var(--text-light); }
 
     .showcase-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--bg-elevated);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       padding: 16px;
     }
-    .showcase-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+
+    /* Sliding active pill track for Showcase Tabs */
+    .showcase-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .sliding-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      transition: transform 0.32s var(--spring), width 0.32s var(--spring), height 0.32s var(--spring), opacity 0.2s;
+      pointer-events: none;
+      z-index: 0;
+    }
+    html.dark-mode .sliding-pill {
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38);
+    }
     .showcase-tab {
+      position: relative;
+      z-index: 1;
       padding: 9px 10px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-pearl);
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      background: transparent;
       color: var(--text-body);
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: color 0.2s var(--ease);
       text-align: center;
     }
-    .showcase-tab:hover { border-color: var(--border-strong); color: var(--text-main); }
-    .showcase-tab.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+    .showcase-tab:hover { color: var(--text-main); }
+    .showcase-tab.active { color: #FFFFFF; }
+
     .showcase-stage {
-      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+      background: linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-soft) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 225px;
+      min-height: 228px;
       position: relative;
       margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .showcase-stage-inner {
+      width: 100%;
+      max-width: 340px;
+      transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
+    }
+    .showcase-stage-inner.is-swapping {
+      opacity: 0;
+      transform: scale(0.96);
     }
     .showcase-dim-pill {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(255, 255, 255, 0.96);
+      z-index: 2;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 99px;
@@ -455,28 +608,53 @@
       color: var(--text-main);
     }
     .showcase-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .showcase-meta-box { transition: opacity 0.22s var(--ease), transform 0.24s var(--ease); }
+    .showcase-meta-box.is-swapping { opacity: 0; transform: translateY(4px); }
     .showcase-meta-title { font-weight: 800; font-size: 0.96rem; color: var(--text-main); }
     .showcase-meta-sub { font-size: 0.8rem; color: var(--text-light); }
     .showcase-price-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .showcase-price { font-size: 1.24rem; font-weight: 800; color: var(--accent); }
+    .showcase-price { font-size: 1.24rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 
     /* ==========================================================================
-       7. SECTIONS & INTERACTIVE CALCULATOR
+       7. SECTIONS, CATEGORY SLIDING PILL & INTERACTIVE CALCULATOR
        ========================================================================== */
     .section { padding: 54px 0; }
     .section-glass {
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, rgba(241, 245, 249, 0.7) 100%);
-      border-top: 1px solid rgba(226, 232, 240, 0.7);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.55) 0%, rgba(241, 245, 249, 0.55) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark-mode .section-glass {
+      background: linear-gradient(180deg, rgba(17, 22, 34, 0.65) 0%, rgba(23, 30, 46, 0.65) 100%);
     }
     .section-head { text-align: center; max-width: 700px; margin: 0 auto 28px; }
     .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
     .section-head p { color: var(--text-body); font-size: 0.95rem; }
 
-    /* Category Grid (5 categories) */
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    /* Category Grid (5 categories + sliding pill) */
+    .cat-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .cat-sliding-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 8px 22px -6px rgba(234, 88, 12, 0.25);
+      transition: transform 0.34s var(--spring), width 0.34s var(--spring), height 0.34s var(--spring), opacity 0.2s;
+      pointer-events: none;
+      z-index: 0;
+    }
     .cat-btn {
-      background: rgba(255, 255, 255, 0.94);
+      position: relative;
+      z-index: 1;
+      background: var(--bg-elevated);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 13px 10px;
@@ -485,22 +663,23 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      transition: transform 0.2s var(--ease), border-color 0.2s, background-color 0.2s;
       text-align: center;
     }
     .cat-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .cat-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.24); }
+    .cat-btn.active { border-color: transparent; background: transparent; }
     .cat-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--bg-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--text-main);
+      transition: all 0.22s var(--ease);
     }
-    .cat-btn.active .cat-icon { background: var(--accent); color: #fff; }
+    .cat-btn.active .cat-icon { background: var(--accent); color: #fff; box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.45); }
     .cat-name { font-weight: 800; font-size: 0.86rem; color: var(--text-main); }
     .cat-sub { font-size: 0.71rem; color: var(--text-light); }
 
@@ -509,19 +688,19 @@
       position: sticky;
       top: 64px;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
+      background: var(--bg-elevated);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 10px 12px;
       margin-bottom: 18px;
-      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.18);
     }
     .msp-compact-row { display: flex; align-items: center; gap: 12px; }
     .msp-svg-box {
-      width: 126px;
-      min-width: 118px;
+      width: 124px;
+      min-width: 116px;
       flex-shrink: 0;
       background: var(--bg-pearl);
       border: 1px solid var(--border);
@@ -530,19 +709,68 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.25s var(--ease), border-color 0.25s;
     }
     .msp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .msp-title { font-weight: 800; font-size: 0.88rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .msp-dims { font-size: 0.74rem; font-weight: 600; color: var(--text-light); }
-    .msp-price { font-size: 1.12rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .msp-price { font-size: 1.12rem; font-weight: 800; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
     .msp-btns { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
-    .msp-btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; }
+    .msp-btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; transition: all 0.16s; }
     .msp-btn-add { background: var(--accent); color: #fff; flex: 1; }
     .msp-btn-expand { background: var(--bg-pearl); color: var(--text-main); border-color: var(--border-strong); }
     .msp-expanded-stage { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .mobile-sticky-preview.expanded .msp-expanded-stage { display: block; }
     .mobile-sticky-preview.expanded .msp-svg-box { display: none; }
-    .msp-expanded-svg { background: var(--bg-pearl); border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-width: 340px; margin: 0 auto; }
+    .msp-expanded-svg {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      max-width: 340px;
+      margin: 0 auto;
+      overflow: hidden;
+      transition: background-color 0.25s var(--ease), border-color 0.25s;
+    }
+
+    /* Interior Wall Backdrop Switcher */
+    .backdrop-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .backdrop-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-right: 2px;
+    }
+    .backdrop-chip {
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-body);
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s;
+    }
+    .backdrop-chip:hover { border-color: var(--accent); color: var(--text-main); }
+    .backdrop-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .backdrop-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.25); }
+
+    /* Wall Mode Surfaces inside SVG Stage */
+    .wall-mode-tech { background: linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-soft) 100%) !important; }
+    .wall-mode-white { background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important; }
+    .wall-mode-beige { background: linear-gradient(180deg, #F5EFE6 0%, #EADFD0 100%) !important; }
+    .wall-mode-anthracite { background: linear-gradient(180deg, #273043 0%, #1A202C 100%) !important; }
 
     /* Interactive Pane Pills */
     .pane-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; justify-content: center; }
@@ -550,7 +778,7 @@
       padding: 6px 10px;
       border-radius: 99px;
       border: 1.5px solid var(--border-strong);
-      background: #fff;
+      background: var(--bg-white);
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-main);
@@ -567,7 +795,7 @@
 
     /* Calculator 2-Column Layout */
     .calc-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    .calc-card { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .calc-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
     .step-block { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
     .step-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
     .step-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; margin-bottom: 13px; color: var(--text-main); }
@@ -576,7 +804,7 @@
       height: 25px;
       border-radius: 8px;
       background: var(--text-main);
-      color: #fff;
+      color: var(--bg-white);
       font-size: 0.78rem;
       font-weight: 800;
       display: inline-flex;
@@ -584,42 +812,122 @@
       justify-content: center;
     }
 
-    /* Option Grids */
-    .option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; }
+    /* Option Grids & Active Checkmark Badge */
+    .option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(154px, 1fr)); gap: 10px; }
     .option-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .opt-card {
-      background: #fff;
+      position: relative;
+      background: var(--bg-white);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 11px 12px;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.18s var(--ease);
       text-align: left;
     }
-    .opt-card:hover { border-color: var(--border-strong); background: var(--bg-pearl); }
-    .opt-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
-    .opt-title { font-weight: 700; font-size: 0.85rem; color: var(--text-main); margin-bottom: 3px; }
+    .opt-card:hover { border-color: var(--border-strong); background: var(--bg-soft); transform: translateY(-1px); }
+    .opt-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .opt-card.active::after {
+      content: "✓";
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+    }
+    .opt-title { font-weight: 700; font-size: 0.85rem; color: var(--text-main); margin-bottom: 3px; padding-right: 16px; }
     .opt-desc { font-size: 0.73rem; color: var(--text-light); line-height: 1.35; }
     .opt-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; background: var(--bg-soft); color: var(--text-body); }
     .opt-card.active .opt-badge { background: var(--accent); color: #fff; }
 
-    /* Dimension Inputs */
+    /* Dimension Inputs, Range Sliders & Preset Buttons */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .preset-label { font-size: 0.74rem; font-weight: 700; color: var(--text-light); }
+    .preset-chip {
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-white);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .preset-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
     .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .dim-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 520px) { .dim-grid.cols-3 { grid-template-columns: 1fr; } }
     .field-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-body); margin-bottom: 6px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input {
+    .input-wrap input[type="number"] {
       width: 100%;
-      padding: 11px 40px 11px 12px;
+      padding: 10px 40px 10px 12px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-main);
-      background: #fff;
+      background: var(--bg-white);
+      font-variant-numeric: tabular-nums;
     }
-    .input-wrap input:focus { outline: none; border-color: var(--accent); }
+    .input-wrap input[type="number"]:focus { outline: none; border-color: var(--accent); }
     .input-unit { position: absolute; right: 11px; font-size: 0.8rem; font-weight: 700; color: var(--text-light); pointer-events: none; }
+
+    .dim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      margin-top: 8px;
+      border-radius: 99px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .dim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EA580C, #F97316);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s var(--ease);
+    }
+    .dim-slider::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    .dim-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EA580C, #F97316);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+      cursor: pointer;
+    }
 
     .toggle-row {
       margin-top: 13px;
@@ -636,21 +944,40 @@
     .checkbox-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.86rem; font-weight: 700; }
     .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 
-    /* Color Swatches */
+    /* Color Swatches + Checkmark */
     .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .color-card {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 10px 26px 10px 11px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      background: #fff;
+      background: var(--bg-white);
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.18s var(--ease);
+      text-align: left;
     }
-    .color-card.active { border-color: var(--accent); background: var(--accent-soft); }
-    .swatch { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(15, 23, 42, 0.22); flex-shrink: 0; }
+    .color-card:hover { border-color: var(--border-strong); }
+    .color-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+    .color-card.active::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swatch { width: 25px; height: 25px; border-radius: 7px; border: 1px solid rgba(15, 23, 42, 0.24); flex-shrink: 0; overflow: hidden; }
 
     /* Accessories */
     .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
@@ -662,7 +989,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       cursor: pointer;
-      background: #fff;
+      background: var(--bg-white);
       transition: all 0.18s;
     }
     .acc-item.checked { border-color: var(--accent); background: var(--accent-soft); }
@@ -677,31 +1004,104 @@
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      background: #fff;
+      background: var(--bg-white);
     }
-    .qty-stepper button { width: 38px; height: 42px; border: none; background: var(--bg-pearl); font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+    .qty-stepper button { width: 38px; height: 42px; border: none; background: var(--bg-pearl); color: var(--text-main); font-size: 1.15rem; font-weight: 800; cursor: pointer; }
     .qty-stepper button:hover { background: var(--border); }
     .qty-stepper span { min-width: 42px; text-align: center; font-weight: 800; font-size: 0.96rem; }
 
     /* Desktop Sticky Preview Panel */
-    .preview-panel { background: rgba(255, 255, 255, 0.97); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
-    .preview-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .preview-panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+    .preview-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .preview-title { font-weight: 800; font-size: 0.98rem; }
-    .preview-hint { font-size: 0.74rem; color: var(--accent); font-weight: 700; background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
+    .preview-hint { font-size: 0.73rem; color: var(--accent); font-weight: 700; background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
     .svg-stage {
-      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+      background: linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-soft) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
-      min-height: 230px;
+      min-height: 234px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
+      overflow: hidden;
+      transition: background-color 0.25s var(--ease), border-color 0.25s;
     }
-    .svg-pane-hit { cursor: pointer; transition: opacity 0.15s; }
-    .svg-pane-hit:hover { opacity: 0.84; }
+
+    /* SVG & Material Realistic Animations */
+    .svg-box-anim {
+      transition: x 0.34s var(--ease), y 0.34s var(--ease), width 0.34s var(--ease), height 0.34s var(--ease);
+    }
+    .svg-line-anim {
+      transition: x1 0.34s var(--ease), y1 0.34s var(--ease), x2 0.34s var(--ease), y2 0.34s var(--ease);
+    }
+    .svg-pane-hit {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.16s, transform 0.4s var(--spring);
+    }
+    .svg-pane-hit:hover { opacity: 0.88; }
+    .svg-pane-hit.is-swinging {
+      animation: paneTiltSwing 0.42s var(--spring);
+    }
+    @keyframes paneTiltSwing {
+      0% { transform: perspective(260px) rotateY(0deg) scale(1); }
+      45% { transform: perspective(260px) rotateY(-18deg) rotateX(6deg) scale(1.02); }
+      100% { transform: perspective(260px) rotateY(0deg) scale(1); }
+    }
+    .cb-panel-anim {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transition: transform 0.45s var(--spring), x 0.45s var(--ease), width 0.45s var(--ease);
+    }
+    .cb-panel-anim.is-shifting {
+      animation: cbShiftPulse 0.45s var(--spring);
+    }
+    @keyframes cbShiftPulse {
+      0% { transform: scaleX(0.94); }
+      55% { transform: scaleX(1.03); }
+      100% { transform: scaleX(1); }
+    }
+    .glass-sweep-beam {
+      transform: translateX(-220px) skewX(-22deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .glass-sweep-beam.sweep-active {
+      opacity: 0.72;
+      animation: glassSpecularSweep 0.62s var(--ease) forwards;
+    }
+    @keyframes glassSpecularSweep {
+      0% { transform: translateX(-220px) skewX(-22deg); opacity: 0.15; }
+      45% { opacity: 0.75; }
+      100% { transform: translateX(420px) skewX(-22deg); opacity: 0; }
+    }
+
+    /* Price Pulse Micro-Interaction */
+    .price-pulse {
+      animation: pricePulsePop 0.28s var(--spring);
+    }
+    @keyframes pricePulsePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    /* Fly-to-cart floating orb */
+    .fly-cart-orb {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EA580C, #F59E0B);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.6);
+      z-index: 950;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1);
+    }
 
     .summary-list {
       display: flex;
@@ -722,6 +1122,7 @@
       align-items: center;
       justify-content: space-between;
       background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #fff;
       padding: 15px 18px;
       border-radius: var(--radius-md);
@@ -729,7 +1130,7 @@
     }
     .live-price-label { font-size: 0.78rem; color: #CBD5E1; }
     .live-price-sub { font-size: 0.82rem; color: #94A3B8; margin-top: 2px; }
-    .live-price-val { font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .live-price-val { font-size: 1.5rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
     .free-install-pill {
       display: inline-flex;
       align-items: center;
@@ -756,17 +1157,17 @@
       font-weight: 700;
       color: var(--emerald);
       background: var(--emerald-soft);
-      border: 1px solid rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(22, 163, 74, 0.24);
       padding: 8px 12px;
       border-radius: var(--radius-sm);
     }
 
     /* ==========================================================================
-       8. CATALOG, FEATURES, FAQ, FOOTER
+       8. CATALOG, FEATURES, CSS GRID FAQ ACCORDION, FOOTER
        ========================================================================== */
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .catalog-card {
-      background: #FFFFFF;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 20px;
@@ -775,27 +1176,58 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s, border-color 0.22s;
     }
-    .catalog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .catalog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
     .catalog-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; }
     .catalog-card p { font-size: 0.86rem; color: var(--text-body); }
 
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .feature-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px 20px; box-shadow: var(--shadow-sm); }
+    .feature-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), border-color 0.22s;
+    }
+    .feature-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     .feature-num { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
     .feature-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
     .feature-card p { font-size: 0.86rem; color: var(--text-body); }
 
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .faq-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
     .faq-q { width: 100%; padding: 16px 20px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); cursor: pointer; text-align: left; }
-    .faq-a { display: none; padding: 0 20px 18px; font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
-    .faq-item.open .faq-a { display: block; }
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
-    .faq-chevron { transition: transform 0.2s; flex-shrink: 0; }
+    /* Smooth CSS Grid accordion (0fr -> 1fr) */
+    .faq-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease);
+    }
+    .faq-item.open .faq-collapse {
+      grid-template-rows: 1fr;
+    }
+    .faq-collapse-inner {
+      overflow: hidden;
+    }
+    .faq-a {
+      padding: 0 20px 18px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+    }
+    .faq-item.open .faq-a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--accent); }
+    .faq-chevron { transition: transform 0.26s var(--ease), color 0.2s; flex-shrink: 0; }
 
-    .site-footer { background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%); color: #CBD5E1; padding: 50px 0 42px; }
+    .site-footer { background: linear-gradient(180deg, #0F172A 0%, #070B14 100%); color: #CBD5E1; padding: 50px 0 42px; border-top: 1px solid rgba(255,255,255,0.08); }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .footer-title { color: #fff; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
@@ -803,50 +1235,103 @@
     .footer-bottom { padding-top: 18px; font-size: 0.82rem; color: #94A3B8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
     /* ==========================================================================
-       9. CART MODAL & TOAST
+       9. CART MODAL, MOBILE BOTTOM SHEET (<768px) & DESKTOP SPRING & TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 700;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      opacity: 0;
       touch-action: none;
       overscroll-behavior: none;
+      transition: opacity 0.24s var(--ease);
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; opacity: 1; }
     .modal-box {
       width: 100%;
       max-width: 640px;
       max-height: 90vh;
-      background: #fff;
+      background: var(--bg-white);
+      color: var(--text-main);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       overscroll-behavior: contain;
+      transform: scale(0.94) translateY(14px);
+      opacity: 0;
+      transition: transform 0.34s var(--spring), opacity 0.22s var(--ease);
     }
-    .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .sheet-drag-handle {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        max-width: 100%;
+        width: 100%;
+        max-height: 90dvh;
+        border-radius: 24px 24px 0 0;
+        border-bottom: none;
+        transform: translateY(100%);
+        opacity: 1;
+        transition: transform 0.36s var(--spring);
+      }
+      .modal-backdrop.open .modal-box {
+        transform: translateY(0);
+      }
+      .sheet-drag-handle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 0 4px;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      .sheet-drag-handle span {
+        width: 42px;
+        height: 5px;
+        border-radius: 99px;
+        background: var(--border-strong);
+      }
+      .modal-head {
+        padding-top: 6px;
+      }
+    }
+
+    .modal-head { padding: 16px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
     .modal-head h3 { font-size: 1.15rem; font-weight: 800; }
-    .icon-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-pearl); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .modal-body { padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; flex: 1; }
+    .icon-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-pearl); color: var(--text-main); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; flex: 1; }
     .cart-item { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; background: var(--bg-pearl); }
     .cart-item-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .cart-item-title { font-weight: 800; font-size: 0.94rem; }
     .cart-item-specs { font-size: 0.8rem; color: var(--text-body); line-height: 1.45; }
     .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
     .cart-item-qty { display: inline-flex; align-items: center; gap: 6px; }
-    .cart-qty-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: #fff; font-weight: 800; cursor: pointer; }
-    .cart-item-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
+    .cart-qty-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg-white); color: var(--text-main); font-weight: 800; cursor: pointer; }
+    .cart-item-price { font-weight: 800; color: var(--accent); font-size: 1rem; font-variant-numeric: tabular-nums; }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
     .form-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-body); margin-bottom: 5px; }
-    .form-field input, .form-field textarea { width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--text-main); }
+    .form-field input, .form-field textarea { width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--text-main); background: var(--bg-white); }
     .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); }
     .modal-foot { padding: 16px 22px; border-top: 1px solid var(--border); background: var(--bg-pearl); display: flex; flex-direction: column; gap: 10px; }
     .modal-total-row { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 1.1rem; }
@@ -859,7 +1344,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--text-main);
-      color: #fff;
+      color: var(--bg-white);
       padding: 11px 18px;
       border-radius: 12px;
       font-size: 0.88rem;
@@ -877,8 +1362,8 @@
        ========================================================================== */
     #ustaView { display: none; min-height: 100vh; background: var(--bg-soft); padding: 24px 0 60px; }
     #ustaView.active { display: block; }
-    .usta-sheet { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
-    .usta-banner { background: var(--text-main); color: #fff; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .usta-sheet { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+    .usta-banner { background: #0F172A; color: #fff; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .usta-banner h1 { font-size: 1.35rem; font-weight: 800; }
     .usta-banner-meta { font-size: 0.85rem; color: #CBD5E1; margin-top: 4px; }
     .usta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -887,18 +1372,18 @@
     .usta-cust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .usta-field-label { font-size: 0.74rem; color: var(--text-light); font-weight: 700; text-transform: uppercase; }
     .usta-field-val { font-size: 0.96rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
-    .usta-item-card { border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px; background: #fff; }
+    .usta-item-card { border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px; background: var(--bg-white); }
     .usta-item-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
     .usta-svg-box { background: var(--bg-pearl); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; align-items: center; justify-content: center; }
-    .usta-cut-box { margin-top: 14px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: var(--radius-sm); padding: 12px 14px; }
-    .usta-cut-title { font-size: 0.82rem; font-weight: 800; color: #9A3412; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .usta-cut-box { margin-top: 14px; background: var(--accent-soft); border: 1px solid rgba(234, 88, 12, 0.35); border-radius: var(--radius-sm); padding: 12px 14px; }
+    .usta-cut-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
     .usta-cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; font-size: 0.82rem; }
-    .usta-cut-pill { background: #fff; border: 1px solid #FDBA74; border-radius: 8px; padding: 6px 10px; }
+    .usta-cut-pill { background: var(--bg-white); border: 1px solid var(--border-strong); border-radius: 8px; padding: 6px 10px; }
     .usta-cut-pill strong { display: block; color: var(--text-main); font-size: 0.88rem; }
-    .usta-total-bar { background: var(--text-main); color: #fff; padding: 18px 22px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 800; }
+    .usta-total-bar { background: #0F172A; color: #fff; padding: 18px 22px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 800; }
 
     /* ==========================================================================
-       11. RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       11. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (min-width: 640px) {
       .showcase-tabs { grid-template-columns: repeat(4, 1fr); }
@@ -991,7 +1476,7 @@
        MAIN CUSTOMER WEBSITE
        ====================================================================== -->
   <div id="mainSite">
-    <!-- STICKY 64px HEADER -->
+    <!-- STICKY 64px HEADER + SCROLL PROGRESS BAR + DARK MODE TOGGLE -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#hero" class="logo-link" aria-label="pencerem.az ana səhifə">
@@ -1011,18 +1496,25 @@
           <span>pencerem<span class="accent">.az</span></span>
         </a>
 
-        <nav class="nav-links" aria-label="Əsas menyu">
-          <a href="#kalkulyator">Kalkulyator</a>
-          <a href="#kataloq">Məhsullar</a>
-          <a href="#ustunlukler">Necə işləyir</a>
-          <a href="#suallar">Suallar</a>
-          <a href="#elaqe">Əlaqə</a>
+        <nav class="nav-links" aria-label="Əsas menyu" id="desktopNavLinks">
+          <a href="#kalkulyator" data-nav-section="kalkulyator">Kalkulyator</a>
+          <a href="#kataloq" data-nav-section="kataloq">Məhsullar</a>
+          <a href="#ustunlukler" data-nav-section="ustunlukler">Necə işləyir</a>
+          <a href="#suallar" data-nav-section="suallar">Suallar</a>
+          <a href="#elaqe" data-nav-section="elaqe">Əlaqə</a>
         </nav>
 
         <div class="header-actions">
           <a href="tel:+994504827220" id="headerPhonePill" class="header-phone-pill" aria-label="Zəng et">
             📞 050 482 72 20
           </a>
+
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Memarlıq Tünd Rejimi" title="Memarlıq Tünd Rejimi">
+            <!-- Moon icon (shown in light mode) -->
+            <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <!-- Sun icon (shown in dark mode) -->
+            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
 
           <button type="button" class="cart-header-btn" id="openCartBtn" aria-label="Səbəti aç">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -1036,12 +1528,15 @@
           </button>
         </div>
       </div>
+      <div class="scroll-progress-wrap" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+      </div>
     </header>
 
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="reveal-up">
           <div class="hero-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             Sumqayıt və Bakı üzrə Peşəkar İstehsal • 050 482 72 20
@@ -1070,9 +1565,10 @@
           </div>
         </div>
 
-        <!-- Interactive 4-Tab Live Showcase -->
-        <div class="showcase-card">
+        <!-- Interactive 4-Tab Live Showcase with Sliding Pill -->
+        <div class="showcase-card reveal-up">
           <div class="showcase-tabs" id="showcaseTabs">
+            <div class="sliding-pill" id="showcaseSlidingPill" aria-hidden="true"></div>
             <button type="button" class="showcase-tab active" data-preset="pvc_2">Ağ 2 Gözlü Pəncərə</button>
             <button type="button" class="showcase-tab" data-preset="antrasit_balcony">Antrasit Balkon Bloku</button>
             <button type="button" class="showcase-tab" data-preset="shower_corner">3D Künc Duş Kabina</button>
@@ -1080,10 +1576,10 @@
           </div>
           <div class="showcase-stage">
             <span class="showcase-dim-pill" id="showcaseDimPill">140 × 140 sm</span>
-            <div id="showcaseSvgMount" style="width:100%;max-width:340px;"></div>
+            <div class="showcase-stage-inner" id="showcaseSvgMount"></div>
           </div>
           <div class="showcase-footer">
-            <div>
+            <div class="showcase-meta-box" id="showcaseMetaBox">
               <div class="showcase-meta-title" id="showcaseTitle">PVC 2 Gözlü Pəncərə</div>
               <div class="showcase-meta-sub" id="showcaseSub">Yerli Standart • Cüt qat şüşəpaket</div>
             </div>
@@ -1099,18 +1595,18 @@
     <!-- INTERACTIVE CALCULATOR SECTION -->
     <section class="section section-glass" id="kalkulyator">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <h2>İnteraktiv Qiymət Kalkulyatoru</h2>
           <p>Kateqoriyanı seçin, ölçüləri daxil edin — canlı 2D/3D texniki çizim üzərində bütün dəyişiklikləri anında görün.</p>
         </div>
 
-        <!-- Main 5 Product Categories -->
-        <div class="cat-grid" id="categoryGrid"></div>
+        <!-- Main 5 Product Categories (Unique SVG Icons + Sliding Pill) -->
+        <div class="cat-grid reveal-up" id="categoryGrid"></div>
 
         <!-- STICKY COMPACT LIVE PREVIEW BAR (MOBILE & TABLET < 960px) -->
         <div class="mobile-sticky-preview" id="mobileStickyPreview">
           <div class="msp-compact-row">
-            <div class="msp-svg-box" id="mobileSvgCompact"></div>
+            <div class="msp-svg-box wall-mode-tech" id="mobileSvgCompact"></div>
             <div class="msp-info">
               <div class="msp-title" id="mobileStripTitle">PVC Pəncərə</div>
               <div class="msp-dims" id="mobileStripSpecs">140 × 140 sm • Yerli Standart</div>
@@ -1125,13 +1621,20 @@
             </div>
           </div>
           <div class="msp-expanded-stage">
-            <div class="msp-expanded-svg" id="mobileSvgExpanded"></div>
+            <div class="backdrop-bar" data-wall-switcher>
+              <span class="backdrop-label">Fon:</span>
+              <button type="button" class="backdrop-chip active" data-wall="tech"><span class="backdrop-dot" style="background:#E2E8F0;"></span>Texniki</button>
+              <button type="button" class="backdrop-chip" data-wall="white"><span class="backdrop-dot" style="background:#FFFFFF;"></span>Ağ divar</button>
+              <button type="button" class="backdrop-chip" data-wall="beige"><span class="backdrop-dot" style="background:#EADFD0;"></span>İsti bej</button>
+              <button type="button" class="backdrop-chip" data-wall="anthracite"><span class="backdrop-dot" style="background:#273043;"></span>Antrasit divar</button>
+            </div>
+            <div class="msp-expanded-svg wall-mode-tech" id="mobileSvgExpanded"></div>
             <div class="pane-pills" id="mobilePanePills"></div>
           </div>
         </div>
 
         <!-- 2-Column Configurator + Sticky Desktop Preview -->
-        <div class="calc-layout">
+        <div class="calc-layout reveal-up">
           <div class="calc-card">
             <!-- Step 1: Model / Mechanism -->
             <div class="step-block">
@@ -1139,9 +1642,10 @@
               <div class="option-grid" id="modelGrid"></div>
             </div>
 
-            <!-- Step 2: Dimensions (Dynamic 2 or 3 inputs for Corner Shower) -->
+            <!-- Step 2: Dimensions + Quick Presets + Range Sliders -->
             <div class="step-block">
               <div class="step-title"><span class="step-num">2</span> Ölçülər (santimetrlə)</div>
+              <div class="preset-row" id="sizePresetRow"></div>
               <div class="dim-grid" id="dimGrid">
                 <div class="field-group">
                   <label for="inputWidth" id="labelWidth">En (W)</label>
@@ -1149,6 +1653,7 @@
                     <input type="number" id="inputWidth" min="30" max="600" value="140" />
                     <span class="input-unit">sm</span>
                   </div>
+                  <input type="range" class="dim-slider" id="sliderWidth" min="30" max="500" step="5" value="140" aria-label="En sürgüsü" />
                 </div>
                 <div class="field-group" id="width2Group" style="display:none;">
                   <label for="inputWidth2">Sağ divar eni</label>
@@ -1156,6 +1661,7 @@
                     <input type="number" id="inputWidth2" min="50" max="250" value="90" />
                     <span class="input-unit">sm</span>
                   </div>
+                  <input type="range" class="dim-slider" id="sliderWidth2" min="50" max="220" step="5" value="90" aria-label="Sağ divar eni sürgüsü" />
                 </div>
                 <div class="field-group">
                   <label for="inputHeight">Hündürlük (H)</label>
@@ -1163,6 +1669,7 @@
                     <input type="number" id="inputHeight" min="30" max="350" value="140" />
                     <span class="input-unit">sm</span>
                   </div>
+                  <input type="range" class="dim-slider" id="sliderHeight" min="40" max="300" step="5" value="140" aria-label="Hündürlük sürgüsü" />
                 </div>
               </div>
               <div class="toggle-row" id="framuqaRow">
@@ -1217,7 +1724,14 @@
               <span class="preview-title">Canlı Texniki Çizim</span>
               <span class="preview-hint" id="previewHintText">Gözə kliklə → açılmanı dəyiş</span>
             </div>
-            <div class="svg-stage">
+            <div class="backdrop-bar" data-wall-switcher>
+              <span class="backdrop-label">Divar fonu:</span>
+              <button type="button" class="backdrop-chip active" data-wall="tech"><span class="backdrop-dot" style="background:#E2E8F0;"></span>Texniki</button>
+              <button type="button" class="backdrop-chip" data-wall="white"><span class="backdrop-dot" style="background:#FFFFFF;"></span>Ağ divar</button>
+              <button type="button" class="backdrop-chip" data-wall="beige"><span class="backdrop-dot" style="background:#EADFD0;"></span>İsti bej</button>
+              <button type="button" class="backdrop-chip" data-wall="anthracite"><span class="backdrop-dot" style="background:#273043;"></span>Antrasit divar</button>
+            </div>
+            <div class="svg-stage wall-mode-tech" id="desktopSvgStageBox">
               <div id="liveSvgStage" style="width:100%;"></div>
               <div class="pane-pills" id="desktopPanePills"></div>
             </div>
@@ -1241,11 +1755,11 @@
     <!-- PRODUCT CATALOG SECTION -->
     <section class="section" id="kataloq">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <h2>Məhsul Kataloqu</h2>
           <p>Hər bir məhsul növünü seçərək birbaşa kalkulyatorda fərdi ölçünüzə uyğun hesablaya bilərsiniz.</p>
         </div>
-        <div class="catalog-grid">
+        <div class="catalog-grid reveal-up">
           <div class="catalog-card">
             <div>
               <h3>PVC Pəncərə & Qapılar</h3>
@@ -1281,11 +1795,11 @@
     <!-- ADVANTAGES / HOW IT WORKS SECTION -->
     <section class="section section-glass" id="ustunlukler">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <h2>Necə İşləyir?</h2>
           <p>Onlayn hesablamadan peşəkar quraşdırmaya qədər sürətli, dəqiq və şəffaf xidmət.</p>
         </div>
-        <div class="features-grid">
+        <div class="features-grid reveal-up">
           <div class="feature-card">
             <div class="feature-num">1</div>
             <h3>Onlayn Hesablayın</h3>
@@ -1310,41 +1824,57 @@
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
+    <!-- FAQ SECTION WITH SMOOTH CSS GRID ACCORDION -->
     <section class="section" id="suallar">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <h2>Tez-tez Verilən Suallar</h2>
           <p>Sifariş, profil seçimi, şüşə növləri, ölçü götürülməsi və quraşdırma haqqında ən çox soruşulanlar.</p>
         </div>
-        <div class="faq-list">
+        <div class="faq-list reveal-up">
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               Ölçü götürülməsi və quraşdırma ödənişlidirmi?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR. Birbaşa usta çağırışı üçün <strong>+994 50 482 72 20</strong> nömrəsi ilə əlaqə saxlaya bilərsiniz.</div>
+            <div class="faq-collapse">
+              <div class="faq-collapse-inner">
+                <div class="faq-a">Xeyr! Sumqayıt və Bakı ərazisində yerində lazer ölçü götürülməsi, çatdırılma və peşəkar quraşdırma bütün sifarişlərdə tamamilə PULSUZDUR. Birbaşa usta çağırışı üçün <strong>+994 50 482 72 20</strong> nömrəsi ilə əlaqə saxlaya bilərsiniz.</div>
+              </div>
+            </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               Cambalkonda Təkqat 8mm və Cütqat Isıcamlı arasında nə fərq var?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Təkqat 8mm temperli şüşə külək və yağışdan qoruyur, çərçivəsiz panoramik görünüş verir. Cütqat Isıcamlı (4+12+4) sistemdə isə hər şüşə qanadının ətrafında əlavə termo-alüminium çərçivə profili və gücləndirilmiş qoşa çarxlar olur ki, bu da maksimum istilik və səs izolyasiyası yaradır.</div>
+            <div class="faq-collapse">
+              <div class="faq-collapse-inner">
+                <div class="faq-a">Təkqat 8mm temperli şüşə külək və yağışdan qoruyur, çərçivəsiz panoramik görünüş verir. Cütqat Isıcamlı (4+12+4) sistemdə isə hər şüşə qanadının ətrafında əlavə termo-alüminium çərçivə profili və gücləndirilmiş qoşa çarxlar olur ki, bu da maksimum istilik və səs izolyasiyası yaradır.</div>
+              </div>
+            </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               Künc duş kabinada iki divar ölçüsü necə götürülür?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Küncdən sol divar boyu və küncdən sağ divar boyu məsafəni (məs: 90 × 90 sm və ya 90 × 110 sm) ölçüb kalkulyatora daxil etməyiniz kifayətdir. Son dəqiq lazer ölçünü ustamız yerində pulsuz götürür.</div>
+            <div class="faq-collapse">
+              <div class="faq-collapse-inner">
+                <div class="faq-a">Küncdən sol divar boyu və küncdən sağ divar boyu məsafəni (məs: 90 × 90 sm və ya 90 × 110 sm) ölçüb kalkulyatora daxil etməyiniz kifayətdir. Son dəqiq lazer ölçünü ustamız yerində pulsuz götürür.</div>
+              </div>
+            </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false">
               Zəmanət verilirmi?
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a">Bəli, bütün PVC/Alüminium profillərə, hermetik şüşəpaketlərə, temperli duş kabinalara və quraşdırma işlərinə 5 il rəsmi zəmanət verilir.</div>
+            <div class="faq-collapse">
+              <div class="faq-collapse-inner">
+                <div class="faq-a">Bəli, bütün PVC/Alüminium profillərə, hermetik şüşəpaketlərə, temperli duş kabinalara və quraşdırma işlərinə 5 il rəsmi zəmanət verilir.</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1402,15 +1932,16 @@
   </div>
 
   <!-- ======================================================================
-       CART & WHATSAPP CHECKOUT MODAL
+       CART & WHATSAPP CHECKOUT MODAL (MOBILE BOTTOM SHEET + DESKTOP SPRING)
        ====================================================================== -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
-    <div class="modal-box">
+    <div class="modal-box" id="cartModalBox">
+      <div class="sheet-drag-handle" id="cartDragHandle" aria-label="Aşağı çəkərək bağla"><span></span></div>
       <div class="modal-head">
         <h3 id="cartModalTitle">Sifariş Səbəti</h3>
         <button type="button" class="icon-close" id="closeCartBtn" aria-label="Bağla">×</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="cartModalBody">
         <div id="cartItemsMount"></div>
         <div id="checkoutFormWrap" style="display:none;">
           <div style="font-weight:800;font-size:0.95rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
@@ -1439,7 +1970,7 @@
         </div>
         <div class="modal-total-row">
           <span>Ümumi təxmini məbləğ:</span>
-          <span style="color:var(--accent);" id="cartTotalPrice">0 AZN</span>
+          <span style="color:var(--accent);font-variant-numeric:tabular-nums;" id="cartTotalPrice">0 AZN</span>
         </div>
         <button type="button" class="btn btn-emerald" id="sendWhatsappOrderBtn" style="width:100%;padding:13px;">
           WhatsApp ilə Sifariş Ver (+994 50 482 72 20)
@@ -1457,7 +1988,7 @@
 
   <script>
     /* ==========================================================================
-       1. CENTRALIZED MASTER PHONE CONFIG (STRICTLY 050 482 72 20)
+       1. CENTRALIZED MASTER PHONE & THEME CONFIG (STRICTLY 050 482 72 20)
        ========================================================================== */
     const MASTER_CONFIG = {
       brandName: 'pencerem.az',
@@ -1467,13 +1998,13 @@
       whatsappNum: '994504827220'
     };
 
-    const CART_STORAGE_KEY = 'pencerem_az_cart_v8';
+    const CART_STORAGE_KEY = 'pencerem_az_cart_v9';
+    const THEME_STORAGE_KEY = 'pencerem_az_dark_theme_v1';
 
     /* ==========================================================================
        2. HIDDEN BACKEND PRICING ENGINE (NEVER SHOWN TO CUSTOMER)
        ========================================================================== */
     const PRICING_CONFIG = {
-      // PVC 1-meter profile rates (1 boy = 6 meters)
       pvcProfilePerMeter: {
         yerli_ucuz: 9.5,
         yerli_orta: 11.0,
@@ -1486,7 +2017,6 @@
         golden_oak: 1.25,
         walnut: 1.25
       },
-      // PVC Glass & Sandwich Panel m² rates (NO 3-layer glass)
       glassPerSqm: {
         tek_ag: 15,
         tek_reng: 19,
@@ -1498,7 +2028,6 @@
       // Hidden installation fee included in every unit price ("Quraşdırma PULSUZ")
       includedInstallFee: 35,
 
-      // SHOWER CABIN (DUŞ KABİNA) HIDDEN RATES
       shower: {
         glassPerSqm: {
           sh_clear8: 52,
@@ -1506,9 +2035,9 @@
           sh_bronze8: 62
         },
         hardwareKit: {
-          sh_corner_l: 135,     // 90° künc profili, maqnit rezin, künc dəsti
-          sh_corner_oval: 165,  // Radius/oval künc relsi, əyri şüşə fərqi, künc dəsti
-          sh_straight: 85       // Düz divararası dəst
+          sh_corner_l: 135,
+          sh_corner_oval: 165,
+          sh_straight: 85
         },
         colorMult: {
           chrome: 1.00,
@@ -1517,22 +2046,21 @@
         }
       },
 
-      // CAMBALKON (SİYİRMƏ + KİTAB + TƏKQAT vs CÜTQAT PROFİL FƏRQİ) HIDDEN RATES
       cambalkon: {
         glassPerSqm: {
-          cb_single_clear: 65,    // Təkqat 8mm temperli (Ağ)
-          cb_single_tinted: 78,   // Təkqat 8mm temperli (Rəngli/Bürünc/Tünd)
-          cb_double_clear: 115,   // Cütqat Isıcamlı 4+12+4 (Ağ)
-          cb_double_tinted: 132   // Cütqat Isıcamlı 4+12+4 (Rəngli/Bürünc/Tünd)
+          cb_single_clear: 65,
+          cb_single_tinted: 78,
+          cb_double_clear: 115,
+          cb_double_tinted: 132
         },
         railPerMeter: {
-          single: 16,             // Standart üst/alt rels
-          double: 26              // Qalın termo-alüminium daşıyıcı rels
+          single: 16,
+          double: 26
         },
-        sashFramePerMeter: 14,    // Cütqatda HƏR qanadın ətrafında əlavə alüminium çərçivə profili
+        sashFramePerMeter: 14,
         hardwarePerPanel: {
           kitab_single: 18,
-          kitab_double: 34,       // Ağır yükə davamlı qoşa çarx + termo fırça
+          kitab_double: 34,
           siyirme_single: 22,
           siyirme_double: 38
         },
@@ -1544,13 +2072,45 @@
         }
       },
 
-      // PVC Optional Extras (No installation here — it's free/included)
       extras: {
         setka: { name: 'Ağcaqanad toru', price: 22 },
         podokonnik: { name: 'Pəncərəaltı (podokonnik)', price: 25 },
         otliv: { name: 'Su axıdıcı (otliv)', price: 15 },
         sokuntu: { name: 'Köhnə çərçivənin sökülməsi', price: 20 }
       }
+    };
+
+    const CATEGORY_ICONS = {
+      pvc_win: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="12" y1="12" x2="21" y2="12"/></svg>`,
+      pvc_door: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8.5" y="5.5" width="7" height="7.5" rx="1"/><line x1="8.5" y1="15.5" x2="15.5" y2="15.5"/><circle cx="16.2" cy="12.5" r="1" fill="currentColor"/></svg>`,
+      balcony_block: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="19" height="18" rx="2"/><line x1="13" y1="3" x2="13" y2="21"/><rect x="5" y="6" width="5.5" height="7" rx="0.8"/><rect x="15" y="5.5" width="4" height="13" rx="0.8"/></svg>`,
+      shower: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 3.5,7 3.5,17 12,21 20.5,17 20.5,7"/><line x1="12" y1="11" x2="12" y2="21"/><polyline points="3.5,7 12,11 20.5,7"/></svg>`,
+      cambalkon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="5" x2="22" y2="5"/><line x1="2" y1="19" x2="22" y2="19"/><polyline points="4,7 8.5,12 4,17"/><line x1="11.5" y1="7" x2="11.5" y2="17"/><line x1="15.5" y1="7" x2="15.5" y2="17"/><line x1="19.5" y1="7" x2="19.5" y2="17"/></svg>`
+    };
+
+    const CATEGORY_PRESETS = {
+      pvc_win: [
+        { label: 'Köhnə tikili 130×140', w: 130, h: 140 },
+        { label: 'Yeni tikili 150×160', w: 150, h: 160 },
+        { label: 'Mətbəx 90×120', w: 90, h: 120 }
+      ],
+      pvc_door: [
+        { label: 'Standart 80×210', w: 80, h: 210 },
+        { label: 'Geniş 90×215', w: 90, h: 215 }
+      ],
+      balcony_block: [
+        { label: '2 Gözlü 200×220', w: 200, h: 220 },
+        { label: '3 Gözlü 260×220', w: 260, h: 220 }
+      ],
+      shower: [
+        { label: '90×90 Künc', w: 90, w2: 90, h: 195 },
+        { label: '100×100 Künc', w: 100, w2: 100, h: 195 },
+        { label: '90×110 Künc', w: 90, w2: 110, h: 195 }
+      ],
+      cambalkon: [
+        { label: '300×200 Standart', w: 300, h: 200 },
+        { label: '420×210 Geniş', w: 420, h: 210 }
+      ]
     };
 
     const CATEGORIES = {
@@ -1623,16 +2183,13 @@
     };
 
     const GLASSES_UI = {
-      // PVC (NO 3-layer glass)
       cut_ag: { name: 'Cüt qat şüşəpaket (Ağ)', desc: 'Standart ikiqat istilik və səs izolyasiyası' },
       cut_reng: { name: 'Cüt qat şüşəpaket (Rəngli)', desc: 'Günəşdən qoruyan tündləşdirilmiş ikiqat' },
       tek_ag: { name: 'Tək qat şüşə (Ağ)', desc: 'Yüngül və iqtisadi tək qat şüşə' },
       tek_reng: { name: 'Tək qat şüşə (Rəngli)', desc: 'Rəngli tək qat şüşə' },
-      // Shower
       sh_clear8: { name: '8mm Temperli Şəffaf', desc: 'Zərbəyə davamlı kristal təmiz şüşə' },
       sh_frosted8: { name: '8mm Temperli Buzlu (Mat)', desc: 'Məxfilik verən qumlama mat şüşə' },
       sh_bronze8: { name: '8mm Temperli Bürünc/Tünd', desc: 'Premium tündləşdirilmiş bürünc şüşə' },
-      // Cambalkon (Single vs Double Isıcamlı)
       cb_single_clear: { name: 'Təkqat 8mm Temperli (Ağ)', desc: 'Standart üst/alt rels, çərçivəsiz panoramik görünüş', badge: 'Təkqat 8mm' },
       cb_single_tinted: { name: 'Təkqat 8mm Temperli (Rəngli/Bürünc)', desc: 'Günəşdən qoruyan 8mm temperli şüşə', badge: 'Təkqat 8mm' },
       cb_double_clear: { name: 'Cütqat Isıcamlı 4+12+4 (Ağ)', desc: 'Hər qanadda əlavə alüminium çərçivə + termo rels + qoşa çarx', badge: 'İstilik İzolyasiyalı' },
@@ -1641,21 +2198,21 @@
 
     const COLOR_PALETTES = {
       pvc: [
-        { id: 'white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8' },
-        { id: 'anthracite', name: 'Antrasit Boz', hex: '#2D3748', stroke: '#1A202C' },
-        { id: 'golden_oak', name: 'Qızılı Palıd', hex: '#B46927', stroke: '#7C4314' },
-        { id: 'walnut', name: 'Tünd Qoz', hex: '#4A2C18', stroke: '#2D1A0E' }
+        { id: 'white', name: 'Ağ', hex: '#F8FAFC', stroke: '#94A3B8', swatchCss: '#F8FAFC' },
+        { id: 'anthracite', name: 'Antrasit Boz', hex: '#2D3748', stroke: '#1A202C', swatchCss: 'linear-gradient(135deg,#374151 0%,#1F2937 100%)' },
+        { id: 'golden_oak', name: 'Qızılı Palıd', hex: 'url(#woodOakPat)', stroke: '#7C4314', swatchCss: 'repeating-linear-gradient(12deg,#C47A32 0px,#B46927 4px,#D58C42 8px,#A65B1E 12px)' },
+        { id: 'walnut', name: 'Tünd Qoz', hex: 'url(#woodWalnutPat)', stroke: '#2D1A0E', swatchCss: 'repeating-linear-gradient(10deg,#5C371F 0px,#4A2C18 4px,#6B4227 8px,#3C2211 12px)' }
       ],
       shower: [
-        { id: 'chrome', name: 'Parlaq Xrom', hex: '#CBD5E1', stroke: '#64748B' },
-        { id: 'black', name: 'Mat Qara', hex: '#1E293B', stroke: '#0F172A' },
-        { id: 'gold', name: 'Qızılı (Gold)', hex: '#D97706', stroke: '#92400E' }
+        { id: 'chrome', name: 'Parlaq Xrom', hex: 'url(#metalChromeGrad)', stroke: '#64748B', swatchCss: 'linear-gradient(135deg,#E2E8F0 0%,#FFFFFF 42%,#94A3B8 68%,#CBD5E1 100%)' },
+        { id: 'black', name: 'Mat Qara', hex: '#1E293B', stroke: '#0F172A', swatchCss: 'linear-gradient(135deg,#273043 0%,#0F172A 100%)' },
+        { id: 'gold', name: 'Qızılı (Gold)', hex: 'url(#metalGoldGrad)', stroke: '#92400E', swatchCss: 'linear-gradient(135deg,#FBBF24 0%,#FEF08A 45%,#D97706 72%,#B45309 100%)' }
       ],
       cambalkon: [
-        { id: 'cb_eloksal', name: 'Eloksal Gümüşü', hex: '#CBD5E1', stroke: '#64748B' },
-        { id: 'cb_anthracite', name: 'Antrasit', hex: '#2D3748', stroke: '#0F172A' },
-        { id: 'cb_black', name: 'Qara Mat', hex: '#18181B', stroke: '#09090B' },
-        { id: 'cb_golden_oak', name: 'Qızılı Palıd', hex: '#B46927', stroke: '#7C4314' }
+        { id: 'cb_eloksal', name: 'Eloksal Gümüşü', hex: 'url(#metalChromeGrad)', stroke: '#64748B', swatchCss: 'linear-gradient(135deg,#E2E8F0 0%,#F8FAFC 45%,#94A3B8 75%,#CBD5E1 100%)' },
+        { id: 'cb_anthracite', name: 'Antrasit', hex: '#2D3748', stroke: '#0F172A', swatchCss: 'linear-gradient(135deg,#334155 0%,#1E293B 100%)' },
+        { id: 'cb_black', name: 'Qara Mat', hex: '#18181B', stroke: '#09090B', swatchCss: 'linear-gradient(135deg,#27272A 0%,#09090B 100%)' },
+        { id: 'cb_golden_oak', name: 'Qızılı Palıd', hex: 'url(#woodOakPat)', stroke: '#7C4314', swatchCss: 'repeating-linear-gradient(12deg,#C47A32 0px,#B46927 4px,#D58C42 8px,#A65B1E 12px)' }
       ]
     };
 
@@ -1669,7 +2226,7 @@
     };
 
     /* ==========================================================================
-       3. APPLICATION STATE
+       3. APPLICATION STATE & ANIMATION TRACKERS
        ========================================================================== */
     const state = {
       category: 'pvc_win',
@@ -1683,10 +2240,21 @@
       glass: 'cut_ag',
       color: 'white',
       accessories: [],
-      qty: 1
+      qty: 1,
+      wallMode: 'tech'
     };
 
     let cart = [];
+    let lastSwungPaneIdx = null;
+    let lastSwungAt = 0;
+    let triggerSweepNext = false;
+    let triggerCambalkonAnimNext = false;
+
+    const displayedPriceMap = {
+      livePriceVal: 0,
+      mobileStripPrice: 0,
+      showcasePrice: 0
+    };
 
     /* ==========================================================================
        4. EXACT HIDDEN PRICING ENGINE (PVC, 3D SHOWER, KITAB/SIYIRME CAMBALKON)
@@ -1781,22 +2349,18 @@
         const panelCount = Math.max(3, Math.min(10, Math.round(W / 0.62)));
         const panelW = W / panelCount;
 
-        // 1) Top + Bottom carrier rails (rounded to 6m boys)
         const railMeters = 2 * W;
         const railBoys = Math.ceil(railMeters / 6);
         const railRate = isDouble ? PRICING_CONFIG.cambalkon.railPerMeter.double : PRICING_CONFIG.cambalkon.railPerMeter.single;
         const railCost = (railBoys * 6) * railRate;
 
-        // 2) EXTRA ALUMINUM FRAME PROFILES AROUND EVERY GLASS PANE FOR DOUBLE GLAZING (ISICAMLI)
         const sashFrameMeters = isDouble ? (panelCount * 2 * (panelW + H)) : 0;
         const sashFrameBoys = isDouble ? Math.ceil(sashFrameMeters / 6) : 0;
         const sashFrameCost = isDouble ? ((sashFrameBoys * 6) * PRICING_CONFIG.cambalkon.sashFramePerMeter) : 0;
 
-        // 3) Glass cost
         const glassRate = PRICING_CONFIG.cambalkon.glassPerSqm[item.glass] || 65;
         const glassCost = area * glassRate;
 
-        // 4) Rollers & thermal brushes per panel
         const hwKey = `${isSiyirme ? 'siyirme' : 'kitab'}_${isDouble ? 'double' : 'single'}`;
         const hwCost = panelCount * (PRICING_CONFIG.cambalkon.hardwarePerPanel[hwKey] || 20);
 
@@ -1830,28 +2394,73 @@
     }
 
     /* ==========================================================================
-       5. TECHNICAL SVG RENDERERS (PVC 2D, 3D ISOMETRIC SHOWER, KITAB/SIYIRME CAMBALKON)
+       5. TECHNICAL SVG RENDERERS WITH WOOD/METAL DEFS, SPECULAR SWEEP & ANIMATIONS
        ========================================================================== */
+    function renderMaterialDefs(uid) {
+      return `
+        <defs>
+          <pattern id="woodOakPat_${uid}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+            <rect width="24" height="24" fill="#BA6E28"/>
+            <path d="M0,4 Q12,1 24,5 T48,4" fill="none" stroke="#8C4A12" stroke-width="1.3" opacity="0.55"/>
+            <path d="M0,12 Q12,15 24,11 T48,12" fill="none" stroke="#DF984B" stroke-width="1.2" opacity="0.5"/>
+            <path d="M0,20 Q12,17 24,21 T48,20" fill="none" stroke="#7A3E0D" stroke-width="1.1" opacity="0.45"/>
+          </pattern>
+          <pattern id="woodWalnutPat_${uid}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+            <rect width="24" height="24" fill="#4B2D19"/>
+            <path d="M0,5 Q12,2 24,6" fill="none" stroke="#2B160A" stroke-width="1.4" opacity="0.65"/>
+            <path d="M0,14 Q12,17 24,13" fill="none" stroke="#73482B" stroke-width="1.1" opacity="0.45"/>
+            <path d="M0,21 Q12,19 24,22" fill="none" stroke="#241107" stroke-width="1.2" opacity="0.55"/>
+          </pattern>
+          <linearGradient id="metalChromeGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="35%" stop-color="#FFFFFF"/>
+            <stop offset="68%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#CBD5E1"/>
+          </linearGradient>
+          <linearGradient id="metalGoldGrad_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FBBF24"/>
+            <stop offset="38%" stop-color="#FEF08A"/>
+            <stop offset="72%" stop-color="#D97706"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+        </defs>
+      `;
+    }
+
+    function resolveSvgColor(palette, colorId, uid) {
+      const col = palette.find(c => c.id === colorId) || palette[0];
+      let fill = col.hex;
+      if (fill === 'url(#woodOakPat)') fill = `url(#woodOakPat_${uid})`;
+      else if (fill === 'url(#woodWalnutPat)') fill = `url(#woodWalnutPat_${uid})`;
+      else if (fill === 'url(#metalChromeGrad)') fill = `url(#metalChromeGrad_${uid})`;
+      else if (fill === 'url(#metalGoldGrad)') fill = `url(#metalGoldGrad_${uid})`;
+      return { fill, stroke: col.stroke };
+    }
+
+    function renderSpecularSweep(uid) {
+      return `
+        <rect class="glass-sweep-beam" data-sweep-beam x="-40" y="0" width="52" height="240" fill="url(#metalChromeGrad_${uid})" opacity="0"/>
+      `;
+    }
+
     function renderShowerSVG(item) {
-      const palette = COLOR_PALETTES.shower;
-      const colObj = palette.find(c => c.id === item.color) || palette[0];
-      const prof = colObj.hex;
-      const profDark = colObj.stroke;
+      const uid = 'sh_' + Math.random().toString(36).slice(2, 7);
+      const { fill: prof, stroke: profDark } = resolveSvgColor(COLOR_PALETTES.shower, item.color, uid);
 
       let glFill = 'rgba(186, 230, 253, 0.42)';
       let glFill2 = 'rgba(125, 211, 252, 0.34)';
       if (item.glass === 'sh_frosted8') {
-        glFill = 'rgba(226, 232, 240, 0.72)';
-        glFill2 = 'rgba(203, 213, 225, 0.65)';
+        glFill = 'rgba(226, 232, 240, 0.74)';
+        glFill2 = 'rgba(203, 213, 225, 0.66)';
       } else if (item.glass === 'sh_bronze8') {
-        glFill = 'rgba(146, 64, 14, 0.34)';
-        glFill2 = 'rgba(120, 53, 15, 0.28)';
+        glFill = 'rgba(146, 64, 14, 0.36)';
+        glFill2 = 'rgba(120, 53, 15, 0.30)';
       }
 
-      // A) 3D ISOMETRIC L-SHAPED 90° CORNER SHOWER CABIN
       if (item.modelId === 'sh_corner_l') {
         return `
           <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            ${renderMaterialDefs(uid)}
             <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
             <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
             <line x1="170" y1="65" x2="58" y2="111" stroke="#CBD5E1" stroke-width="0.7" opacity="0.65"/>
@@ -1876,14 +2485,16 @@
             <line x1="82" y1="112" x2="102" y2="136" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.45" stroke-linecap="round"/>
             <line x1="258" y1="92" x2="226" y2="132" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.65" stroke-linecap="round"/>
 
-            <polyline points="58,74 170,114 282,74" fill="none" stroke="${prof}" stroke-width="4.2" stroke-linejoin="round"/>
-            <polyline points="58,182 170,222 282,182" fill="none" stroke="${prof}" stroke-width="4" stroke-linejoin="round"/>
-            <line x1="170" y1="114" x2="170" y2="222" stroke="${profDark}" stroke-width="3.6"/>
-            <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
-            <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
+            <polyline points="58,74 170,114 282,74" fill="none" stroke="${prof}" stroke-width="4.6" stroke-linejoin="round"/>
+            <polyline points="58,182 170,222 282,182" fill="none" stroke="${prof}" stroke-width="4.4" stroke-linejoin="round"/>
+            <line x1="170" y1="114" x2="170" y2="222" stroke="${prof}" stroke-width="4"/>
+            <line x1="58" y1="74" x2="58" y2="182" stroke="${prof}" stroke-width="3.6"/>
+            <line x1="282" y1="74" x2="282" y2="182" stroke="${prof}" stroke-width="3.6"/>
 
-            <line x1="156" y1="154" x2="156" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="184" y1="154" x2="184" y2="178" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="156" y1="154" x2="156" y2="178" stroke="${prof}" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="184" y1="154" x2="184" y2="178" stroke="${prof}" stroke-width="3.6" stroke-linecap="round"/>
+
+            ${renderSpecularSweep(uid)}
 
             <rect x="74" y="210" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="101" y="222" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
@@ -1891,16 +2502,16 @@
             <rect x="212" y="210" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="239" y="222" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w2 || 90} sm</text>
 
-            <line x1="36" y1="74" x2="36" y2="184" stroke="#0F172A" stroke-width="1.3"/>
-            <text x="26" y="130" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
+            <line x1="36" y1="74" x2="36" y2="184" stroke="#64748B" stroke-width="1.3"/>
+            <text x="26" y="130" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
           </svg>
         `;
       }
 
-      // B) 3D ISOMETRIC OVAL (RADIUS) CORNER SHOWER CABIN
       if (item.modelId === 'sh_corner_oval') {
         return `
           <svg viewBox="0 0 340 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            ${renderMaterialDefs(uid)}
             <polygon points="170,28 58,74 58,184 170,138" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
             <polygon points="170,28 282,74 282,184 170,138" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
             <line x1="142" y1="60" x2="142" y2="118" stroke="#94A3B8" stroke-width="2.2"/>
@@ -1910,59 +2521,61 @@
             <path d="M58,184 Q170,236 282,184 L282,194 Q170,246 58,194 Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
 
             <path d="M58,74 Q170,126 282,74 L282,182 Q170,234 58,182 Z" fill="${glFill}" stroke="${profDark}" stroke-width="1.6"/>
-            <path d="M58,74 Q170,126 282,74" fill="none" stroke="${prof}" stroke-width="4.4"/>
-            <path d="M58,182 Q170,234 282,182" fill="none" stroke="${prof}" stroke-width="4.2"/>
-            <line x1="58" y1="74" x2="58" y2="182" stroke="${profDark}" stroke-width="3"/>
-            <line x1="282" y1="74" x2="282" y2="182" stroke="${profDark}" stroke-width="3"/>
+            <path d="M58,74 Q170,126 282,74" fill="none" stroke="${prof}" stroke-width="4.6"/>
+            <path d="M58,182 Q170,234 282,182" fill="none" stroke="${prof}" stroke-width="4.4"/>
+            <line x1="58" y1="74" x2="58" y2="182" stroke="${prof}" stroke-width="3.6"/>
+            <line x1="282" y1="74" x2="282" y2="182" stroke="${prof}" stroke-width="3.6"/>
             <line x1="115" y1="95" x2="115" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
             <line x1="225" y1="95" x2="225" y2="203" stroke="${profDark}" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <line x1="170" y1="100" x2="170" y2="208" stroke="${profDark}" stroke-width="2"/>
+            <line x1="170" y1="100" x2="170" y2="208" stroke="${prof}" stroke-width="2.4"/>
 
-            <line x1="158" y1="145" x2="158" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="182" y1="145" x2="182" y2="169" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="158" y1="145" x2="158" y2="169" stroke="${prof}" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="182" y1="145" x2="182" y2="169" stroke="${prof}" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M126,108 Q148,118 156,142" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.65" stroke-linecap="round"/>
+
+            ${renderSpecularSweep(uid)}
 
             <rect x="74" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="101" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w} sm</text>
             <rect x="212" y="212" width="54" height="17" rx="5" fill="#EA580C"/>
             <text x="239" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${item.w2 || 90} sm</text>
-            <line x1="36" y1="74" x2="36" y2="184" stroke="#0F172A" stroke-width="1.3"/>
-            <text x="26" y="130" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
+            <line x1="36" y1="74" x2="36" y2="184" stroke="#64748B" stroke-width="1.3"/>
+            <text x="26" y="130" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700" transform="rotate(-90 26 130)">${item.h} sm</text>
           </svg>
         `;
       }
 
-      // C) STRAIGHT WALL-TO-WALL SHOWER CABIN
       return `
         <svg viewBox="0 0 340 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          ${renderMaterialDefs(uid)}
           <rect x="44" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
           <rect x="276" y="34" width="20" height="175" fill="#E2E8F0" stroke="#CBD5E1"/>
-          <rect x="64" y="36" width="212" height="5" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
-          <rect x="64" y="202" width="212" height="6" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
-          <rect x="66" y="41" width="103" height="161" fill="${glFill}" stroke="${profDark}" stroke-width="1.4"/>
-          <rect x="171" y="41" width="103" height="161" fill="${glFill2}" stroke="${profDark}" stroke-width="1.4"/>
+          <rect x="64" y="36" width="212" height="5.5" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+          <rect x="64" y="202" width="212" height="6.5" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
+          <rect x="66" y="41.5" width="103" height="160.5" fill="${glFill}" stroke="${profDark}" stroke-width="1.4"/>
+          <rect x="171" y="41.5" width="103" height="160.5" fill="${glFill2}" stroke="${profDark}" stroke-width="1.4"/>
           <line x1="82" y1="60" x2="112" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
           <line x1="190" y1="60" x2="220" y2="94" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round"/>
-          <line x1="184" y1="112" x2="184" y2="140" stroke="${profDark}" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="214" y1="126" x2="240" y2="126" stroke="#0F172A" stroke-width="1.6"/>
-          <polyline points="220,121 214,126 220,131" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+          <line x1="184" y1="112" x2="184" y2="140" stroke="${prof}" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="214" y1="126" x2="240" y2="126" stroke="#EA580C" stroke-width="1.6"/>
+          <polyline points="220,121 214,126 220,131" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+          ${renderSpecularSweep(uid)}
           <line x1="64" y1="22" x2="276" y2="22" stroke="#EA580C" stroke-width="1.4"/>
           <rect x="142" y="12" width="56" height="18" rx="6" fill="#EA580C"/>
           <text x="170" y="24.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
-          <line x1="28" y1="36" x2="28" y2="208" stroke="#0F172A" stroke-width="1.3"/>
-          <text x="19" y="122" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" transform="rotate(-90 19 122)">${item.h} sm</text>
+          <line x1="28" y1="36" x2="28" y2="208" stroke="#64748B" stroke-width="1.3"/>
+          <text x="19" y="122" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700" transform="rotate(-90 19 122)">${item.h} sm</text>
         </svg>
       `;
     }
 
     function renderCambalkonSVG(item) {
-      const palette = COLOR_PALETTES.cambalkon;
-      const colObj = palette.find(c => c.id === item.color) || palette[0];
-      const prof = colObj.hex;
-      const profDark = colObj.stroke;
+      const uid = 'cb_' + Math.random().toString(36).slice(2, 7);
+      const { fill: prof, stroke: profDark } = resolveSvgColor(COLOR_PALETTES.cambalkon, item.color, uid);
       const isDouble = item.glass === 'cb_double_clear' || item.glass === 'cb_double_tinted';
       const isTinted = item.glass === 'cb_single_tinted' || item.glass === 'cb_double_tinted';
       const isSiyirme = item.modelId === 'cb_siyirme';
+      const animClass = triggerCambalkonAnimNext ? 'cb-panel-anim is-shifting' : 'cb-panel-anim';
 
       const glFill = isTinted ? 'rgba(100, 116, 139, 0.42)' : 'rgba(186, 230, 253, 0.55)';
       const x0 = 42, y0 = 42, w = 256, h = 152;
@@ -1972,15 +2585,19 @@
       let panelsSvg = '';
       if (!isSiyirme) {
         panelsSvg += `
-          <polygon points="${x0 + 4},${y0 + 8} ${x0 + 28},${y0 + 18} ${x0 + 28},${y0 + h - 18} ${x0 + 4},${y0 + h - 8}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
-          <polygon points="${x0 + 28},${y0 + 18} ${x0 + 52},${y0 + 10} ${x0 + 52},${y0 + h - 10} ${x0 + 28},${y0 + h - 18}" fill="${glFill}" stroke="${isDouble ? profDark : '#64748B'}" stroke-width="${isDouble ? 3.2 : 1.3}"/>
+          <g class="${animClass}">
+            <polygon points="${x0 + 4},${y0 + 8} ${x0 + 28},${y0 + 18} ${x0 + 28},${y0 + h - 18} ${x0 + 4},${y0 + h - 8}" fill="${glFill}" stroke="${isDouble ? prof : '#64748B'}" stroke-width="${isDouble ? 3.4 : 1.3}"/>
+            <polygon points="${x0 + 28},${y0 + 18} ${x0 + 52},${y0 + 10} ${x0 + 52},${y0 + h - 10} ${x0 + 28},${y0 + h - 18}" fill="${glFill}" stroke="${isDouble ? prof : '#64748B'}" stroke-width="${isDouble ? 3.4 : 1.3}"/>
+          </g>
         `;
         for (let i = 1; i < panels; i++) {
           const px = x0 + i * pw;
           panelsSvg += `
-            <rect x="${px + 2}" y="${y0 + 8}" width="${pw - 4}" height="${h - 16}" fill="${glFill}" stroke="${isDouble ? profDark : '#94A3B8'}" stroke-width="${isDouble ? 3.4 : 1.1}"/>
-            ${isDouble ? `<rect x="${px + 5.5}" y="${y0 + 11.5}" width="${pw - 11}" height="${h - 23}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.7"/>` : ''}
-            <line x1="${px + 10}" y1="${y0 + 22}" x2="${px + 24}" y2="${y0 + 40}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+            <g class="${animClass}">
+              <rect x="${px + 2}" y="${y0 + 8}" width="${pw - 4}" height="${h - 16}" fill="${glFill}" stroke="${isDouble ? prof : '#94A3B8'}" stroke-width="${isDouble ? 3.6 : 1.1}"/>
+              ${isDouble ? `<rect x="${px + 5.5}" y="${y0 + 11.5}" width="${pw - 11}" height="${h - 23}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.72"/>` : ''}
+              <line x1="${px + 10}" y1="${y0 + 22}" x2="${px + 24}" y2="${y0 + 40}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+            </g>
           `;
         }
         panelsSvg += `
@@ -1992,9 +2609,11 @@
           const px = x0 + 4 + i * 60;
           const pyOffset = (i % 2) * 3;
           panelsSvg += `
-            <rect x="${px}" y="${y0 + 8 + pyOffset}" width="68" height="${h - 16 - pyOffset}" fill="${glFill}" stroke="${isDouble ? profDark : '#94A3B8'}" stroke-width="${isDouble ? 3.4 : 1.2}"/>
-            ${isDouble ? `<rect x="${px + 3.5}" y="${y0 + 11.5 + pyOffset}" width="61" height="${h - 23 - pyOffset}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.7"/>` : ''}
-            <line x1="${px + 12}" y1="${y0 + 24}" x2="${px + 26}" y2="${y0 + 44}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+            <g class="${animClass}">
+              <rect x="${px}" y="${y0 + 8 + pyOffset}" width="68" height="${h - 16 - pyOffset}" fill="${glFill}" stroke="${isDouble ? prof : '#94A3B8'}" stroke-width="${isDouble ? 3.6 : 1.2}"/>
+              ${isDouble ? `<rect x="${px + 3.5}" y="${y0 + 11.5 + pyOffset}" width="61" height="${h - 23 - pyOffset}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.72"/>` : ''}
+              <line x1="${px + 12}" y1="${y0 + 24}" x2="${px + 26}" y2="${y0 + 44}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
+            </g>
           `;
         }
         panelsSvg += `
@@ -2006,11 +2625,12 @@
 
       return `
         <svg viewBox="0 0 340 232" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          ${renderMaterialDefs(uid)}
           <line x1="${x0}" y1="${y0 - 12}" x2="${x0 + w}" y2="${y0 - 12}" stroke="#EA580C" stroke-width="1.4"/>
           <rect x="${x0 + w/2 - 28}" y="${y0 - 22}" width="56" height="18" rx="6" fill="#EA580C"/>
           <text x="${x0 + w/2}" y="${y0 - 9.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
-          <line x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + h}" stroke="#0F172A" stroke-width="1.4"/>
-          <text x="${x0 - 22}" y="${y0 + h/2}" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + h/2})">${item.h} sm</text>
+          <line x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + h}" stroke="#64748B" stroke-width="1.4"/>
+          <text x="${x0 - 22}" y="${y0 + h/2}" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + h/2})">${item.h} sm</text>
 
           <rect x="${x0}" y="${y0}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
           <rect x="${x0}" y="${y0 + h - (isDouble ? 10 : 7)}" width="${w}" height="${isDouble ? 10 : 7}" rx="2" fill="${prof}" stroke="${profDark}" stroke-width="1.5"/>
@@ -2018,6 +2638,7 @@
           <rect x="${x0 + w - 5}" y="${y0}" width="5" height="${h}" fill="${prof}" stroke="${profDark}" stroke-width="1"/>
 
           ${panelsSvg}
+          ${renderSpecularSweep(uid)}
 
           <rect x="82" y="204" width="176" height="20" rx="10" fill="${isDouble ? '#0F172A' : '#E2E8F0'}"/>
           <text x="170" y="217.5" text-anchor="middle" fill="${isDouble ? '#FFFFFF' : '#0F172A'}" font-size="9.5" font-weight="700">
@@ -2031,16 +2652,15 @@
       if (item.category === 'shower') return renderShowerSVG(item);
       if (item.category === 'cambalkon') return renderCambalkonSVG(item);
 
+      const uid = 'pv_' + Math.random().toString(36).slice(2, 7);
       const cat = CATEGORIES[item.category] || CATEGORIES.pvc_win;
       const model = cat.models.find(m => m.id === item.modelId) || cat.models[0];
-      const colorObj = COLOR_PALETTES.pvc.find(c => c.id === item.color) || COLOR_PALETTES.pvc[0];
+      const { fill: frameFill, stroke: frameStroke } = resolveSvgColor(COLOR_PALETTES.pvc, item.color, uid);
       const panes = model.panes || 1;
       const sashes = item.sashes || model.defaultSashes;
       const framuqa = Boolean(item.framuqa && cat.allowFramuqa);
 
       const glassFill = (item.glass === 'cut_reng' || item.glass === 'tek_reng') ? '#94A3B8' : '#DBEAFE';
-      const frameFill = colorObj.hex;
-      const frameStroke = colorObj.stroke;
 
       const ratio = Math.min(2.3, Math.max(0.42, (item.w || 140) / (item.h || 140)));
       let boxW = 220, boxH = 155;
@@ -2061,45 +2681,53 @@
 
       let panesSvg = '';
       if (framuqa) {
-        panesSvg += `<rect x="${x0 + pad}" y="${y0 + pad}" width="${innerW}" height="${framH - 4}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.5" rx="2"/>`;
+        panesSvg += `<rect class="svg-box-anim" x="${x0 + pad}" y="${y0 + pad}" width="${innerW}" height="${Math.max(6, framH - 4)}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.5" rx="2"/>`;
       }
 
+      const now = Date.now();
       for (let i = 0; i < panes; i++) {
         const px = x0 + pad + i * paneW + (i > 0 ? 2 : 0);
-        const pw = paneW - (i > 0 ? 2 : 0) - (i < panes - 1 ? 2 : 0);
+        const pw = Math.max(8, paneW - (i > 0 ? 2 : 0) - (i < panes - 1 ? 2 : 0));
+        const mh = Math.max(10, mainH);
         const sashType = sashes[i] || 'fixed';
         const isPanelOnly = model.panelRatio === 1;
         const isHalfDoor = (model.panelRatio && model.panelRatio > 0 && model.panelRatio < 1) && (panes === 1 || i === panes - 1);
-        const hitAttr = interactive ? `class="svg-pane-hit" data-pane-index="${i}"` : '';
+
+        const shouldSwing = interactive && lastSwungPaneIdx === i && (now - lastSwungAt < 460);
+        const clsList = [];
+        if (interactive) clsList.push('svg-pane-hit');
+        if (shouldSwing) clsList.push('is-swinging');
+        const hitAttr = interactive ? `class="${clsList.join(' ')}" data-pane-index="${i}"` : '';
 
         let innerContent = '';
         if (isPanelOnly) {
-          innerContent = `<rect x="${px}" y="${mainY}" width="${pw}" height="${mainH}" fill="${frameFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>`;
+          innerContent = `<rect class="svg-box-anim" x="${px}" y="${mainY}" width="${pw}" height="${mh}" fill="${frameFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>`;
         } else if (isHalfDoor) {
-          const gH = Math.round(mainH * 0.66);
+          const gH = Math.max(8, Math.round(mh * 0.66));
+          const pH = Math.max(6, mh - gH - 3);
           innerContent = `
-            <rect x="${px}" y="${mainY}" width="${pw}" height="${gH}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
-            <rect x="${px}" y="${mainY + gH + 3}" width="${pw}" height="${mainH - gH - 3}" fill="${frameFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
+            <rect class="svg-box-anim" x="${px}" y="${mainY}" width="${pw}" height="${gH}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
+            <rect class="svg-box-anim" x="${px}" y="${mainY + gH + 3}" width="${pw}" height="${pH}" fill="${frameFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
           `;
         } else {
           innerContent = `
-            <rect x="${px}" y="${mainY}" width="${pw}" height="${mainH}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
+            <rect class="svg-box-anim" x="${px}" y="${mainY}" width="${pw}" height="${mh}" fill="${glassFill}" stroke="${frameStroke}" stroke-width="1.4" rx="2"/>
             <line x1="${px + 6}" y1="${mainY + 14}" x2="${px + Math.min(26, pw - 6)}" y2="${mainY + 34}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6" stroke-linecap="round"/>
           `;
         }
 
         let openingSvg = '';
-        const midY = mainY + mainH / 2;
+        const midY = mainY + mh / 2;
         const midX = px + pw / 2;
 
         if (sashType === 'left') {
-          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mh - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'right') {
-          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mh - 2}" fill="none" stroke="#0F172A" stroke-width="1.35" stroke-dasharray="4 3" opacity="0.78"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#0F172A"/>`;
         } else if (sashType === 'tilt_left') {
-          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
+          openingSvg = `<polyline points="${px + 2},${mainY + 2} ${px + pw - 2},${midY} ${px + 2},${mainY + mh - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mh - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mh - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + pw - 8}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         } else if (sashType === 'tilt_right') {
-          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mainH - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mainH - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
+          openingSvg = `<polyline points="${px + pw - 2},${mainY + 2} ${px + 2},${midY} ${px + pw - 2},${mainY + mh - 2}" fill="none" stroke="#0F172A" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.72"/><polyline points="${px + 2},${mainY + mh - 2} ${midX},${mainY + 2} ${px + pw - 2},${mainY + mh - 2}" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="${px + 4.5}" y="${midY - 8}" width="3.5" height="16" rx="1.5" fill="#EA580C"/>`;
         }
 
         panesSvg += `<g ${hitAttr}>${innerContent}${openingSvg}</g>`;
@@ -2107,19 +2735,78 @@
 
       return `
         <svg viewBox="0 0 340 232" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-          <line x1="${x0}" y1="${y0 - 12}" x2="${x0 + boxW}" y2="${y0 - 12}" stroke="#EA580C" stroke-width="1.4"/>
-          <rect x="${x0 + boxW/2 - 28}" y="${y0 - 22}" width="56" height="18" rx="6" fill="#EA580C"/>
-          <text x="${x0 + boxW/2}" y="${y0 - 9.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
-          <line x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + boxH}" stroke="#0F172A" stroke-width="1.4"/>
-          <text x="${x0 - 22}" y="${y0 + boxH/2}" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + boxH/2})">${item.h} sm</text>
-          <rect x="${x0}" y="${y0}" width="${boxW}" height="${boxH}" rx="4" fill="${frameFill}" stroke="${frameStroke}" stroke-width="2"/>
+          ${renderMaterialDefs(uid)}
+          <line class="svg-line-anim" x1="${x0}" y1="${y0 - 12}" x2="${x0 + boxW}" y2="${y0 - 12}" stroke="#EA580C" stroke-width="1.4"/>
+          <rect class="svg-box-anim" x="${x0 + boxW/2 - 28}" y="${y0 - 22}" width="56" height="18" rx="6" fill="#EA580C"/>
+          <text class="svg-box-anim" x="${x0 + boxW/2}" y="${y0 - 9.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${item.w} sm</text>
+          <line class="svg-line-anim" x1="${x0 - 14}" y1="${y0}" x2="${x0 - 14}" y2="${y0 + boxH}" stroke="#64748B" stroke-width="1.4"/>
+          <text class="svg-box-anim" x="${x0 - 22}" y="${y0 + boxH/2}" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="700" transform="rotate(-90 ${x0 - 22} ${y0 + boxH/2})">${item.h} sm</text>
+          <rect class="svg-box-anim" x="${x0}" y="${y0}" width="${boxW}" height="${boxH}" rx="4" fill="${frameFill}" stroke="${frameStroke}" stroke-width="2"/>
           ${panesSvg}
+          ${renderSpecularSweep(uid)}
         </svg>
       `;
     }
 
+    function playGlassSweepAnimation() {
+      document.querySelectorAll('[data-sweep-beam]').forEach(beam => {
+        beam.classList.remove('sweep-active');
+        void beam.getBBox;
+        requestAnimationFrame(() => beam.classList.add('sweep-active'));
+      });
+    }
+
     /* ==========================================================================
-       6. HERO 4-TAB LIVE SHOWCASE
+       6. ANIMATED PRICE COUNTER & SLIDING PILL HELPERS
+       ========================================================================== */
+    function animatePriceValue(el, targetValue, suffix = ' AZN') {
+      if (!el) return;
+      const key = el.id;
+      const startValue = (key && key in displayedPriceMap) ? displayedPriceMap[key] : targetValue;
+      if (startValue === targetValue) {
+        el.textContent = `${targetValue}${suffix}`;
+        return;
+      }
+      if (key) displayedPriceMap[key] = targetValue;
+
+      el.classList.remove('price-pulse');
+      void el.offsetWidth;
+      el.classList.add('price-pulse');
+
+      const duration = 280;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + (targetValue - startValue) * eased);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${targetValue}${suffix}`;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function positionSlidingPill(containerEl, pillEl, activeSelector) {
+      if (!containerEl || !pillEl) return;
+      const activeBtn = containerEl.querySelector(activeSelector);
+      if (!activeBtn) { pillEl.style.opacity = '0'; return; }
+      const cRect = containerEl.getBoundingClientRect();
+      const bRect = activeBtn.getBoundingClientRect();
+      if (!bRect.width || !bRect.height) return;
+      const x = bRect.left - cRect.left;
+      const y = bRect.top - cRect.top;
+      pillEl.style.width = `${bRect.width}px`;
+      pillEl.style.height = `${bRect.height}px`;
+      pillEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      pillEl.style.opacity = '1';
+    }
+
+    /* ==========================================================================
+       7. HERO 4-TAB LIVE SHOWCASE
        ========================================================================== */
     const HERO_PRESETS = {
       pvc_2: {
@@ -2141,29 +2828,57 @@
     };
 
     let activeHeroPreset = 'pvc_2';
+    let heroSwapTimer = null;
 
-    function renderHeroShowcase(key) {
+    function renderHeroShowcase(key, animateSwap = false) {
       activeHeroPreset = key;
       const preset = HERO_PRESETS[key];
       const calc = calculateItem(preset.data);
-      document.querySelectorAll('.showcase-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.preset === key));
+      const tabsWrap = document.getElementById('showcaseTabs');
+      const pillEl = document.getElementById('showcaseSlidingPill');
+      tabsWrap.querySelectorAll('.showcase-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.preset === key));
+      positionSlidingPill(tabsWrap, pillEl, '.showcase-tab.active');
+
+      const svgMount = document.getElementById('showcaseSvgMount');
+      const metaBox = document.getElementById('showcaseMetaBox');
       const dimText = (preset.data.category === 'shower' && preset.data.w2)
         ? `${preset.data.w} × ${preset.data.w2} × ${preset.data.h} sm`
         : `${preset.data.w} × ${preset.data.h} sm`;
-      document.getElementById('showcaseDimPill').textContent = dimText;
-      document.getElementById('showcaseSvgMount').innerHTML = renderTechnicalSVG(preset.data, false);
-      document.getElementById('showcaseTitle').textContent = preset.title;
-      document.getElementById('showcaseSub').textContent = preset.sub;
-      document.getElementById('showcasePrice').textContent = `${calc.unitPrice} AZN`;
+
+      const applyContent = () => {
+        document.getElementById('showcaseDimPill').textContent = dimText;
+        svgMount.innerHTML = renderTechnicalSVG(preset.data, false);
+        document.getElementById('showcaseTitle').textContent = preset.title;
+        document.getElementById('showcaseSub').textContent = preset.sub;
+        animatePriceValue(document.getElementById('showcasePrice'), calc.unitPrice);
+      };
+
+      if (!animateSwap) {
+        applyContent();
+        return;
+      }
+
+      clearTimeout(heroSwapTimer);
+      svgMount.classList.add('is-swapping');
+      metaBox.classList.add('is-swapping');
+      heroSwapTimer = setTimeout(() => {
+        applyContent();
+        requestAnimationFrame(() => {
+          svgMount.classList.remove('is-swapping');
+          metaBox.classList.remove('is-swapping');
+        });
+      }, 150);
     }
 
     /* ==========================================================================
-       7. CALCULATOR RENDERING & 5-MODE PANE CYCLING
+       8. CALCULATOR RENDERING, 5-MODE PANE CYCLING, PRESETS & WALL MODES
        ========================================================================== */
     function cyclePane(idx) {
       const cur = state.sashes[idx] || 'fixed';
       const next = SASH_CYCLE[(SASH_CYCLE.indexOf(cur) + 1) % SASH_CYCLE.length];
       state.sashes[idx] = next;
+      lastSwungPaneIdx = idx;
+      lastSwungAt = Date.now();
       updateLivePreview();
       showToast(`Göz ${idx + 1}: ${SASH_LABELS[next]}`);
     }
@@ -2204,16 +2919,55 @@
 
     function renderCategories() {
       const mount = document.getElementById('categoryGrid');
-      mount.innerHTML = Object.values(CATEGORIES).map(cat => `
-        <button type="button" class="cat-btn ${state.category === cat.id ? 'active' : ''}" data-cat="${cat.id}">
-          <div class="cat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-          </div>
-          <span class="cat-name">${cat.name}</span>
-          <span class="cat-sub">${cat.sub}</span>
-        </button>
-      `).join('');
+      mount.innerHTML = `
+        <div class="cat-sliding-pill" id="catSlidingPill" aria-hidden="true"></div>
+        ${Object.values(CATEGORIES).map(cat => `
+          <button type="button" class="cat-btn ${state.category === cat.id ? 'active' : ''}" data-cat="${cat.id}">
+            <div class="cat-icon">${CATEGORY_ICONS[cat.id] || ''}</div>
+            <span class="cat-name">${cat.name}</span>
+            <span class="cat-sub">${cat.sub}</span>
+          </button>
+        `).join('')}
+      `;
       mount.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => selectCategory(btn.dataset.cat)));
+      requestAnimationFrame(() => positionSlidingPill(mount, document.getElementById('catSlidingPill'), '.cat-btn.active'));
+    }
+
+    function renderSizePresets() {
+      const row = document.getElementById('sizePresetRow');
+      const presets = CATEGORY_PRESETS[state.category] || [];
+      if (!presets.length) { row.innerHTML = ''; return; }
+      row.innerHTML = `<span class="preset-label">Hazır ölçülər:</span>` + presets.map((p, idx) =>
+        `<button type="button" class="preset-chip" data-preset-idx="${idx}">${p.label}</button>`
+      ).join('');
+      row.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = presets[Number(btn.dataset.presetIdx)];
+          if (!p) return;
+          state.w = p.w;
+          if (p.w2) state.w2 = p.w2;
+          state.h = p.h;
+          syncDimensionInputs();
+          updateLivePreview();
+          showToast(`Ölçü tətbiq edildi: ${p.label}`);
+        });
+      });
+    }
+
+    function syncDimensionInputs() {
+      const wInput = document.getElementById('inputWidth');
+      const wSlider = document.getElementById('sliderWidth');
+      const w2Input = document.getElementById('inputWidth2');
+      const w2Slider = document.getElementById('sliderWidth2');
+      const hInput = document.getElementById('inputHeight');
+      const hSlider = document.getElementById('sliderHeight');
+
+      wInput.value = state.w;
+      wSlider.value = Math.min(Number(wSlider.max), Math.max(Number(wSlider.min), state.w));
+      w2Input.value = state.w2;
+      w2Slider.value = Math.min(Number(w2Slider.max), Math.max(Number(w2Slider.min), state.w2));
+      hInput.value = state.h;
+      hSlider.value = Math.min(Number(hSlider.max), Math.max(Number(hSlider.min), state.h));
     }
 
     function renderModels() {
@@ -2231,11 +2985,15 @@
         btn.addEventListener('click', () => {
           const m = cat.models.find(x => x.id === btn.dataset.model);
           if (!m) return;
+          const prevModelId = state.modelId;
           state.modelId = m.id;
           state.w = m.w;
           state.w2 = m.w2 || 90;
           state.h = m.h;
           state.sashes = m.defaultSashes ? [...m.defaultSashes] : [];
+          if (state.category === 'cambalkon' && prevModelId !== m.id) {
+            triggerCambalkonAnimNext = true;
+          }
           renderAllCalculator();
         });
       });
@@ -2259,7 +3017,12 @@
         `;
       }).join('');
       mount.querySelectorAll('.opt-card').forEach(btn => {
-        btn.addEventListener('click', () => { state.profile = btn.dataset.profile; renderProfiles(); updateLivePreview(); });
+        btn.addEventListener('click', () => {
+          state.profile = btn.dataset.profile;
+          triggerSweepNext = true;
+          renderProfiles();
+          updateLivePreview();
+        });
       });
     }
 
@@ -2282,7 +3045,13 @@
         `;
       }).join('');
       mount.querySelectorAll('.opt-card').forEach(btn => {
-        btn.addEventListener('click', () => { state.glass = btn.dataset.glass; renderGlasses(); updateLivePreview(); });
+        btn.addEventListener('click', () => {
+          state.glass = btn.dataset.glass;
+          triggerSweepNext = true;
+          if (state.category === 'cambalkon') triggerCambalkonAnimNext = true;
+          renderGlasses();
+          updateLivePreview();
+        });
       });
     }
 
@@ -2293,12 +3062,17 @@
       const mount = document.getElementById('colorGrid');
       mount.innerHTML = palette.map(c => `
         <button type="button" class="color-card ${state.color === c.id ? 'active' : ''}" data-color="${c.id}">
-          <span class="swatch" style="background:${c.hex};"></span>
+          <span class="swatch" style="background:${c.swatchCss};"></span>
           <span style="font-size:0.84rem;font-weight:700;">${c.name}</span>
         </button>
       `).join('');
       mount.querySelectorAll('.color-card').forEach(btn => {
-        btn.addEventListener('click', () => { state.color = btn.dataset.color; renderColors(); updateLivePreview(); });
+        btn.addEventListener('click', () => {
+          state.color = btn.dataset.color;
+          triggerSweepNext = true;
+          renderColors();
+          updateLivePreview();
+        });
       });
     }
 
@@ -2328,6 +3102,24 @@
       return (palette.find(c => c.id === colorId) || palette[0]).name;
     }
 
+    function applyWallMode(mode) {
+      state.wallMode = mode;
+      const modeClass = `wall-mode-${mode}`;
+      const boxes = [
+        document.getElementById('desktopSvgStageBox'),
+        document.getElementById('mobileSvgCompact'),
+        document.getElementById('mobileSvgExpanded')
+      ];
+      boxes.forEach(box => {
+        if (!box) return;
+        box.classList.remove('wall-mode-tech', 'wall-mode-white', 'wall-mode-beige', 'wall-mode-anthracite');
+        box.classList.add(modeClass);
+      });
+      document.querySelectorAll('[data-wall-switcher] .backdrop-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.wall === mode);
+      });
+    }
+
     function updateLivePreview() {
       const cat = CATEGORIES[state.category];
       const model = cat.models.find(m => m.id === state.modelId) || cat.models[0];
@@ -2349,6 +3141,17 @@
       bindPaneClicks(mobileCompact);
       bindPaneClicks(mobileExpanded);
 
+      if (triggerSweepNext) {
+        triggerSweepNext = false;
+        requestAnimationFrame(playGlassSweepAnimation);
+      }
+      if (triggerCambalkonAnimNext) {
+        triggerCambalkonAnimNext = false;
+        setTimeout(() => {
+          document.querySelectorAll('.cb-panel-anim').forEach(el => el.classList.remove('is-shifting'));
+        }, 480);
+      }
+
       renderPanePills(document.getElementById('desktopPanePills'));
       renderPanePills(document.getElementById('mobilePanePills'));
 
@@ -2368,11 +3171,11 @@
         <div class="summary-row"><span>Rəng:</span><span>${colorName}</span></div>
       `;
 
-      document.getElementById('livePriceVal').textContent = `${calc.totalPrice} AZN`;
+      animatePriceValue(document.getElementById('livePriceVal'), calc.totalPrice);
       document.getElementById('livePriceSub').textContent = `${state.qty} ədəd × ${calc.unitPrice} AZN`;
       document.getElementById('mobileStripTitle').textContent = `${cat.name} — ${model.name}`;
       document.getElementById('mobileStripSpecs').textContent = `${dimStr.split(' (')[0]} • ${colorName}`;
-      document.getElementById('mobileStripPrice').textContent = `${calc.totalPrice} AZN`;
+      animatePriceValue(document.getElementById('mobileStripPrice'), calc.totalPrice);
     }
 
     function renderAllCalculator() {
@@ -2384,9 +3187,9 @@
       document.getElementById('width2Group').style.display = isCornerShower ? 'block' : 'none';
       document.getElementById('dimGrid').classList.toggle('cols-3', isCornerShower);
 
-      document.getElementById('inputWidth').value = state.w;
-      document.getElementById('inputWidth2').value = state.w2;
-      document.getElementById('inputHeight').value = state.h;
+      syncDimensionInputs();
+      renderSizePresets();
+
       document.getElementById('framuqaRow').style.display = cat.allowFramuqa ? 'flex' : 'none';
       document.getElementById('framuqaToggle').checked = state.framuqa;
       document.getElementById('qtyValue').textContent = state.qty;
@@ -2397,11 +3200,12 @@
       renderGlasses();
       renderColors();
       renderAccessories();
+      applyWallMode(state.wallMode);
       updateLivePreview();
     }
 
     /* ==========================================================================
-       8. CART & LOCALSTORAGE PERSISTENCE
+       9. CART, LOCALSTORAGE & ARC FLY-TO-CART ANIMATION
        ========================================================================== */
     function loadCart() {
       try {
@@ -2409,21 +3213,73 @@
         cart = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(cart)) cart = [];
       } catch (e) { cart = []; }
-      updateCartBadge();
+      updateCartBadge(false);
     }
 
-    function saveCart() {
+    function saveCart(bounce = false) {
       try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
-      updateCartBadge();
+      updateCartBadge(bounce);
     }
 
-    function updateCartBadge() {
+    function updateCartBadge(bounce = false) {
       const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-      document.getElementById('headerCartBadge').textContent = count;
-      document.getElementById('drawerCartBadge').textContent = count;
+      ['headerCartBadge', 'drawerCartBadge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (!badge) return;
+        badge.textContent = count;
+        if (bounce) {
+          badge.classList.remove('bounce');
+          void badge.offsetWidth;
+          badge.classList.add('bounce');
+        }
+      });
     }
 
-    function addCurrentToCart() {
+    function launchFlyToCartOrb(sourceEl) {
+      const targetBadge = document.getElementById('headerCartBadge') || document.getElementById('openCartBtn');
+      if (!sourceEl || !targetBadge) {
+        updateCartBadge(true);
+        return;
+      }
+      const sRect = sourceEl.getBoundingClientRect();
+      const tRect = targetBadge.getBoundingClientRect();
+      const startX = sRect.left + sRect.width / 2;
+      const startY = sRect.top + sRect.height / 2;
+      const endX = tRect.left + tRect.width / 2;
+      const endY = tRect.top + tRect.height / 2;
+
+      const orb = document.createElement('div');
+      orb.className = 'fly-cart-orb';
+      orb.style.left = `${startX}px`;
+      orb.style.top = `${startY}px`;
+      document.body.appendChild(orb);
+
+      const duration = 520;
+      const startTime = performance.now();
+      const arcLift = Math.min(130, Math.max(55, Math.abs(startY - endY) * 0.35 + 45));
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 2.4);
+        const x = startX + (endX - startX) * ease;
+        const linearY = startY + (endY - startY) * ease;
+        const arcOffset = -4 * arcLift * t * (1 - t);
+        const scale = 1 - 0.42 * t;
+        orb.style.left = `${x}px`;
+        orb.style.top = `${linearY + arcOffset}px`;
+        orb.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          orb.remove();
+          updateCartBadge(true);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function addCurrentToCart(sourceBtn = null) {
       const calc = calculateItem(state);
       cart.push({
         category: state.category, modelId: state.modelId,
@@ -2433,7 +3289,8 @@
         accessories: [...state.accessories], qty: state.qty,
         unitPrice: calc.unitPrice, totalPrice: calc.totalPrice
       });
-      saveCart();
+      saveCart(false);
+      launchFlyToCartOrb(sourceBtn);
       showToast('Məhsul səbətə əlavə olundu!');
     }
 
@@ -2494,13 +3351,13 @@
 
       document.getElementById('cartTotalPrice').textContent = `${grandTotal} AZN`;
 
-      mount.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.remove), 1); saveCart(); renderCartModal(); }));
-      mount.querySelectorAll('[data-qty-dec]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyDec); if (cart[i].qty > 1) { cart[i].qty -= 1; saveCart(); renderCartModal(); } }));
-      mount.querySelectorAll('[data-qty-inc]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyInc); if (cart[i].qty < 99) { cart[i].qty += 1; saveCart(); renderCartModal(); } }));
+      mount.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.remove), 1); saveCart(true); renderCartModal(); }));
+      mount.querySelectorAll('[data-qty-dec]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyDec); if (cart[i].qty > 1) { cart[i].qty -= 1; saveCart(true); renderCartModal(); } }));
+      mount.querySelectorAll('[data-qty-inc]').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.qtyInc); if (cart[i].qty < 99) { cart[i].qty += 1; saveCart(true); renderCartModal(); } }));
     }
 
     /* ==========================================================================
-       9. MASTER'S QUICK-VIEW ORDER LINK & WHATSAPP MESSAGE
+       10. MASTER'S QUICK-VIEW ORDER LINK & WHATSAPP MESSAGE
        ========================================================================== */
     function toBase64Url(str) {
       const bytes = new TextEncoder().encode(str);
@@ -2587,7 +3444,7 @@
     }
 
     /* ==========================================================================
-       10. MASTER ORDER SHEET RENDERER ("USTA SİFARİŞ VƏRƏQİ")
+       11. MASTER ORDER SHEET RENDERER ("USTA SİFARİŞ VƏRƏQİ")
        ========================================================================== */
     function openUstaOrderSheet(payload) {
       const splash = document.getElementById('splashScreen');
@@ -2745,7 +3602,7 @@
     }
 
     /* ==========================================================================
-       11. BULLETPROOF SCROLL-LOCK, AUTO-CLOSE DRAWER, TOAST & INIT
+       12. SCROLL PROGRESS, INTERSECTION OBSERVER, DARK MODE, BOTTOM SHEET & INIT
        ========================================================================== */
     let savedScrollY = 0;
     let isScrollLocked = false;
@@ -2811,8 +3668,111 @@
       document.getElementById('footerWhatsappLink').textContent = `WhatsApp: ${MASTER_CONFIG.phoneDisplay}`;
     }
 
+    function initTheme() {
+      let isDark = false;
+      try { isDark = localStorage.getItem(THEME_STORAGE_KEY) === 'dark'; } catch (e) {}
+      document.documentElement.classList.toggle('dark-mode', isDark);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark-mode');
+        document.documentElement.classList.toggle('dark-mode', nextDark);
+        try { localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light'); } catch (e) {}
+        requestAnimationFrame(() => {
+          positionSlidingPill(document.getElementById('showcaseTabs'), document.getElementById('showcaseSlidingPill'), '.showcase-tab.active');
+          positionSlidingPill(document.getElementById('categoryGrid'), document.getElementById('catSlidingPill'), '.cat-btn.active');
+        });
+        showToast(nextDark ? 'Memarlıq Tünd Rejimi aktivdir' : 'Açıq rejim aktivdir');
+      });
+    }
+
+    function initScrollProgressAndObservers() {
+      const progressBar = document.getElementById('scrollProgressBar');
+      const updateProgress = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', () => {
+        updateProgress();
+        positionSlidingPill(document.getElementById('showcaseTabs'), document.getElementById('showcaseSlidingPill'), '.showcase-tab.active');
+        positionSlidingPill(document.getElementById('categoryGrid'), document.getElementById('catSlidingPill'), '.cat-btn.active');
+      }, { passive: true });
+      updateProgress();
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+      const navLinks = document.querySelectorAll('#desktopNavLinks a[data-nav-section]');
+      const trackedIds = Array.from(navLinks).map(a => a.dataset.navSection);
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => a.classList.toggle('active', a.dataset.navSection === id));
+          }
+        });
+      }, { rootMargin: '-25% 0px -58% 0px', threshold: 0.05 });
+
+      trackedIds.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec) sectionObserver.observe(sec);
+      });
+    }
+
+    function initBottomSheetSwipe(modalBackdrop, modalBox, closeFn) {
+      const dragHandle = document.getElementById('cartDragHandle');
+      if (!dragHandle || !modalBox) return;
+
+      let startY = 0;
+      let currentDeltaY = 0;
+      let dragging = false;
+
+      dragHandle.addEventListener('touchstart', (e) => {
+        if (window.innerWidth >= 768) return;
+        startY = e.touches[0].clientY;
+        currentDeltaY = 0;
+        dragging = true;
+        modalBox.style.transition = 'none';
+      }, { passive: true });
+
+      dragHandle.addEventListener('touchmove', (e) => {
+        if (!dragging || window.innerWidth >= 768) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy > 0) {
+          currentDeltaY = dy;
+          modalBox.style.transform = `translateY(${dy}px)`;
+        }
+      }, { passive: true });
+
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        modalBox.style.transition = '';
+        if (currentDeltaY > 95) {
+          modalBox.style.transform = '';
+          closeFn();
+        } else {
+          modalBox.style.transform = '';
+        }
+        currentDeltaY = 0;
+      };
+
+      dragHandle.addEventListener('touchend', finishDrag, { passive: true });
+      dragHandle.addEventListener('touchcancel', finishDrag, { passive: true });
+    }
+
     function initApp() {
       if (checkUstaUrlParam()) return;
+      initTheme();
       injectMasterContact();
 
       const splash = document.getElementById('splashScreen');
@@ -2824,6 +3784,7 @@
       const drawer = document.getElementById('sideDrawer');
       const backdrop = document.getElementById('drawerBackdrop');
       const cartModal = document.getElementById('cartModal');
+      const cartModalBox = document.getElementById('cartModalBox');
 
       function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); lockBodyScroll(); }
       function closeDrawer(callback) {
@@ -2832,8 +3793,19 @@
         forceUnlockBodyScroll(true);
         if (typeof callback === 'function') requestAnimationFrame(() => callback());
       }
-      function openCartModal() { renderCartModal(); cartModal.classList.add('open'); lockBodyScroll(); }
-      function closeCartModal() { cartModal.classList.remove('open'); forceUnlockBodyScroll(true); }
+      function openCartModal() {
+        renderCartModal();
+        cartModalBox.style.transform = '';
+        cartModal.classList.add('open');
+        lockBodyScroll();
+      }
+      function closeCartModal() {
+        cartModalBox.style.transform = '';
+        cartModal.classList.remove('open');
+        forceUnlockBodyScroll(true);
+      }
+
+      initBottomSheetSwipe(cartModal, cartModalBox, closeCartModal);
 
       document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
       document.getElementById('closeDrawerBtn').addEventListener('click', () => closeDrawer());
@@ -2868,58 +3840,132 @@
         });
       });
 
-      document.querySelectorAll('.showcase-tab').forEach(btn => btn.addEventListener('click', () => renderHeroShowcase(btn.dataset.preset)));
+      document.querySelectorAll('.showcase-tab').forEach(btn => btn.addEventListener('click', () => renderHeroShowcase(btn.dataset.preset, true)));
       document.getElementById('loadShowcaseBtn').addEventListener('click', () => {
         const d = HERO_PRESETS[activeHeroPreset].data;
-        Object.assign(state, { ...d, sashes: [...d.sashes], accessories: [...d.accessories] });
+        Object.assign(state, {
+          category: d.category, modelId: d.modelId, w: d.w, w2: d.w2 || 90, h: d.h,
+          sashes: [...d.sashes], framuqa: d.framuqa, profile: d.profile || 'yerli_orta',
+          glass: d.glass, color: d.color, accessories: [], qty: 1
+        });
         renderAllCalculator();
         const target = document.getElementById('kalkulyator');
         window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
+        showToast('Seçim kalkulyatora yükləndi');
       });
 
-      const mspEl = document.getElementById('mobileStickyPreview');
-      const mspExpandBtn = document.getElementById('mobileExpandBtn');
-      mspExpandBtn.addEventListener('click', () => {
-        const isExpanded = mspEl.classList.toggle('expanded');
-        mspExpandBtn.textContent = isExpanded ? 'Kiçilt' : 'Böyüt';
-      });
-      document.getElementById('mobileQuickAddBtn').addEventListener('click', addCurrentToCart);
+      // Dimension inputs & range sliders
+      const wInput = document.getElementById('inputWidth');
+      const wSlider = document.getElementById('sliderWidth');
+      const w2Input = document.getElementById('inputWidth2');
+      const w2Slider = document.getElementById('sliderWidth2');
+      const hInput = document.getElementById('inputHeight');
+      const hSlider = document.getElementById('sliderHeight');
 
-      document.getElementById('inputWidth').addEventListener('input', e => { state.w = Math.max(30, Math.min(600, Number(e.target.value) || 30)); updateLivePreview(); });
-      document.getElementById('inputWidth2').addEventListener('input', e => { state.w2 = Math.max(50, Math.min(250, Number(e.target.value) || 50)); updateLivePreview(); });
-      document.getElementById('inputHeight').addEventListener('input', e => { state.h = Math.max(30, Math.min(350, Number(e.target.value) || 30)); updateLivePreview(); });
+      wInput.addEventListener('input', () => {
+        state.w = Math.max(20, Number(wInput.value) || 20);
+        wSlider.value = Math.min(Number(wSlider.max), Math.max(Number(wSlider.min), state.w));
+        updateLivePreview();
+      });
+      wSlider.addEventListener('input', () => {
+        state.w = Number(wSlider.value);
+        wInput.value = state.w;
+        updateLivePreview();
+      });
+
+      w2Input.addEventListener('input', () => {
+        state.w2 = Math.max(30, Number(w2Input.value) || 30);
+        w2Slider.value = Math.min(Number(w2Slider.max), Math.max(Number(w2Slider.min), state.w2));
+        updateLivePreview();
+      });
+      w2Slider.addEventListener('input', () => {
+        state.w2 = Number(w2Slider.value);
+        w2Input.value = state.w2;
+        updateLivePreview();
+      });
+
+      hInput.addEventListener('input', () => {
+        state.h = Math.max(20, Number(hInput.value) || 20);
+        hSlider.value = Math.min(Number(hSlider.max), Math.max(Number(hSlider.min), state.h));
+        updateLivePreview();
+      });
+      hSlider.addEventListener('input', () => {
+        state.h = Number(hSlider.value);
+        hInput.value = state.h;
+        updateLivePreview();
+      });
+
       document.getElementById('framuqaToggle').addEventListener('change', e => { state.framuqa = e.target.checked; updateLivePreview(); });
 
-      document.getElementById('qtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); });
-      document.getElementById('qtyPlus').addEventListener('click', () => { state.qty = Math.min(99, state.qty + 1); document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); });
+      // Interior wall mode chips
+      document.querySelectorAll('[data-wall-switcher] .backdrop-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          applyWallMode(chip.dataset.wall);
+        });
+      });
 
-      document.getElementById('addToCartBtn').addEventListener('click', addCurrentToCart);
-      document.getElementById('quickOrderBtn').addEventListener('click', () => { addCurrentToCart(); openCartModal(); });
+      document.getElementById('qtyMinus').addEventListener('click', () => { if (state.qty > 1) { state.qty -= 1; document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); } });
+      document.getElementById('qtyPlus').addEventListener('click', () => { if (state.qty < 99) { state.qty += 1; document.getElementById('qtyValue').textContent = state.qty; updateLivePreview(); } });
+
+      document.getElementById('addToCartBtn').addEventListener('click', function () { addCurrentToCart(this); });
+      document.getElementById('mobileQuickAddBtn').addEventListener('click', function () { addCurrentToCart(this); });
+      document.getElementById('mobileExpandBtn').addEventListener('click', () => {
+        const box = document.getElementById('mobileStickyPreview');
+        const expanded = box.classList.toggle('expanded');
+        document.getElementById('mobileExpandBtn').textContent = expanded ? 'Kiçilt' : 'Böyüt';
+      });
+      document.getElementById('quickOrderBtn').addEventListener('click', function () { addCurrentToCart(this); openCartModal(); });
+
       document.getElementById('openCartBtn').addEventListener('click', openCartModal);
       document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
       cartModal.addEventListener('click', e => { if (e.target === cartModal) closeCartModal(); });
 
-      document.getElementById('sendWhatsappOrderBtn').addEventListener('click', () => {
+      document.getElementById('previewUstaLinkBtn').addEventListener('click', () => {
+        if (!cart.length) return;
+        const payload = buildOrderPayload();
+        closeCartModal();
+        openUstaOrderSheet(payload);
+      });
+
+      document.getElementById('copyUstaLinkBtn').addEventListener('click', () => {
         if (!cart.length) return;
         const payload = buildOrderPayload();
         const link = generateUstaOrderLink(payload);
-        const msg = buildWhatsappMessage(payload, link);
-        window.open(`https://wa.me/${MASTER_CONFIG.whatsappNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(() => showToast('Usta sifariş linki kopyalandı!')).catch(() => copyTextFallback(link));
+        } else {
+          copyTextFallback(link);
+        }
       });
 
-      document.getElementById('previewUstaLinkBtn').addEventListener('click', () => { if (cart.length) openUstaOrderSheet(buildOrderPayload()); });
-      document.getElementById('copyUstaLinkBtn').addEventListener('click', () => { if (cart.length) copyTextFallback(generateUstaOrderLink(buildOrderPayload())); });
+      document.getElementById('sendWhatsappOrderBtn').addEventListener('click', () => {
+        if (!cart.length) return;
+        const nameVal = (document.getElementById('custName').value || '').trim();
+        const phoneVal = (document.getElementById('custPhone').value || '').trim();
+        if (!nameVal) { showToast('Zəhmət olmasa ad və soyadınızı daxil edin'); document.getElementById('custName').focus(); return; }
+        if (!phoneVal) { showToast('Zəhmət olmasa telefon nömrənizi daxil edin'); document.getElementById('custPhone').focus(); return; }
 
+        const payload = buildOrderPayload();
+        const ustaLink = generateUstaOrderLink(payload);
+        const message = buildWhatsappMessage(payload, ustaLink);
+        const waUrl = `https://wa.me/${MASTER_CONFIG.whatsappNum}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener');
+      });
+
+      // Smooth CSS Grid FAQ accordion
       document.querySelectorAll('.faq-q').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = btn.closest('.faq-item');
-          btn.setAttribute('aria-expanded', item.classList.toggle('open'));
+          const item = btn.parentElement;
+          const willOpen = !item.classList.contains('open');
+          item.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         });
       });
 
       loadCart();
-      renderHeroShowcase('pvc_2');
+      renderHeroShowcase('pvc_2', false);
       renderAllCalculator();
+      initScrollProgressAndObservers();
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
